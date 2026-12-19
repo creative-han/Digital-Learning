@@ -3,1050 +3,1709 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>🍓 期末考隨身單字卡 · Unit 5, 6, 11</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Fredoka (cute rounded English) + Zen Maru Gothic & Noto Sans TC (cute rounded Chinese) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="草莓單字卡" />
+  <meta name="theme-color" content="#FFF5F7" />
+  <title>🍓 草莓單字卡 · 期末考隨身背 (U5, U6, U11)</title>
+
+  <!-- Inline SVG Favicon for Browser & Add-to-Home-Screen -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FFF5F7'/%3E%3Cpath d='M32 54C20 54 14 40 16 28C17.5 20 24 18 32 18C40 18 46.5 20 48 28C50 40 44 54 32 54Z' fill='%23FF7AA2'/%3E%3Cpath d='M22 19C25 14 30 13 32 16C34 13 39 14 42 19C38 21 35 20 32 18C29 20 26 21 22 19Z' fill='%234ADE80'/%3E%3Ccircle cx='25' cy='31' r='2.2' fill='%235C4742'/%3E%3Ccircle cx='39' cy='31' r='2.2' fill='%235C4742'/%3E%3Cpath d='M29 36Q32 39 35 36' stroke='%235C4742' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='21' cy='34' r='2.2' fill='%23FFC2D4'/%3E%3Ccircle cx='43' cy='34' r='2.2' fill='%23FFC2D4'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFE4EC'/%3E%3Cpath d='M32 54C20 54 14 40 16 28C17.5 20 24 18 32 18C40 18 46.5 20 48 28C50 40 44 54 32 54Z' fill='%23FF7AA2'/%3E%3Cpath d='M22 19C25 14 30 13 32 16C34 13 39 14 42 19C38 21 35 20 32 18C29 20 26 21 22 19Z' fill='%234ADE80'/%3E%3Ccircle cx='25' cy='31' r='2.2' fill='%235C4742'/%3E%3Ccircle cx='39' cy='31' r='2.2' fill='%235C4742'/%3E%3Cpath d='M29 36Q32 39 35 36' stroke='%235C4742' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+
+  <!-- Optional non-blocking rounded fonts with clean system fallbacks -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 
   <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & MOBILE-FIRST RESET
+       ========================================================================= */
     :root {
-      --bg-cream: #FFF9F5;
-      --dot-pink: #FDE2E4;
-      --strawberry: #FF8FA3;
-      --strawberry-dark: #E06A80;
-      --butter: #FFE599;
-      --mint: #B8EBD0;
-      --choco: #5C4742;
-      --choco-light: #8C736C;
+      --bg-top: #FFF5F7;
+      --bg-bottom: #FFFDF9;
+      --dot-color: #FDE2E9;
+      --surface: #FFFFFF;
+      --berry: #FF7AA2;
+      --berry-dark: #E05782;
+      --berry-soft: #FFE4EC;
+      --choco: #523D38;
+      --choco-muted: #8C736C;
+      --border-soft: #FDE2EA;
+
+      /* Macaron Unit Badges */
+      --u5-bg: #FFE0EA; --u5-fg: #D6336C;
+      --u6-bg: #DCFCE7; --u6-fg: #15803D;
+      --u11-bg: #EDE9FE; --u11-fg: #6D28D9;
+      --pos-bg: #FEF3C7; --pos-fg: #B45309;
+
+      --shadow-card: 0 12px 28px -6px rgba(255, 122, 162, 0.22), 0 4px 12px -2px rgba(82, 61, 56, 0.06);
+      --shadow-btn: 0 3px 0 rgba(82, 61, 56, 0.12);
+      --radius-card: 26px;
+      --radius-pill: 999px;
+      --font-sans: "Nunito", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
     }
 
-    body {
-      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
-      background-color: var(--bg-cream);
-      background-image: radial-gradient(var(--dot-pink) 2px, transparent 2px);
-      background-size: 24px 24px;
-      color: var(--choco);
-      overflow-x: hidden;
+    *, *::before, *::after {
+      box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .font-en {
-      font-family: 'Fredoka', 'Zen Maru Gothic', sans-serif;
-    }
-
-    /* Gummy / Soft 3D Button & Card Shadows */
-    .gummy-card {
-      box-shadow: 0 10px 25px -5px rgba(255, 143, 163, 0.22), 0 4px 10px -2px rgba(92, 71, 66, 0.06);
-      border: 2.5px solid #FFE4E8;
-    }
-
-    .gummy-btn {
-      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, background-color 0.15s ease;
-      box-shadow: 0 4px 0 rgba(92, 71, 66, 0.12);
-    }
-    .gummy-btn:active {
-      transform: translateY(3px) scale(0.97);
-      box-shadow: 0 1px 0 rgba(92, 71, 66, 0.12);
-    }
-
-    .gummy-btn-pink {
-      background-color: #FF8FA3;
-      color: #ffffff;
-      box-shadow: 0 4px 0 #E06A80;
-    }
-    .gummy-btn-pink:hover {
-      background-color: #FF7B93;
-    }
-    .gummy-btn-pink:active {
-      transform: translateY(3px) scale(0.97);
-      box-shadow: 0 1px 0 #E06A80;
-    }
-
-    /* 3D Flip Card */
-    .perspective-1000 {
-      perspective: 1100px;
-    }
-
-    .flip-card-inner {
-      position: relative;
+    html, body {
+      margin: 0;
+      padding: 0;
       width: 100%;
-      min-height: 360px;
-      transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
-      transform-style: preserve-3d;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      color: var(--choco);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      background-image:
+        radial-gradient(var(--dot-color) 2px, transparent 2px),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      background-size: 22px 22px, 100% 100%;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
-    @media (min-width: 640px) {
-      .flip-card-inner {
-        min-height: 390px;
-      }
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: inherit;
+      touch-action: manipulation;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease, box-shadow 0.12s ease;
     }
 
-    .flip-card-inner.is-flipped {
-      transform: rotateY(180deg);
+    button:active {
+      transform: scale(0.95) translateY(1px);
     }
 
-    .flip-card-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 1.75rem;
-      background: #FFFFFF;
+    /* =========================================================================
+       2. APP SHELL (100dvh + Safe Area Insets)
+       ========================================================================= */
+    .app-shell {
       display: flex;
       flex-direction: column;
+      width: 100%;
+      max-width: 520px;
+      height: 100vh;
+      height: 100dvh;
+      margin: 0 auto;
+      padding-top: max(10px, env(safe-area-inset-top));
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: max(14px, env(safe-area-inset-right));
+      gap: 10px;
     }
 
-    .flip-card-back {
-      transform: rotateY(180deg);
+    /* =========================================================================
+       3. COMPACT CUTE HEADER
+       ========================================================================= */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 8px 12px;
+      box-shadow: 0 6px 16px -4px rgba(255, 122, 162, 0.15);
+      flex-shrink: 0;
     }
 
-    /* Highlighter marker style for example sentence */
-    .hl-word {
-      background: linear-gradient(180deg, transparent 45%, #FFE08A 45%, #FFE08A 92%, transparent 92%);
-      padding: 0 3px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .mascot {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      animation: floatBear 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floatBear {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--choco);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 11px;
       font-weight: 700;
-      color: #4A3531;
-      border-radius: 3px;
+      color: var(--choco-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* Cute floating animation for mascot */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-    .animate-float {
-      animation: floatSlow 3.2s ease-in-out infinite;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
-    /* Custom scrollbar for card back if text is long */
-    .cute-scroll::-webkit-scrollbar {
-      width: 5px;
+    .icon-btn {
+      min-width: 40px;
+      height: 40px;
+      padding: 0 10px;
+      border-radius: 14px;
+      background: #FFF7F9;
+      border: 1.5px solid #FAD5E0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--choco);
+      box-shadow: 0 2px 0 rgba(224, 87, 130, 0.14);
     }
-    .cute-scroll::-webkit-scrollbar-thumb {
-      background: #FFD6DE;
+
+    .icon-btn.speed-slow {
+      background: #FEF3C7;
+      border-color: #FDE68A;
+      color: #B45309;
+    }
+
+    /* =========================================================================
+       4. HORIZONTAL FILTER BAR & PROGRESS
+       ========================================================================= */
+    .filter-section {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 1px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+
+    .filter-pill {
+      flex-shrink: 0;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--choco-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 6px rgba(255, 122, 162, 0.08);
+    }
+
+    .filter-pill .pill-count {
+      font-size: 11px;
+      opacity: 0.85;
+      background: rgba(82, 61, 56, 0.07);
+      padding: 1px 6px;
       border-radius: 999px;
     }
 
-    /* Toast notification */
-    .toast-enter {
-      animation: toastPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    .filter-pill.active {
+      background: var(--berry);
+      border-color: var(--berry-dark);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(255, 122, 162, 0.35);
     }
-    @keyframes toastPop {
-      from { opacity: 0; transform: translate(-50%, 16px) scale(0.92); }
-      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    .filter-pill.active .pill-count {
+      background: rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 4px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #FCE3EB;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #FF7AA2 0%, #FFA8C2 60%, #FFD166 100%);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--choco-muted);
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       5. CENTRAL FLASHCARD STAGE (iOS Safari Bug-Free 3D Flip + Swipe)
+       ========================================================================= */
+    .stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .card-swipe-wrap {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      will-change: transform;
+      transition: transform 0.22s ease;
+    }
+
+    .card-swipe-wrap.dragging {
+      transition: none;
+    }
+
+    .flip-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.52s cubic-bezier(0.34, 1.35, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--surface);
+      border: 2.5px solid var(--border-soft);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 18px;
+      overflow: hidden;
+    }
+
+    /* Explicit pointer-events management for rock-solid iOS Safari taps & scroll */
+    .card-front {
+      z-index: 2;
+      pointer-events: auto;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .flip-card.is-flipped .card-front {
+      pointer-events: none;
+    }
+    .flip-card.is-flipped .card-back {
+      pointer-events: auto;
+    }
+
+    /* Card Top Badges Row */
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .badges-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .badge-u5 { background: var(--u5-bg); color: var(--u5-fg); }
+    .badge-u6 { background: var(--u6-bg); color: var(--u6-fg); }
+    .badge-u11 { background: var(--u11-bg); color: var(--u11-fg); }
+    .badge-pos { background: var(--pos-bg); color: var(--pos-fg); }
+
+    .star-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #FFF9EB;
+      border: 1.5px solid #FDE68A;
+      font-size: 19px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .star-btn.starred {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      transform: scale(1.05);
+    }
+
+    /* Front Center: Pure English Word */
+    .front-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 4px;
+      gap: 20px;
+    }
+
+    .word-display {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--choco);
+      line-height: 1.18;
+      letter-spacing: 0.01em;
+      word-break: break-word;
+      max-width: 100%;
+    }
+    .word-display.len-md { font-size: 29px; }
+    .word-display.len-lg { font-size: 24px; }
+
+    .speak-pill {
+      min-height: 46px;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      background: var(--berry);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 0 var(--berry-dark), 0 8px 18px rgba(255, 122, 162, 0.35);
+    }
+
+    .speak-pill-sm {
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: #FEF3C7;
+      border: 1.5px solid #FDE68A;
+      color: #92400E;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Soundwave Animation */
+    .wave {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 14px;
+    }
+    .wave span {
+      width: 3px;
+      height: 5px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: height 0.15s ease;
+    }
+    .is-speaking .wave span {
+      animation: soundWave 0.6s ease-in-out infinite;
+    }
+    .is-speaking .wave span:nth-child(2) { animation-delay: 0.15s; }
+    .is-speaking .wave span:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes soundWave {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    .front-hint {
+      flex-shrink: 0;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #B39B94;
+      padding-top: 8px;
+      border-top: 1.5px dashed #FCE3EB;
+    }
+
+    /* Back Face Scrollable Content */
+    .back-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px dashed #FCE3EB;
+      flex-shrink: 0;
+    }
+
+    .back-mini-word {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--choco);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cloze-toggle {
+      min-height: 34px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: #FFF7F9;
+      border: 1.5px solid #FAD5E0;
+      color: #C2416E;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cloze-toggle.active {
+      background: #D6336C;
+      border-color: #B02556;
+      color: #FFFFFF;
+    }
+
+    .back-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 2px 6px 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      touch-action: pan-y;
+    }
+
+    .meaning-zh {
+      font-size: 22px;
+      font-weight: 900;
+      color: #D6336C;
+      line-height: 1.3;
+    }
+
+    .example-box {
+      background: #FFF8FA;
+      border: 1.5px solid #FDE2EA;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .example-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .example-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #D6336C;
+    }
+
+    .example-en {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--choco);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .example-en mark {
+      background: #FEF08A;
+      color: #4A3531;
+      padding: 1px 4px;
+      border-radius: 5px;
+      font-weight: 800;
+    }
+
+    /* Cloze Blank Pill */
+    .cloze-blank {
+      display: inline-block;
+      min-width: 68px;
+      padding: 1px 10px;
+      margin: 0 2px;
+      border-radius: 8px;
+      background: #FFE0EA;
+      border: 1.5px dashed #FF7AA2;
+      color: #D6336C;
+      font-weight: 900;
+      text-align: center;
+      cursor: pointer;
+    }
+    .cloze-blank.revealed {
+      background: #FEF08A;
+      border: 1.5px solid #FACC15;
+      color: #4A3531;
+    }
+
+    .example-zh {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--choco-muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .note-box {
+      background: #ECFDF5;
+      border: 1.5px solid #BBF7D0;
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #166534;
+      line-height: 1.45;
+    }
+
+    /* Empty State */
+    .empty-state {
+      width: 100%;
+      height: 100%;
+      background: #FFFFFF;
+      border: 2.5px solid var(--border-soft);
+      border-radius: var(--radius-card);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 10px;
+    }
+    .empty-state.show { display: flex; }
+
+    /* =========================================================================
+       6. THUMB-FRIENDLY BOTTOM ACTION DOCK
+       ========================================================================= */
+    .bottom-dock {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dock-meta {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--choco-muted);
+    }
+
+    .dock-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 1fr;
+      gap: 8px;
+    }
+
+    .dock-btn {
+      min-height: 48px;
+      border-radius: 18px;
+      font-size: 14px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: #FFFFFF;
+      border: 2px solid var(--border-soft);
+      color: var(--choco);
+      box-shadow: var(--shadow-btn);
+    }
+
+    .dock-btn-primary {
+      background: var(--berry);
+      border-color: var(--berry-dark);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--berry-dark);
+    }
+
+    .dock-btn-known {
+      background: #DCFCE7;
+      border-color: #86EFAC;
+      color: #15803D;
+      box-shadow: 0 3px 0 #86EFAC;
+    }
+
+    /* =========================================================================
+       7. SLIDE-UP LIST & SEARCH DRAWER
+       ========================================================================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(82, 61, 56, 0.35);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-width: 520px;
+      margin: 0 auto;
+      height: 88dvh;
+      background: #FFF9FA;
+      border-radius: 26px 26px 0 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 16px max(14px, env(safe-area-inset-bottom)) 16px;
+      box-shadow: 0 -10px 30px rgba(82, 61, 56, 0.18);
+      transform: translateY(102%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-sheet.open {
+      transform: translateY(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .drawer-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--choco);
+    }
+
+    .search-box {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 16px;
+      border: 2px solid var(--border-soft);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--choco);
+      outline: none;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+    .search-box:focus {
+      border-color: var(--berry);
+    }
+
+    .drawer-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 10px;
+    }
+
+    .list-item {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .list-item-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .list-item-top {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 3px;
+    }
+
+    .list-item-word {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--choco);
+    }
+
+    .list-item-zh {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--choco-muted);
+      margin-top: 2px;
+    }
+
+    .list-speak-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: var(--berry-soft);
+      color: #D6336C;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: max(76px, calc(68px + env(safe-area-inset-bottom)));
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: rgba(82, 61, 56, 0.92);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 999px;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
-<body class="min-h-screen pb-10">
+<body>
 
-  <!-- Main Container -->
-  <div class="max-w-2xl mx-auto px-4 pt-4 sm:pt-6">
+  <div class="app-shell">
 
-    <!-- Header with Cute Bear Mascot -->
-    <header class="bg-white/90 backdrop-blur-sm rounded-3xl p-4 sm:p-5 gummy-card mb-4 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <!-- Cute Inline SVG Bear Mascot holding a mini book -->
-        <div class="shrink-0 animate-float" aria-hidden="true">
-          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Ears -->
-            <circle cx="17" cy="18" r="8" fill="#D9A077"/>
-            <circle cx="17" cy="18" r="4.5" fill="#FFC2CD"/>
-            <circle cx="47" cy="18" r="8" fill="#D9A077"/>
-            <circle cx="47" cy="18" r="4.5" fill="#FFC2CD"/>
-            <!-- Head -->
-            <ellipse cx="32" cy="33" rx="21" ry="19" fill="#E6B38A"/>
-            <!-- Snout -->
-            <ellipse cx="32" cy="37" rx="8.5" ry="6.5" fill="#FFF3E6"/>
-            <!-- Eyes -->
-            <circle cx="24" cy="30" r="2.6" fill="#4A3531"/>
-            <circle cx="23.2" cy="29.2" r="0.9" fill="#FFFFFF"/>
-            <circle cx="40" cy="30" r="2.6" fill="#4A3531"/>
-            <circle cx="39.2" cy="29.2" r="0.9" fill="#FFFFFF"/>
-            <!-- Blush -->
-            <ellipse cx="18.5" cy="35" rx="3.8" ry="2.2" fill="#FF9EB5" fill-opacity="0.7"/>
-            <ellipse cx="45.5" cy="35" rx="3.8" ry="2.2" fill="#FF9EB5" fill-opacity="0.7"/>
-            <!-- Nose & Smile -->
-            <ellipse cx="32" cy="34.8" rx="2.4" ry="1.7" fill="#5C4742"/>
-            <path d="M29.2 38.2C30.2 39.6 31.3 39.6 32 38.6C32.7 39.6 33.8 39.6 34.8 38.2" stroke="#5C4742" stroke-width="1.8" stroke-linecap="round"/>
-            <!-- Cute Mini Book -->
-            <rect x="20" y="46" width="24" height="13" rx="3" fill="#FF8FA3"/>
-            <path d="M32 46V59" stroke="#FFFFFF" stroke-width="2"/>
-            <circle cx="10" cy="10" r="2" fill="#FFD166"/>
-            <path d="M55 11L56.2 13.5L59 14L57 16L57.5 18.8L55 17.5L52.5 18.8L53 16L51 14L53.8 13.5L55 11Z" fill="#FFD166"/>
-          </svg>
-        </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <h1 class="text-lg sm:text-xl font-black tracking-tight text-[#5C4742]">期末考隨身單字卡</h1>
-            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#FFE4E8] text-[#D95972]">161 詞</span>
-          </div>
-          <p id="mascot-msg" class="text-xs sm:text-sm text-[#8C736C] mt-0.5 truncate">今天也很棒喔，一起輕鬆背單字 ✨</p>
+    <!-- 1. COMPACT CUTE HEADER -->
+    <header class="app-header">
+      <div class="brand">
+        <!-- Cute Inline SVG Smiling Bear Mascot -->
+        <svg class="mascot" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="16" cy="18" r="8" fill="#D9A077"/>
+          <circle cx="16" cy="18" r="4.5" fill="#FFC2D4"/>
+          <circle cx="48" cy="18" r="8" fill="#D9A077"/>
+          <circle cx="48" cy="18" r="4.5" fill="#FFC2D4"/>
+          <ellipse cx="32" cy="34" rx="22" ry="19" fill="#E8B892"/>
+          <ellipse cx="32" cy="38" rx="8.5" ry="6.5" fill="#FFF4E8"/>
+          <circle cx="24" cy="31" r="2.7" fill="#4A3531"/>
+          <circle cx="23.2" cy="30.2" r="1" fill="#FFFFFF"/>
+          <circle cx="40" cy="31" r="2.7" fill="#4A3531"/>
+          <circle cx="39.2" cy="30.2" r="1" fill="#FFFFFF"/>
+          <ellipse cx="18" cy="36" rx="3.8" ry="2.2" fill="#FF9EB5" fill-opacity="0.75"/>
+          <ellipse cx="46" cy="36" rx="3.8" ry="2.2" fill="#FF9EB5" fill-opacity="0.75"/>
+          <ellipse cx="32" cy="35.6" rx="2.5" ry="1.8" fill="#523D38"/>
+          <path d="M29 39C30 40.5 31.3 40.5 32 39.4C32.7 40.5 34 40.5 35 39" stroke="#523D38" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M54 9L55.3 11.8L58.4 12.2L56.1 14.3L56.7 17.3L54 15.8L51.3 17.3L51.9 14.3L49.6 12.2L52.7 11.8L54 9Z" fill="#FFD166"/>
+        </svg>
+        <div>
+          <div class="brand-title">期末單字卡 🍓</div>
+          <div class="brand-sub" id="mascot-sub">Unit 5 · 6 · 11 隨身背</div>
         </div>
       </div>
 
-      <!-- Speed Toggle & Mode Toggle -->
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="speed-btn" type="button" title="切換發音語速"
-          class="gummy-btn px-2.5 py-2 rounded-2xl bg-[#FFF3CD] text-[#8A6116] text-xs font-bold border border-[#FFE08A] flex items-center gap-1">
-          <span>🐢</span><span id="speed-label">1.0x</span>
+      <div class="header-actions">
+        <button id="speed-btn" class="icon-btn" type="button" aria-label="切換發音語速">
+          <span id="speed-text">1.0x</span>
         </button>
-        <button id="mode-btn" type="button"
-          class="gummy-btn px-3 py-2 rounded-2xl bg-[#E8F8F0] text-[#2A7B56] text-xs font-bold border border-[#B8EBD0]">
-          📋 列表
-        </button>
+        <button id="shuffle-btn" class="icon-btn" type="button" aria-label="隨機洗牌">🔀</button>
+        <button id="list-btn" class="icon-btn" type="button" aria-label="單字列表與搜尋">📋</button>
       </div>
     </header>
 
-    <!-- Unit Filter Pills -->
-    <nav class="flex items-center gap-2 overflow-x-auto pb-2 mb-3 no-scrollbar" aria-label="單元篩選">
-      <button data-filter="all" class="filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition-all">
-        🌈 全部
-      </button>
-      <button data-filter="U5" class="filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition-all">
-        🍓 Unit 5
-      </button>
-      <button data-filter="U6" class="filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition-all">
-        🍋 Unit 6
-      </button>
-      <button data-filter="U11" class="filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition-all">
-        🍃 Unit 11
-      </button>
-      <button data-filter="fav" class="filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition-all">
-        ⭐ 不熟收藏 (<span id="fav-count">0</span>)
-      </button>
-    </nav>
-
-    <!-- Progress Bar -->
-    <div class="bg-white/80 rounded-2xl px-4 py-2.5 border border-[#FFE4E8] mb-4">
-      <div class="flex items-center justify-between text-xs font-bold text-[#8C736C] mb-1.5">
-        <span id="progress-text">第 1 / 161 張</span>
-        <span id="mastered-text">✅ 已熟記 0 / 161</span>
+    <!-- 2. HORIZONTAL FILTER BAR & PROGRESS -->
+    <section class="filter-section">
+      <div class="filter-bar" id="filter-bar" role="tablist">
+        <button class="filter-pill" data-filter="all" type="button">全部 <span class="pill-count" id="cnt-all">0</span></button>
+        <button class="filter-pill" data-filter="U5" type="button">🍓 Unit 5 <span class="pill-count" id="cnt-U5">0</span></button>
+        <button class="filter-pill" data-filter="U6" type="button">🍵 Unit 6 <span class="pill-count" id="cnt-U6">0</span></button>
+        <button class="filter-pill" data-filter="U11" type="button">🍇 Unit 11 <span class="pill-count" id="cnt-U11">0</span></button>
+        <button class="filter-pill" data-filter="starred" type="button">⭐ 收藏 <span class="pill-count" id="cnt-starred">0</span></button>
+        <button class="filter-pill" data-filter="unknown" type="button">未熟記 <span class="pill-count" id="cnt-unknown">0</span></button>
       </div>
-      <div class="w-full h-2.5 bg-[#FCEAEF] rounded-full overflow-hidden">
-        <div id="progress-bar" class="h-full bg-gradient-to-r from-[#FF8FA3] via-[#FFB3C1] to-[#FFD166] rounded-full transition-all duration-300" style="width: 1%"></div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-label" id="progress-label">已熟記 0 / 177</div>
       </div>
-    </div>
+    </section>
 
-    <!-- ==================== FLASHCARD MODE ==================== -->
-    <main id="flashcard-view">
-
-      <!-- Empty State (e.g. Favorites empty) -->
-      <div id="empty-state" class="hidden bg-white rounded-3xl p-10 text-center gummy-card">
-        <div class="text-5xl mb-3">🧸</div>
-        <p class="text-base font-bold text-[#5C4742] mb-1">目前還沒有收藏不熟的單字喔！</p>
-        <p class="text-xs text-[#8C736C] mb-5">在單字卡下方點選「⭐ 收藏」，就能把容易忘記的單字集中複習。</p>
-        <button id="back-to-all-btn" type="button" class="gummy-btn gummy-btn-pink px-5 py-2.5 rounded-2xl text-sm font-bold">
-          回到全部單字
-        </button>
+    <!-- 3. CENTRAL BIG FLASHCARD STAGE -->
+    <main class="stage" id="stage">
+      <!-- Empty State -->
+      <div class="empty-state" id="empty-state">
+        <div style="font-size: 46px;">🧸</div>
+        <div style="font-size: 16px; font-weight: 900;" id="empty-title">這個分類目前沒有單字喔！</div>
+        <div style="font-size: 13px; color: var(--choco-muted);" id="empty-desc">點選下方按鈕回到全部單字繼續複習吧 ✨</div>
+        <button id="reset-filter-btn" class="speak-pill" type="button" style="margin-top: 6px;">回到全部單字</button>
       </div>
 
-      <!-- 3D Flip Card Wrapper -->
-      <div id="card-stage" class="perspective-1000 select-none">
-        <div id="flip-card" class="flip-card-inner cursor-pointer" role="button" tabindex="0" aria-label="點擊翻轉單字卡">
+      <!-- Swipe & Flip Wrapper -->
+      <div class="card-swipe-wrap" id="swipe-wrap">
+        <div class="flip-card" id="flip-card" role="button" tabindex="0" aria-label="點擊翻轉單字卡">
 
           <!-- FRONT FACE -->
-          <div class="flip-card-face gummy-card p-5 sm:p-7 justify-between">
-            <!-- Top Row: Separate Unit Badge & POS Badge (NEVER on same line as word) -->
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span id="front-unit-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold">
-                🍓 Unit 5 · Part A
-              </span>
-              <span id="front-pos-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#F3EEFF] text-[#6B4E9B] border border-[#E2D4FF]">
-                adj. / n.
-              </span>
+          <div class="card-face card-front">
+            <!-- Top Row: Separate Unit & POS Badges (NEVER on same line as word) -->
+            <div class="card-top-row">
+              <div class="badges-group">
+                <span class="badge badge-u5" id="front-unit-badge">Unit 5 · Part A</span>
+                <span class="badge badge-pos" id="front-pos-badge">adj.</span>
+              </div>
+              <button id="star-btn" class="star-btn" type="button" aria-label="收藏不熟單字">☆</button>
             </div>
 
-            <!-- Center: PURE English Word / Phrase ONLY -->
-            <div class="my-auto py-6 text-center flex flex-col items-center justify-center">
-              <div id="front-word" class="font-en text-3xl sm:text-5xl font-bold text-[#4A3531] tracking-wide leading-tight break-words max-w-full">
-                latest
-              </div>
-
-              <!-- Pure English TTS Button -->
-              <button id="speak-word-btn" type="button"
-                class="gummy-btn gummy-btn-pink mt-7 px-5 py-2.5 rounded-full text-sm font-bold inline-flex items-center gap-2">
-                <span class="text-base">🔊</span>
-                <span>聽單字發音</span>
+            <!-- Center: PURE English Word + Pure Pronunciation Button -->
+            <div class="front-center">
+              <div class="word-display" id="front-word">latest</div>
+              <button id="speak-word-btn" class="speak-pill" type="button">
+                <span>🔊 聽單字發音</span>
+                <span class="wave" aria-hidden="true"><span></span><span></span><span></span></span>
               </button>
             </div>
 
             <!-- Bottom Hint -->
-            <div class="flex items-center justify-between text-xs text-[#A8928B] pt-2 border-t border-dashed border-[#F7DCE2]">
-              <span id="front-status-pill" class="font-bold text-[#2A7B56] opacity-0 transition-opacity">✅ 已熟記</span>
-              <span>輕點卡片翻面看例句 👆</span>
-            </div>
+            <div class="front-hint">👆 點卡片翻面看例句 · 左右滑換張</div>
           </div>
 
           <!-- BACK FACE -->
-          <div class="flip-card-face flip-card-back gummy-card p-5 sm:p-6 justify-between">
-            <!-- Top Row -->
-            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-dashed border-[#F7DCE2]">
-              <div class="flex items-center gap-2 min-w-0">
-                <span id="back-word-mini" class="font-en text-lg font-bold text-[#4A3531] truncate">latest</span>
-                <span id="back-pos-mini" class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#F3EEFF] text-[#6B4E9B]">adj. / n.</span>
+          <div class="card-face card-back">
+            <div class="back-top-row">
+              <div class="badges-group" style="flex: 1;">
+                <span class="badge badge-u5" id="back-unit-badge">U5</span>
+                <span class="badge badge-pos" id="back-pos-badge">adj.</span>
+                <span class="back-mini-word" id="back-word-mini">latest</span>
               </div>
-              <button id="speak-word-back-btn" type="button" title="朗讀單字"
-                class="gummy-btn shrink-0 px-2.5 py-1 rounded-full bg-[#FFE4E8] text-[#D95972] text-xs font-bold">
-                🔊 單字
-              </button>
+              <button id="cloze-btn" class="cloze-toggle" type="button">🙈 挖空測驗</button>
             </div>
 
-            <!-- Middle Scrollable Content -->
-            <div class="my-auto py-3 space-y-3.5 overflow-y-auto cute-scroll max-h-[245px]">
-              <!-- Chinese Meaning -->
-              <div>
-                <div class="text-[11px] font-bold text-[#A8928B] mb-0.5">中文解釋</div>
-                <div id="back-zh" class="text-xl sm:text-2xl font-black text-[#D95972] leading-snug">
-                  最新的；最近的；最新消息
-                </div>
-              </div>
+            <div class="back-scroll" id="back-scroll">
+              <div class="meaning-zh" id="back-zh">最新的；最近的</div>
 
-              <!-- Example Box -->
-              <div class="bg-[#FFF9F5] border-2 border-[#FCE4EC] rounded-2xl p-3.5">
-                <div class="flex items-center justify-between gap-2 mb-1.5">
-                  <span class="text-[11px] font-bold text-[#E06A80]">📖 課本原版例句</span>
-                  <button id="speak-example-btn" type="button"
-                    class="gummy-btn px-3 py-1 rounded-full bg-[#FFE599] text-[#7A540E] text-xs font-bold inline-flex items-center gap-1">
-                    <span>🔊</span><span>聽例句發音</span>
+              <div class="example-box">
+                <div class="example-header">
+                  <span class="example-tag">📖 課本原版例句</span>
+                  <button id="speak-ex-btn" class="speak-pill-sm" type="button">
+                    <span>🔊 聽例句</span>
+                    <span class="wave" aria-hidden="true"><span></span><span></span><span></span></span>
                   </button>
                 </div>
-                <p id="back-example-en" class="font-en text-sm sm:text-base text-[#4A3531] leading-relaxed mb-1.5"></p>
-                <p id="back-example-zh" class="text-xs sm:text-sm text-[#7A635C] leading-relaxed"></p>
+                <p class="example-en" id="back-en-ex"></p>
+                <p class="example-zh" id="back-zh-ex"></p>
               </div>
 
-              <!-- Note / Tip -->
-              <div id="back-note-wrap" class="bg-[#E8F8F0] border border-[#B8EBD0] rounded-xl px-3 py-2 text-xs text-[#236B4A] leading-relaxed">
-                <span class="font-bold">💡 小提醒：</span><span id="back-note"></span>
-              </div>
-            </div>
-
-            <!-- Bottom Hint -->
-            <div class="text-right text-[11px] text-[#A8928B] pt-1">
-              輕點卡片翻回正面 🔄
+              <div class="note-box" id="back-note" style="display: none;"></div>
             </div>
           </div>
 
         </div>
-      </div>
-
-      <!-- Controls Below Card -->
-      <div id="card-controls" class="mt-5 space-y-3">
-        <!-- Primary Navigation -->
-        <div class="grid grid-cols-2 gap-3">
-          <button id="prev-btn" type="button"
-            class="gummy-btn py-3 rounded-2xl bg-white border-2 border-[#FFE4E8] text-[#5C4742] font-bold text-sm flex items-center justify-center gap-1.5">
-            <span>⬅️</span><span>上一張</span>
-          </button>
-          <button id="next-btn" type="button"
-            class="gummy-btn gummy-btn-pink py-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-1.5">
-            <span>下一張</span><span>➡️</span>
-          </button>
-        </div>
-
-        <!-- Secondary Actions -->
-        <div class="grid grid-cols-3 gap-2.5">
-          <button id="fav-btn" type="button"
-            class="gummy-btn py-2.5 rounded-2xl bg-white border-2 border-[#FFE599] text-[#8A6116] font-bold text-xs sm:text-sm flex items-center justify-center gap-1">
-            <span id="fav-icon">☆</span><span>收藏</span>
-          </button>
-          <button id="master-btn" type="button"
-            class="gummy-btn py-2.5 rounded-2xl bg-white border-2 border-[#B8EBD0] text-[#2A7B56] font-bold text-xs sm:text-sm flex items-center justify-center gap-1">
-            <span id="master-icon">⬜</span><span>已熟記</span>
-          </button>
-          <button id="shuffle-btn" type="button"
-            class="gummy-btn py-2.5 rounded-2xl bg-white border-2 border-[#E2D4FF] text-[#6B4E9B] font-bold text-xs sm:text-sm flex items-center justify-center gap-1">
-            <span>🔀</span><span>隨機洗牌</span>
-          </button>
-        </div>
-
-        <!-- Keyboard & Swipe Tip -->
-        <p class="text-center text-[11px] text-[#A8928B] pt-1">
-          手機可左右滑動切卡 ｜ 電腦可用 <kbd class="px-1.5 py-0.5 bg-white rounded border border-[#EED8DD]">Space</kbd> 翻面、<kbd class="px-1.5 py-0.5 bg-white rounded border border-[#EED8DD]">←</kbd><kbd class="px-1.5 py-0.5 bg-white rounded border border-[#EED8DD]">→</kbd> 切卡、<kbd class="px-1.5 py-0.5 bg-white rounded border border-[#EED8DD]">S</kbd> 聽發音
-        </p>
       </div>
     </main>
 
-    <!-- ==================== LIST MODE ==================== -->
-    <section id="list-view" class="hidden space-y-3">
-      <!-- Search Input -->
-      <div class="relative">
-        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-base">🔍</span>
-        <input id="search-input" type="text" placeholder="搜尋英文單字、中文解釋或例句..."
-          class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border-2 border-[#FFE4E8] text-sm text-[#5C4742] focus:outline-none focus:border-[#FF8FA3] shadow-sm" />
+    <!-- 4. THUMB-FRIENDLY BOTTOM ACTION DOCK -->
+    <footer class="bottom-dock">
+      <div class="dock-meta" id="card-counter">1 / 177</div>
+      <div class="dock-buttons">
+        <button id="prev-btn" class="dock-btn" type="button">◀ 上一張</button>
+        <button id="known-btn" class="dock-btn" type="button">✅ 記住了</button>
+        <button id="next-btn" class="dock-btn dock-btn-primary" type="button">下一張 ▶</button>
       </div>
-
-      <!-- Word List Container -->
-      <div id="word-list-container" class="space-y-2.5"></div>
-    </section>
+    </footer>
 
   </div>
 
-  <!-- Cute Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#5C4742] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-lg pointer-events-none"></div>
+  <!-- SLIDE-UP LIST & SEARCH DRAWER -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer-sheet" id="drawer-sheet" aria-label="單字列表與搜尋">
+    <div class="drawer-header">
+      <div class="drawer-title" id="drawer-title">📋 單字總表</div>
+      <button id="close-drawer-btn" class="icon-btn" type="button" aria-label="關閉列表">✕</button>
+    </div>
+    <input id="search-input" class="search-box" type="search" placeholder="🔍 搜尋英文單字或中文意思..." autocomplete="off" />
+    <div class="drawer-list" id="drawer-list"></div>
+  </aside>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // =========================================================================
-    // 1. COMPLETE VOCABULARY DATA (161 ITEMS: UNIT 5, UNIT 6, UNIT 11)
-    // =========================================================================
-    const VOCAB_DATA = [
-      // -------------------- UNIT 5: Warm-Up --------------------
-      { id: 1, unit: "U5", part: "Warm-Up", word: "purpose", ttsWord: "purpose", pos: "n.", zh: "目的", exampleEn: "Ask yourself what the purpose and goals of the meeting are.", exampleZh: "問自己這些會議的目的與目標是什麼。", note: "Warm-Up 核心單字" },
-      { id: 2, unit: "U5", part: "Warm-Up", word: "predict", ttsWord: "predict", pos: "v.", zh: "預想；預測", exampleEn: "Try to predict what will happen during the meeting.", exampleZh: "試著預想會議中會發生什麼事。", note: "Warm-Up 核心單字" },
-      { id: 3, unit: "U5", part: "Warm-Up", word: "agenda", ttsWord: "agenda", pos: "n.", zh: "議程", exampleEn: "Set an agenda that lists the different topics to be discussed.", exampleZh: "制定議程，列出待討論的不同議題。", note: "Warm-Up 核心單字" },
-      { id: 4, unit: "U5", part: "Warm-Up", word: "equipment", ttsWord: "equipment", pos: "n.", zh: "設備", exampleEn: "Identify and test equipment before going into the meeting.", exampleZh: "確認所需的設備並在會議前測試。", note: "Warm-Up 核心單字（不可數名詞）" },
-      { id: 5, unit: "U5", part: "Warm-Up", word: "record", ttsWord: "record", pos: "v.", zh: "記錄", exampleEn: "Give someone the job of taking notes to record what is said.", exampleZh: "指派某人記下會議中談論過的事。", note: "Warm-Up 核心單字" },
-      { id: 6, unit: "U5", part: "Warm-Up", word: "expected", ttsWord: "expected", pos: "adj.", zh: "預期的；期待的", exampleEn: "Tell meeting members what will be expected of them in the meeting.", exampleZh: "告訴與會成員你期待他們在會議中有何貢獻。", note: "Warm-Up 核心單字" },
+    /* =========================================================================
+       1. COMPLETE VOCABULARY DATASET (177 ITEMS: UNIT 5, UNIT 6, UNIT 11)
+       ========================================================================= */
+    const VOCAB = [
+      // -------------------- Unit 5: Warm-Up --------------------
+      { id: 1, unit: "U5", part: "Warm-Up", word: "purpose", speakWord: "purpose", pos: "n.", zh: "目的", enEx: "Ask yourself what the purpose and goals of the meeting are.", zhEx: "問自己這些會議的目的與目標是什麼。", highlight: "purpose", note: "" },
+      { id: 2, unit: "U5", part: "Warm-Up", word: "predict", speakWord: "predict", pos: "v.", zh: "預測；預想", enEx: "Try to predict what will happen during the meeting.", zhEx: "試著預想會議中會發生什麼事。", highlight: "predict", note: "" },
+      { id: 3, unit: "U5", part: "Warm-Up", word: "agenda", speakWord: "agenda", pos: "n.", zh: "議程", enEx: "Set an agenda that lists the different topics to be discussed.", zhEx: "制定議程，列出待討論的不同議題。", highlight: "agenda", note: "" },
+      { id: 4, unit: "U5", part: "Warm-Up", word: "equipment", speakWord: "equipment", pos: "n.", zh: "設備", enEx: "Identify and test equipment before going into the meeting.", zhEx: "確認所需的設備並在會議前測試。", highlight: "equipment", note: "" },
+      { id: 5, unit: "U5", part: "Warm-Up", word: "record", speakWord: "record", pos: "v.", zh: "記錄", enEx: "Give someone the job of taking notes to record what is said.", zhEx: "指派某人記下會議中談論過的事。", highlight: "record", note: "" },
+      { id: 6, unit: "U5", part: "Warm-Up", word: "expected", speakWord: "expected", pos: "adj.", zh: "期待的；預期的", enEx: "Tell meeting members what will be expected of them in the meeting.", zhEx: "告訴與會成員你期待他們在會議中有何貢獻。", highlight: "expected", note: "" },
+      // -------------------- Unit 5: Part A --------------------
+      { id: 7, unit: "U5", part: "Part A", word: "latest", speakWord: "latest", pos: "adj.", zh: "最新的；最近的", enEx: "The latest news about Iran was that the peace talks were a success.", zhEx: "有關伊朗的最新消息是和平會談成功落幕。", highlight: "latest", note: "" },
+      { id: 8, unit: "U5", part: "Part A", word: "latest", speakWord: "latest", pos: "n.", zh: "最新的事物（或消息等）", enEx: "Our reporter, Steve Smith, has the latest on the typhoon.", zhEx: "我們的記者史提夫·史密斯有關於這個颱風的最新消息。", highlight: "latest", note: "" },
+      { id: 9, unit: "U5", part: "Part A", word: "at the latest", speakWord: "at the latest", pos: "phr.", zh: "最晚", enEx: "I should be back home by 10 p.m. at the latest.", zhEx: "我應該最晚晚上十點會回到家。", highlight: "at the latest", note: "" },
+      { id: 10, unit: "U5", part: "Part A", word: "affordable", speakWord: "affordable", pos: "adj.", zh: "負擔得起的；平價的", enEx: "This store has a great selection of affordable furniture.", zhEx: "這家店有大量各款平價家具可供挑選。", highlight: "affordable", note: "" },
+      { id: 11, unit: "U5", part: "Part A", word: "afford", speakWord: "afford", pos: "v.", zh: "提供；負擔得起；禁得起", enEx: "Annie couldn't afford a plane ticket to New York, so she took a bus.", zhEx: "安妮買不起到紐約的機票，所以她搭巴士。", highlight: "afford", note: "另有例句：The holiday afforded Harold a little extra time to get his work done." },
+      { id: 12, unit: "U5", part: "Part A", word: "unexpected", speakWord: "unexpected", pos: "adj.", zh: "意外的；突如其來的", enEx: "Her resignation was totally unexpected.", zhEx: "她的離職非常突然。", highlight: "unexpected", note: "" },
+      { id: 13, unit: "U5", part: "Part A", word: "have sth./sb. in mind", speakWord: "have something or someone in mind", pos: "phr.", zh: "想到某事物（人）", enEx: "Do you have anyone in mind for the position?", zhEx: "你有想到任何適合此職位的人嗎？", highlight: "have anyone in mind", note: "" },
+      { id: 14, unit: "U5", part: "Part A", word: "on one's mind", speakWord: "on one's mind", pos: "phr.", zh: "心裡懸著／惦記著某事", enEx: "What's on your mind, Linda? Is something bothering you?", zhEx: "琳達，妳在想什麼？有什麼事困擾妳嗎？", highlight: "on your mind", note: "" },
+      { id: 15, unit: "U5", part: "Part A", word: "be still on", speakWord: "be still on", pos: "phr.", zh: "照常舉行", enEx: "Is the sales meeting still on or has it been canceled?", zhEx: "我們是否還要開業務會議，還是已經取消了？", highlight: "still on", note: "" },
+      // -------------------- Unit 5: Part B --------------------
+      { id: 16, unit: "U5", part: "Part B", word: "classic", speakWord: "classic", pos: "adj.", zh: "經典的；典型的", enEx: "Aunt Clarice always dresses in the most classic designs.", zhEx: "克萊莉斯阿姨總是穿著最經典的款式。", highlight: "classic", note: "注意與 classical（古典的）區分" },
+      { id: 17, unit: "U5", part: "Part B", word: "classic", speakWord: "classic", pos: "n.", zh: "傑作；經典著作", enEx: "I want to read that book again. It's a classic.", zhEx: "我想再看一次那本書。它是一部經典之作。", highlight: "classic", note: "" },
+      { id: 18, unit: "U5", part: "Part B", word: "classical", speakWord: "classical", pos: "adj.", zh: "古典的", enEx: "Our boss listens to classical music in order to relax.", zhEx: "我們的老闆為了放鬆會聽古典音樂。", highlight: "classical", note: "" },
+      { id: 19, unit: "U5", part: "Part B", word: "selling point", speakWord: "selling point", pos: "n.", zh: "賣點；銷售特色", enEx: "The best selling point of this house is the swimming pool in the backyard.", zhEx: "這間房子最佳的賣點就是後院的游泳池。", highlight: "selling point", note: "" },
+      { id: 20, unit: "U5", part: "Part B", word: "reevaluate", speakWord: "reevaluate", pos: "v.", zh: "重新評估", enEx: "If we don't want to lose money, we'll have to reevaluate our investment plan.", zhEx: "如果我們不想要虧損，我們將必須重新評估我們的投資計畫。", highlight: "reevaluate", note: "" },
+      { id: 21, unit: "U5", part: "Part B", word: "evaluate", speakWord: "evaluate", pos: "v.", zh: "評估", enEx: "The company often evaluates the performance of its salesmen.", zhEx: "該公司經常評估業務員的表現。", highlight: "evaluates", note: "" },
+      { id: 22, unit: "U5", part: "Part B", word: "evaluation", speakWord: "evaluation", pos: "n.", zh: "評估；考核", enEx: "Each of our employees goes through an evaluation every six months.", zhEx: "每位員工每半年都要接受一次考核。", highlight: "evaluation", note: "" },
+      { id: 23, unit: "U5", part: "Part B", word: "chain", speakWord: "chain", pos: "n.", zh: "連鎖商店", enEx: "We're looking to open a chain of convenience stores in L.A.", zhEx: "我們預計將在洛杉磯開設連鎖便利商店。", highlight: "chain", note: "直營店 direct store / 加盟店 franchise store" },
+      { id: 24, unit: "U5", part: "Part B", word: "high-end", speakWord: "high-end", pos: "adj.", zh: "高檔的", enEx: "Fifth Avenue is known for its high-end shops.", zhEx: "第五大道以高檔名店林立而聞名。", highlight: "high-end", note: "反義詞 low-end" },
+      { id: 25, unit: "U5", part: "Part B", word: "low-end", speakWord: "low-end", pos: "adj.", zh: "低水準的；便宜的", enEx: "Although the first car I bought was a low-end model, I still loved to drive it.", zhEx: "雖然我買的第一部車是低階款式，但我還是喜歡開它。", highlight: "low-end", note: "" },
+      { id: 26, unit: "U5", part: "Part B", word: "demand", speakWord: "demand", pos: "n.", zh: "需求", enEx: "Black-and-white photo paper really isn't in high demand.", zhEx: "黑白相紙的需求量真的不高。", highlight: "demand", note: "" },
+      { id: 27, unit: "U5", part: "Part B", word: "demand", speakWord: "demand", pos: "v.", zh: "要求", enEx: "The customer demanded a refund for the broken camera.", zhEx: "那位顧客針對一台故障相機要求退款。", highlight: "demanded", note: "" },
+      { id: 28, unit: "U5", part: "Part B", word: "demanding", speakWord: "demanding", pos: "adj.", zh: "苛求的；高要求的", enEx: "Alice's job is very demanding. She always works long hours.", zhEx: "艾莉絲的工作很嚴苛。她總是長時間工作。", highlight: "demanding", note: "" },
+      { id: 29, unit: "U5", part: "Part B", word: "pick sb.'s brain(s)", speakWord: "pick someone's brain", pos: "phr.", zh: "聽取某人的意見或建議", enEx: "Can I pick your brain on the project I'm working on?", zhEx: "你對於我正在進行的這個案子有什麼想法嗎？", highlight: "pick your brain", note: "" },
+      { id: 30, unit: "U5", part: "Part B", word: "go out of style", speakWord: "go out of style", pos: "phr.", zh: "退流行", enEx: "Blue jeans will never go out of style.", zhEx: "藍色牛仔褲永不退流行。", highlight: "go out of style", note: "同義 go out of fashion / 反義 come into style" },
+      { id: 31, unit: "U5", part: "Part B", word: "come into style", speakWord: "come into style", pos: "phr.", zh: "開始流行", enEx: "These types of jackets came into style after they were worn in a Hollywood film.", zhEx: "這幾款夾克因為在好萊塢電影中被演員穿過而開始流行起來。", highlight: "came into style", note: "" },
+      { id: 32, unit: "U5", part: "Part B", word: "wrap up", speakWord: "wrap up", pos: "phr.", zh: "結束", enEx: "I'm so tired. We didn't wrap up the meeting until after 10 o'clock.", zhEx: "我好累。我們直到十點之後才結束會議。", highlight: "wrap up", note: "" },
+      // -------------------- Unit 5: Part C --------------------
+      { id: 33, unit: "U5", part: "Part C", word: "brainstorm", speakWord: "brainstorm", pos: "v.", zh: "集思廣益", enEx: "The class brainstormed ideas for a science project.", zhEx: "全班集思廣益想科學計畫的點子。", highlight: "brainstormed", note: "" },
+      { id: 34, unit: "U5", part: "Part C", word: "brainstorm", speakWord: "brainstorm", pos: "n.", zh: "集思廣益", enEx: "We're having a brainstorm session with some coworkers from the Chicago office, trying to think of a new sales strategy.", zhEx: "我們正在和芝加哥辦公室的一些同事開動腦會議，試著想出新的銷售策略。", highlight: "brainstorm", note: "" },
+      { id: 35, unit: "U5", part: "Part C", word: "futuristic", speakWord: "futuristic", pos: "adj.", zh: "未來的", enEx: "I love to watch movies with futuristic themes.", zhEx: "我喜歡看有關未來主題的電影。", highlight: "futuristic", note: "" },
+      { id: 36, unit: "U5", part: "Part C", word: "future", speakWord: "future", pos: "n.", zh: "未來", enEx: "What are you going to do in the future, after you graduate?", zhEx: "你將來畢業後打算做什麼？", highlight: "future", note: "" },
+      { id: 37, unit: "U5", part: "Part C", word: "feature", speakWord: "feature", pos: "n.", zh: "特色；功能", enEx: "This camera has too many features. I am confused.", zhEx: "這台相機有太多功能。我覺得很困惑。", highlight: "features", note: "" },
+      { id: 38, unit: "U5", part: "Part C", word: "feature", speakWord: "feature", pos: "v.", zh: "以……為特色", enEx: "This magazine features Chinese food.", zhEx: "這本雜誌以介紹中國菜為主。", highlight: "features", note: "" },
+      { id: 39, unit: "U5", part: "Part C", word: "clarify", speakWord: "clarify", pos: "v.", zh: "闡明；澄清", enEx: "I have some statistics to clarify what I am talking about.", zhEx: "我有一些統計資料能說明我所說的。", highlight: "clarify", note: "" },
+      { id: 40, unit: "U5", part: "Part C", word: "clarification", speakWord: "clarification", pos: "n.", zh: "說明", enEx: "Could I get some clarification on the rules? I don't know what to do.", zhEx: "可以替我說明一下這些規則嗎？我不知道該怎麼做。", highlight: "clarification", note: "" },
+      { id: 41, unit: "U5", part: "Part C", word: "sleek", speakWord: "sleek", pos: "adj.", zh: "時髦的；雅致的", enEx: "Chris thinks the Lamborghini is the sleekest car on the market.", zhEx: "克里斯認為藍寶堅尼是市場上最時髦的車。", highlight: "sleekest", note: "" },
+      { id: 42, unit: "U5", part: "Part C", word: "background", speakWord: "background", pos: "n.", zh: "背景", enEx: "It was a picture of my family with the church in the background.", zhEx: "這是我家人的照片，背景是教堂。", highlight: "background", note: "" },
+      { id: 43, unit: "U5", part: "Part C", word: "slogan", speakWord: "slogan", pos: "n.", zh: "標語；口號", enEx: "Finding the right slogan is the key to effective advertising.", zhEx: "找到適當的標語是有效廣告的關鍵。", highlight: "slogan", note: "" },
+      { id: 44, unit: "U5", part: "Part C", word: "catchy", speakWord: "catchy", pos: "adj.", zh: "引起注意的；琅琅上口的", enEx: "We will need a catchy name for our new product.", zhEx: "我們需要替新產品取一個有吸引力的名字。", highlight: "catchy", note: "另有例句：It came as no surprise that the catchy song became one of the band's greatest hits." },
+      { id: 45, unit: "U5", part: "Part C", word: "put heads together", speakWord: "put heads together", pos: "phr.", zh: "一起討論", enEx: "Let's put our heads together and see if we can come up with a solution.", zhEx: "我們一起來討論看看是否能找出解決之道。", highlight: "put our heads together", note: "" },
+      { id: 46, unit: "U5", part: "Part C", word: "on the same page", speakWord: "on the same page", pos: "phr.", zh: "想法一致", enEx: "Most of the people in this department are on the same page; therefore, things usually run smoothly.", zhEx: "這個部門多數人的想法是一致的；所以事情通常進行地很順利。", highlight: "on the same page", note: "" },
+      { id: 47, unit: "U5", part: "Part C", word: "reach a consensus", speakWord: "reach a consensus", pos: "phr.", zh: "達成共識", enEx: "I'm glad we've reached a consensus!", zhEx: "很高興我們達成共識了！", highlight: "reached a consensus", note: "" },
+      { id: 48, unit: "U5", part: "Part C", word: "see eye to eye", speakWord: "see eye to eye", pos: "phr.", zh: "看法一致；有共識", enEx: "I'm happy we've seen eye to eye on this project.", zhEx: "很高興我們對此專案已有共識。", highlight: "seen eye to eye", note: "" },
+      { id: 49, unit: "U5", part: "Part C", word: "call it a day", speakWord: "call it a day", pos: "phr.", zh: "結束工作", enEx: "A: I'm tired. B: Then let's call it a day.", zhEx: "A：我好累。B：那今天就到此為止。", highlight: "call it a day", note: "" },
+      { id: 50, unit: "U5", part: "Part C", word: "Now you're talking.", speakWord: "Now you're talking.", pos: "phr.", zh: "好主意。", enEx: "A: It's really hot today. We should go swimming. B: Now you're talking.", zhEx: "A：今天真熱。我們應該去游泳。B：好主意。", highlight: "Now you're talking.", note: "" },
+      // -------------------- Unit 5: Part D --------------------
+      { id: 51, unit: "U5", part: "Part D", word: "expand", speakWord: "expand", pos: "v.", zh: "擴充；擴張", enEx: "The company has expanded quickly in recent years.", zhEx: "該公司近年快速擴張。", highlight: "expanded", note: "" },
+      { id: 52, unit: "U5", part: "Part D", word: "expansion", speakWord: "expansion", pos: "n.", zh: "擴張", enEx: "The city has planned an expansion of its subway system.", zhEx: "該城市計畫擴建地下鐵系統。", highlight: "expansion", note: "" },
+      { id: 53, unit: "U5", part: "Part D", word: "operation", speakWord: "operation", pos: "n.", zh: "營運；經營", enEx: "Jack is learning how to improve his business operations.", zhEx: "傑克在學習如何改善公司營運。", highlight: "operations", note: "" },
+      { id: 54, unit: "U5", part: "Part D", word: "operate", speakWord: "operate", pos: "v.", zh: "營業；運作", enEx: "The company operates restaurants in seven different cities.", zhEx: "該公司在七個不同的城市經營餐廳。", highlight: "operates", note: "" },
+      { id: 55, unit: "U5", part: "Part D", word: "pharmaceutical", speakWord: "pharmaceutical", pos: "adj.", zh: "製藥的", enEx: "There are many pharmaceutical research labs in Montreal.", zhEx: "蒙特婁有許多製藥的研究實驗室。", highlight: "pharmaceutical", note: "" },
+      { id: 56, unit: "U5", part: "Part D", word: "pharmacy", speakWord: "pharmacy", pos: "n.", zh: "藥房", enEx: "Lisa went to the pharmacy to pick up her husband's medicine.", zhEx: "麗莎去藥房替她的先生拿藥。", highlight: "pharmacy", note: "" },
+      { id: 57, unit: "U5", part: "Part D", word: "pharmacist", speakWord: "pharmacist", pos: "n.", zh: "藥劑師", enEx: "The pharmacist gave the customer two bottles of pills.", zhEx: "藥劑師給了客人兩瓶藥丸。", highlight: "pharmacist", note: "" },
+      { id: 58, unit: "U5", part: "Part D", word: "risky", speakWord: "risky", pos: "adj.", zh: "冒險的", enEx: "Investing all of your money in a single company is risky.", zhEx: "把所有的錢投資在單一公司是很危險的。", highlight: "risky", note: "" },
+      { id: 59, unit: "U5", part: "Part D", word: "risk", speakWord: "risk", pos: "n.", zh: "風險", enEx: "Sometimes you need to take risks in order to make money.", zhEx: "有時候為了賺錢你必須冒一點風險。", highlight: "risks", note: "" },
+      { id: 60, unit: "U5", part: "Part D", word: "risk", speakWord: "risk", pos: "v.", zh: "冒……的風險", enEx: "We don't want to risk losing this client. We should give her what she wants.", zhEx: "我們不想冒著失去這名客戶的風險。我們應該答應她的要求。", highlight: "risk", note: "" },
+      { id: 61, unit: "U5", part: "Part D", word: "population", speakWord: "population", pos: "n.", zh: "人口", enEx: "Due to an extremely low birthrate, the population of this country is aging.", zhEx: "因為出生率極低，這個國家的人口正逐漸老化。", highlight: "population", note: "" },
+      { id: 62, unit: "U5", part: "Part D", word: "stereotype", speakWord: "stereotype", pos: "n.", zh: "刻板印象", enEx: "You shouldn't say women don't know how to park a car. That's just a stereotype.", zhEx: "你不應該說女人不知道怎麼停車。那只是種刻板印象。", highlight: "stereotype", note: "" },
+      { id: 63, unit: "U5", part: "Part D", word: "economic", speakWord: "economic", pos: "adj.", zh: "經濟的", enEx: "The economic situation is so bad now that you'll be lucky to find a job.", zhEx: "現在的經濟情況這麼差，能找到工作是幸運的。", highlight: "economic", note: "易混淆！economical 才是「節儉的」" },
+      { id: 64, unit: "U5", part: "Part D", word: "economical", speakWord: "economical", pos: "adj.", zh: "節約的；節儉的", enEx: "He doesn't make much money, so he is very economical.", zhEx: "他賺得不多，所以非常節儉。", highlight: "economical", note: "易混淆！economic 才是「經濟的」" },
+      { id: 65, unit: "U5", part: "Part D", word: "economy", speakWord: "economy", pos: "n.", zh: "經濟", enEx: "The economy of the seaside town depends mainly on tourism.", zhEx: "這座濱海小鎮的經濟主要仰賴觀光業。", highlight: "economy", note: "" },
+      { id: 66, unit: "U5", part: "Part D", word: "competition", speakWord: "competition", pos: "n.", zh: "競爭；競爭對手", enEx: "I don't think the supermarket sees our little store as the competition.", zhEx: "我不認為那間超市會把我們這間小店視為競爭對手。", highlight: "competition", note: "" },
+      { id: 67, unit: "U5", part: "Part D", word: "compete", speakWord: "compete", pos: "v.", zh: "競爭", enEx: "We can't compete with these companies that make their products overseas.", zhEx: "我們無法和這些在國外製造產品的公司競爭。", highlight: "compete", note: "" },
+      { id: 68, unit: "U5", part: "Part D", word: "competitive", speakWord: "competitive", pos: "adj.", zh: "競爭的；具競爭力的", enEx: "Ryan wants to make his company more competitive in the cell phone market.", zhEx: "萊恩想要使他的公司在手機市場更具競爭力。", highlight: "competitive", note: "" },
+      { id: 69, unit: "U5", part: "Part D", word: "starving", speakWord: "starving", pos: "adj.", zh: "飢餓的", enEx: "Tim hasn't eaten since yesterday. He is starving.", zhEx: "提姆從昨天開始就沒吃東西。他很餓。", highlight: "starving", note: "" },
+      { id: 70, unit: "U5", part: "Part D", word: "hands down", speakWord: "hands down", pos: "phr.", zh: "毫無疑問地", enEx: "Chocolate is hands down the most popular ice cream flavor.", zhEx: "毫無疑問地，巧克力是最受歡迎的冰淇淋口味。", highlight: "hands down", note: "" },
+      { id: 71, unit: "U5", part: "Part D", word: "When it comes to", speakWord: "When it comes to", pos: "phr.", zh: "談到……；就……而論", enEx: "When it comes to quality, this store has the best food.", zhEx: "談到品質，這間店的食物一級棒。", highlight: "When it comes to", note: "後接 N. / V-ing" },
+      { id: 72, unit: "U5", part: "Part D", word: "It's time to / for", speakWord: "It's time to", pos: "phr.", zh: "該是……的時候了", enEx: "It's time to get back to work.", zhEx: "是時候該回去工作了。", highlight: "It's time to", note: "" },
 
-      // -------------------- UNIT 5: Part A --------------------
-      { id: 7, unit: "U5", part: "Part A", word: "latest", ttsWord: "latest", pos: "adj. / n.", zh: "最新的；最近的；最新消息", exampleEn: "The latest news about Iran was that the peace talks were a success.", exampleZh: "有關伊朗的最新消息是和平會談成功落幕。", note: "另例：Our reporter, Steve Smith, has the latest on the typhoon." },
-      { id: 8, unit: "U5", part: "Part A", word: "at the latest", ttsWord: "at the latest", pos: "phr.", zh: "最晚", exampleEn: "I should be back home by 10 p.m. at the latest.", exampleZh: "我應該最晚晚上十點會回到家。", note: "常用於時間之後表示最後期限" },
-      { id: 9, unit: "U5", part: "Part A", word: "affordable", ttsWord: "affordable", pos: "adj.", zh: "負擔得起的；平價的", exampleEn: "This store has a great selection of affordable furniture.", exampleZh: "這家店有大量各款平價家具可供挑選。", note: "動詞為 afford" },
-      { id: 10, unit: "U5", part: "Part A", word: "afford", ttsWord: "afford", pos: "v.", zh: "提供；負擔得起；禁得起", exampleEn: "Annie couldn't afford a plane ticket to New York, so she took a bus.", exampleZh: "安妮買不起到紐約的機票，所以她搭巴士。", note: "另例：The holiday afforded Harold a little extra time to get his work done. / I don't think you can afford to waste time on your hair." },
-      { id: 11, unit: "U5", part: "Part A", word: "unexpected", ttsWord: "unexpected", pos: "adj.", zh: "意外的；突如其來的", exampleEn: "Her resignation was totally unexpected.", exampleZh: "她的離職非常突然。", note: "字首 un- 表「未、無」（如 unemployed, unlicensed, unprotected）" },
-      { id: 12, unit: "U5", part: "Part A", word: "have sth./sb. in mind", ttsWord: "have something in mind", pos: "phr.", zh: "想到某事物（人）", exampleEn: "Do you have anyone in mind for the position?", exampleZh: "你有想到任何適合此職位的人嗎？", note: "比較：on one's mind（心裡惦記著）" },
-      { id: 13, unit: "U5", part: "Part A", word: "on one's mind", ttsWord: "on one's mind", pos: "phr.", zh: "心裡懸著／惦記著某事", exampleEn: "What's on your mind, Linda? Is something bothering you?", exampleZh: "琳達，妳在想什麼？有什麼事困擾妳嗎？", note: "比較：have sth. in mind（想到某事）" },
-      { id: 14, unit: "U5", part: "Part A", word: "be still on", ttsWord: "be still on", pos: "phr.", zh: "照常舉行", exampleEn: "Is the sales meeting still on or has it been canceled?", exampleZh: "我們是否還要開業務會議，還是已經取消了？", note: "用來確認活動是否照計畫舉行" },
+      // -------------------- Unit 6: Part A --------------------
+      { id: 73, unit: "U6", part: "Part A", word: "portrait", speakWord: "portrait", pos: "n.", zh: "肖像；照片", enEx: "Cindy keeps a portrait of her mother on her work desk.", zhEx: "辛蒂在她的辦公桌上放一張她母親的照片。", highlight: "portrait", note: "" },
+      { id: 74, unit: "U6", part: "Part A", word: "founder", speakWord: "founder", pos: "n.", zh: "創辦人", enEx: "Who is the founder of this organization?", zhEx: "這個機構的創辦人是誰？", highlight: "founder", note: "" },
+      { id: 75, unit: "U6", part: "Part A", word: "found", speakWord: "found", pos: "v.", zh: "創辦；建立", enEx: "The college was founded by a priest in 1550.", zhEx: "一位神父在一五五○年創辦了這所大學。", highlight: "founded", note: "" },
+      { id: 76, unit: "U6", part: "Part A", word: "stand", speakWord: "stand", pos: "n.", zh: "攤子", enEx: "There is a fruit stand outside of my house.", zhEx: "我家外面有一間水果攤。", highlight: "stand", note: "" },
+      { id: 77, unit: "U6", part: "Part A", word: "stand", speakWord: "stand", pos: "v.", zh: "站著；忍受", enEx: "I can't stand the smell of cigarette smoke.", zhEx: "我無法忍受菸味。", highlight: "stand", note: "" },
+      { id: 78, unit: "U6", part: "Part A", word: "distribution", speakWord: "distribution", pos: "n.", zh: "經銷；分配", enEx: "The company can provide distribution for your goods with direct shipping.", zhEx: "公司可以將貨物直接配送給您。", highlight: "distribution", note: "" },
+      { id: 79, unit: "U6", part: "Part A", word: "distribute", speakWord: "distribute", pos: "v.", zh: "發送；分發", enEx: "The woman distributed information about the discounted clothing items.", zhEx: "那名女子散布了有關打折服飾商品的資訊。", highlight: "distributed", note: "" },
+      { id: 80, unit: "U6", part: "Part A", word: "distributor", speakWord: "distributor", pos: "n.", zh: "批發商", enEx: "We need to find a new distributor. Our current one can't handle all of the orders.", zhEx: "我們需要找一個新的批發商。我們目前的批發商無法處理全部的訂單。", highlight: "distributor", note: "" },
+      { id: 81, unit: "U6", part: "Part A", word: "start out as", speakWord: "start out as", pos: "phr.", zh: "發跡；起家", enEx: "The fast-food chain started out as a single, small takeout restaurant.", zhEx: "該速食連鎖店是以單獨一家小型的外賣餐廳起家的。", highlight: "started out as", note: "" },
+      { id: 82, unit: "U6", part: "Part A", word: "break out", speakWord: "break out", pos: "phr.", zh: "爆發；發生", enEx: "It's important to remain calm when a fire breaks out.", zhEx: "發生火災時保持鎮靜很重要。", highlight: "breaks out", note: "" },
+      { id: 83, unit: "U6", part: "Part A", word: "branch into", speakWord: "branch into", pos: "phr.", zh: "擴充（業務）", enEx: "The bank has now branched into selling insurance.", zhEx: "那間銀行現在將業務擴展至保險銷售。", highlight: "branched into", note: "" },
+      { id: 84, unit: "U6", part: "Part A", word: "branch", speakWord: "branch", pos: "n.", zh: "分公司；部門", enEx: "Denise is the new manager of the company's Southeast Asian branch office.", zhEx: "德妮絲是這間公司東南亞分公司的新任經理。", highlight: "branch", note: "" },
+      { id: 85, unit: "U6", part: "Part A", word: "be a household name", speakWord: "be a household name", pos: "phr.", zh: "家喻戶曉", enEx: "McDonald's is a household name around the world.", zhEx: "麥當勞聞名全球。", highlight: "is a household name", note: "" },
+      // -------------------- Unit 6: Part B --------------------
+      { id: 86, unit: "U6", part: "Part B", word: "compare", speakWord: "compare", pos: "v.", zh: "比較", enEx: "After comparing the two cameras, Sean decided to buy the smaller one.", zhEx: "比較過那兩台相機之後，尚恩決定買比較小的那台。", highlight: "comparing", note: "" },
+      { id: 87, unit: "U6", part: "Part B", word: "comparison", speakWord: "comparison", pos: "n.", zh: "比較", enEx: "The news story made a comparison between the American and Canadian health care systems.", zhEx: "這則新聞報導比較了美國和加拿大的健保制度。", highlight: "comparison", note: "" },
+      { id: 88, unit: "U6", part: "Part B", word: "by comparison with", speakWord: "by comparison with", pos: "phr.", zh: "相較於……；與……相比", enEx: "By comparison with other European countries, car prices in England are quite high.", zhEx: "和歐洲其他國家相比，英國的汽車價格很高。", highlight: "By comparison with", note: "" },
+      { id: 89, unit: "U6", part: "Part B", word: "eagle-eyed", speakWord: "eagle-eyed", pos: "adj.", zh: "目光銳利的；眼力好的", enEx: "My eagle-eyed lawyer warns me about the small print on the contracts I sign.", zhEx: "我的眼尖律師提醒我注意簽署的合約中以小字印刷的細則。", highlight: "eagle-eyed", note: "" },
+      { id: 90, unit: "U6", part: "Part B", word: "standout", speakWord: "standout", pos: "adj.", zh: "優秀的；傑出的", enEx: "Jim is a standout student; he has the highest GPA in the school.", zhEx: "吉姆是個傑出的學生；他的GPA全校最高。", highlight: "standout", note: "" },
+      { id: 91, unit: "U6", part: "Part B", word: "standout", speakWord: "standout", pos: "n.", zh: "特別突出的人事物；佼佼者", enEx: "There are some good restaurants around here, but the one we went to last night is a standout.", zhEx: "這附近有一些不錯的餐廳，但我們昨晚去的那間特別出色。", highlight: "standout", note: "" },
+      { id: 92, unit: "U6", part: "Part B", word: "stand out", speakWord: "stand out", pos: "phr.", zh: "脫穎而出", enEx: "Betty's red dress made her stand out in the crowd.", zhEx: "貝琪的紅色洋裝使她在人群中格外醒目。", highlight: "stand out", note: "" },
+      { id: 93, unit: "U6", part: "Part B", word: "rollout", speakWord: "rollout", pos: "n.", zh: "首次發布", enEx: "After the product rollout, we'll need to watch our sales numbers.", zhEx: "產品推出後，我們需要密切關注銷售數據。", highlight: "rollout", note: "" },
+      { id: 94, unit: "U6", part: "Part B", word: "storage", speakWord: "storage", pos: "n.", zh: "儲存；儲藏", enEx: "There is plenty of storage space in the large house.", zhEx: "這棟大房子有充足的儲物空間。", highlight: "storage", note: "" },
+      { id: 95, unit: "U6", part: "Part B", word: "stock", speakWord: "stock", pos: "v.", zh: "囤貨；儲備存貨", enEx: "The company has decided to stock more of its merchandise to avoid losses caused by supply chain issues.", zhEx: "公司已決定儲備更多商品，以避免供應鏈問題導致的損失。", highlight: "stock", note: "" },
+      { id: 96, unit: "U6", part: "Part B", word: "stock up on", speakWord: "stock up on", pos: "phr.", zh: "大量採購；囤積某物", enEx: "Be sure to stock up on batteries, candles, and food before a typhoon.", zhEx: "務必在颱風來之前儲備好電池、蠟燭和食物。", highlight: "stock up on", note: "" },
+      { id: 97, unit: "U6", part: "Part B", word: "in stock", speakWord: "in stock", pos: "phr.", zh: "有存貨", enEx: "We should call the grocery store and find out if the special cheese we want is in stock right now.", zhEx: "我們應該打電話到那家雜貨店看看我們想要的特殊起司目前是否有貨。", highlight: "in stock", note: "" },
+      { id: 98, unit: "U6", part: "Part B", word: "out of stock", speakWord: "out of stock", pos: "phr.", zh: "缺貨", enEx: "The shoes that I wanted were out of stock in my size, so I couldn't buy them.", zhEx: "我想要的那雙鞋子我的尺寸缺貨，所以我沒辦法買。", highlight: "out of stock", note: "" },
+      { id: 99, unit: "U6", part: "Part B", word: "indication", speakWord: "indication", pos: "n.", zh: "跡象、暗示；表明、顯示", enEx: "Last month's sudden increase in book sales is an indication that the author's popularity has increased greatly.", zhEx: "上個月書籍銷量突然增加顯示了這位作者的人氣激增。", highlight: "indication", note: "" },
+      { id: 100, unit: "U6", part: "Part B", word: "figure", speakWord: "figure", pos: "n.", zh: "數字", enEx: "The accountant checked the figures on the report twice.", zhEx: "會計仔細檢查了報告中的數字兩次。", highlight: "figures", note: "" },
+      { id: 101, unit: "U6", part: "Part B", word: "take a dive", speakWord: "take a dive", pos: "phr.", zh: "暴跌；突降", enEx: "The stock market took a steep dive during the 2008 financial crisis.", zhEx: "二○○八年金融危機期間，股價大幅下跌。", highlight: "took a steep dive", note: "" },
+      // -------------------- Unit 6: Part C --------------------
+      { id: 102, unit: "U6", part: "Part C", word: "market share", speakWord: "market share", pos: "n.", zh: "市場占有率", enEx: "The corporation's market share is up three percent this quarter.", zhEx: "這間公司本季增加了百分之三的市占率。", highlight: "market share", note: "" },
+      { id: 103, unit: "U6", part: "Part C", word: "the lion's share", speakWord: "the lion's share", pos: "phr.", zh: "最大或最好的一份", enEx: "Belinda did the lion's share of the work for her team.", zhEx: "貝琳達為她的團隊處理大部分的工作。", highlight: "the lion's share", note: "" },
+      { id: 104, unit: "U6", part: "Part C", word: "fair share of", speakWord: "fair share of", pos: "phr.", zh: "有許多的……；遇到過多的……", enEx: "Rita has had more than her fair share of disappointments in life.", zhEx: "麗塔在生命中遭受了太多的挫折。", highlight: "fair share of", note: "" },
+      { id: 105, unit: "U6", part: "Part C", word: "Web browser", speakWord: "Web browser", pos: "n.", zh: "網路瀏覽器", enEx: "Most people use one of the three major Web browsers.", zhEx: "多數人使用三大網路瀏覽器之一。", highlight: "Web browsers", note: "" },
+      { id: 106, unit: "U6", part: "Part C", word: "browse", speakWord: "browse", pos: "v.", zh: "瀏覽；隨意觀看", enEx: "I spend at least two hours browsing the Internet every day.", zhEx: "我每天至少花兩小時瀏覽網路。", highlight: "browsing", note: "" },
+      { id: 107, unit: "U6", part: "Part C", word: "portion", speakWord: "portion", pos: "n.", zh: "部分；比例；一份", enEx: "The biggest portion of our revenue comes from retail sales.", zhEx: "我們最大部分的收益來自零售業績。", highlight: "portion", note: "" },
+      { id: 108, unit: "U6", part: "Part C", word: "represent", speakWord: "represent", pos: "v.", zh: "代表；象徵", enEx: "This line represents the changes in the value of the stocks over time.", zhEx: "這條線表示股價長期以來的變化。", highlight: "represents", note: "" },
+      { id: 109, unit: "U6", part: "Part C", word: "representative", speakWord: "representative", pos: "n.", zh: "代表人", enEx: "A representative of our company will meet you at the airport.", zhEx: "本公司的代表會在機場與您碰面。", highlight: "representative", note: "" },
+      { id: 110, unit: "U6", part: "Part C", word: "dominate", speakWord: "dominate", pos: "v.", zh: "在……中占主要地位；支配", enEx: "Tech Phone has dominated the cell phone industry for years.", zhEx: "Tech Phone 公司已經稱霸手機產業很多年了。", highlight: "dominated", note: "" },
+      { id: 111, unit: "U6", part: "Part C", word: "domination", speakWord: "domination", pos: "n.", zh: "支配；控制", enEx: "FineAir's domination of the Asian airline market is likely to continue.", zhEx: "FineAir 很有可能持續稱霸亞洲的航空市場。", highlight: "domination", note: "" },
+      { id: 112, unit: "U6", part: "Part C", word: "dominant", speakWord: "dominant", pos: "adj.", zh: "占優勢的；主導的", enEx: "The Internet has become the dominant source of information in the world.", zhEx: "網路已變成全球最主要的資訊來源。", highlight: "dominant", note: "" },
+      { id: 113, unit: "U6", part: "Part C", word: "respectively", speakWord: "respectively", pos: "adv.", zh: "分別地", enEx: "Emily and James are four and eight years old, respectively.", zhEx: "艾蜜莉和詹姆士分別是四歲和八歲。", highlight: "respectively", note: "" },
+      { id: 114, unit: "U6", part: "Part C", word: "respective", speakWord: "respective", pos: "adj.", zh: "分別的", enEx: "All photos on the website are owned by the respective photographers.", zhEx: "網站上所有的照片皆由不同的攝影者所有。", highlight: "respective", note: "" },
+      { id: 115, unit: "U6", part: "Part C", word: "account for", speakWord: "account for", pos: "phr.", zh: "占（比例）；解釋；導致", enEx: "Sylvia's deals accounted for almost one third of total sales last year.", zhEx: "希薇亞去年的業績占了將近全部的三分之一。", highlight: "accounted for", note: "" },
+      // -------------------- Unit 6: Part D --------------------
+      { id: 116, unit: "U6", part: "Part D", word: "examine", speakWord: "examine", pos: "v.", zh: "探討；檢視；檢查", enEx: "After collecting the data, a team of experts will examine it and make a report.", zhEx: "在搜集數據之後，一群專家會加以檢視並提交報告。", highlight: "examine", note: "" },
+      { id: 117, unit: "U6", part: "Part D", word: "plunge", speakWord: "plunge", pos: "v.", zh: "大幅下降", enEx: "Demand for our product plunged following the negative news reports.", zhEx: "在負面的新聞報導之後，我們產品的需求量急遽下降。", highlight: "plunged", note: "" },
+      { id: 118, unit: "U6", part: "Part D", word: "plunge", speakWord: "plunge", pos: "n.", zh: "大幅下降", enEx: "There was a plunge in sales of 25% last year, mainly because a lack of return customers.", zhEx: "去年銷售額下降了百分之二十五，主要原因是沒有顧客回購。", highlight: "plunge", note: "" },
+      { id: 119, unit: "U6", part: "Part D", word: "decline", speakWord: "decline", pos: "n.", zh: "減少；降低", enEx: "Unfortunately, there was a decline in profits last month due to costly purchases.", zhEx: "很遺憾地，由於高昂的開銷，上個月的營收有所下降。", highlight: "decline", note: "" },
+      { id: 120, unit: "U6", part: "Part D", word: "decline", speakWord: "decline", pos: "v.", zh: "減少；降低", enEx: "The number of employees has declined from 283 to 252.", zhEx: "員工的數量從兩百八十三名減少到兩百五十二名。", highlight: "declined", note: "" },
+      { id: 121, unit: "U6", part: "Part D", word: "surge", speakWord: "surge", pos: "v.", zh: "激增", enEx: "Sales began to surge as soon as the word got out.", zhEx: "消息一傳播出去，銷售額就開始增加。", highlight: "surge", note: "" },
+      { id: 122, unit: "U6", part: "Part D", word: "surge", speakWord: "surge", pos: "n.", zh: "劇烈增加", enEx: "Our workload has increased recently as there has been a surge in business.", zhEx: "隨著銷售量增加，我們的工作量也增加了。", highlight: "surge", note: "" },
+      { id: 123, unit: "U6", part: "Part D", word: "enormously", speakWord: "enormously", pos: "adv.", zh: "大幅地；非常地", enEx: "The takeover will allow us to grow our customer base enormously.", zhEx: "這筆收購案將讓我們得以大幅擴充我們的顧客群。", highlight: "enormously", note: "同義 tremendously" },
+      { id: 124, unit: "U6", part: "Part D", word: "tremendously", speakWord: "tremendously", pos: "adv.", zh: "極大地；極端地", enEx: "The newly upgraded Internet connection in our office has tremendously improved workflow.", zhEx: "辦公室裡新升級的網路速度大大改善了工作流程。", highlight: "tremendously", note: "" },
+      { id: 125, unit: "U6", part: "Part D", word: "significantly", speakWord: "significantly", pos: "adv.", zh: "可觀地", enEx: "Denise's work improved significantly after she became happier in her social life.", zhEx: "丹妮絲在社交生活中更開心之後，工作上也有了可觀的進步。", highlight: "significantly", note: "" },
+      { id: 126, unit: "U6", part: "Part D", word: "significant", speakWord: "significant", pos: "adj.", zh: "數量相當大的；顯著的", enEx: "There's been a significant rise in food prices.", zhEx: "食物的價格顯著上揚。", highlight: "significant", note: "" },
+      { id: 127, unit: "U6", part: "Part D", word: "insignificant", speakWord: "insignificant", pos: "adj.", zh: "無足輕重的；不重要的", enEx: "The amount of money I lost on the stock market was almost insignificant.", zhEx: "我在股市損失的錢微乎其微。", highlight: "insignificant", note: "" },
+      { id: 128, unit: "U6", part: "Part D", word: "consecutive", speakWord: "consecutive", pos: "adj.", zh: "連續不斷的", enEx: "Our team worked overtime for three consecutive weeks in order to complete the important project in time.", zhEx: "我們的團隊已經連續加班了三週，為了及時完成那個重要的專案。", highlight: "consecutive", note: "" },
+      { id: 129, unit: "U6", part: "Part D", word: "consecutively", speakWord: "consecutively", pos: "adv.", zh: "連續地 (= in a row)", enEx: "So far this year, the basketball team has not won more than three games consecutively.", zhEx: "今年截至目前為止，這支籃球隊未曾連勝超過三場。", highlight: "consecutively", note: "" },
+      { id: 130, unit: "U6", part: "Part D", word: "remainder", speakWord: "remainder", pos: "n.", zh: "剩餘部分", enEx: "Only 80 percent of the team attended the meeting, so the remainder were sent copies of the PPT and minutes via e-mail.", zhEx: "只有八成的團隊成員出席會議，所以剩下的其他人透過電子郵件收到了簡報和會議記錄。", highlight: "remainder", note: "" },
+      { id: 131, unit: "U6", part: "Part D", word: "pay off", speakWord: "pay off", pos: "phr.", zh: "得到好結果；付清", enEx: "We have to work extra hard in the beginning to establish the company, but it will pay off in the end.", zhEx: "我們在建立公司的初期需要格外努力，但最終一切會是值得的。", highlight: "pay off", note: "另有例句：Nancy has finally paid off her credit card debts." },
+      { id: 132, unit: "U6", part: "Part D", word: "bounce back", speakWord: "bounce back", pos: "phr.", zh: "回升", enEx: "The firm had a tough year with sales dropping, but they're hoping to bounce back soon with a new strategy.", zhEx: "該公司因為銷售減少度過慘澹的一年，但他們希望可以靠著新的策略絕地重生。", highlight: "bounce back", note: "" },
+      { id: 133, unit: "U6", part: "Part D", word: "set a record", speakWord: "set a record", pos: "phr.", zh: "創造紀錄", enEx: "Congratulations to the employee of the month, Ben Thomas, who set a new monthly sales record of $442,000.", zhEx: "恭喜本月最佳員工，班·湯姆士，他創下單月四十四萬兩千元的銷售紀錄。", highlight: "set a new monthly sales record", note: "" },
+      { id: 134, unit: "U6", part: "Part D", word: "off the record", speakWord: "off the record", pos: "phr.", zh: "不留紀錄的；非正式的", enEx: "The policeman would only speak to the reporter off the record.", zhEx: "那個警察只會在不留紀錄的情況下和那名記者說話。", highlight: "off the record", note: "" },
+      { id: 135, unit: "U6", part: "Part D", word: "on record", speakWord: "on record", pos: "phr.", zh: "有紀錄的", enEx: "Peter has the fastest time on record at our school for running twice around the track.", zhEx: "彼德創下我們學校跑道跑兩圈的最快紀錄。", highlight: "on record", note: "" },
+      { id: 136, unit: "U6", part: "Part D", word: "without a doubt", speakWord: "without a doubt", pos: "phr.", zh: "毫無疑問地", enEx: "Online sales are without a doubt going to keep growing over the next few years.", zhEx: "線上銷售毫無疑問地會在未來幾年持續成長。", highlight: "without a doubt", note: "" },
+      { id: 137, unit: "U6", part: "Part D", word: "onwards and upwards", speakWord: "onwards and upwards", pos: "phr.", zh: "節節高升", enEx: "I'm so glad we finally reached an agreement with the difficult client. Onwards and upwards!", zhEx: "很高興我們終於跟那個要求很多的客戶達到共識。繼續再創佳績！", highlight: "Onwards and upwards", note: "" },
+      { id: 138, unit: "U6", part: "Part D", word: "due to the fact that", speakWord: "due to the fact that", pos: "phr.", zh: "由於……；因為……", enEx: "The software didn't work due to the fact that the operating system was too old.", zhEx: "該軟體無法運作的原因是作業系統過於老舊。", highlight: "due to the fact that", note: "" },
+      { id: 139, unit: "U6", part: "Part D", word: "skyrocket", speakWord: "skyrocket", pos: "v.", zh: "大幅上升；猛增", enEx: "Sales skyrocketed after the product launched.", zhEx: "產品上市後銷售額猛增。", highlight: "skyrocketed", note: "圖表趨勢字彙（限動詞）" },
+      { id: 140, unit: "U6", part: "Part D", word: "soar", speakWord: "soar", pos: "v. / n.", zh: "大幅上升；猛增", enEx: "Profits soared in the second half of the year.", zhEx: "下半年利潤大幅上升。", highlight: "soared", note: "圖表趨勢字彙（動名同形）" },
+      { id: 141, unit: "U6", part: "Part D", word: "dip", speakWord: "dip", pos: "v. / n.", zh: "小幅下滑", enEx: "Sales dipped slightly in August.", zhEx: "八月銷售額小幅下滑。", highlight: "dipped", note: "圖表趨勢字彙（動名同形）" },
+      { id: 142, unit: "U6", part: "Part D", word: "plummet", speakWord: "plummet", pos: "v. / n.", zh: "大幅下降", enEx: "The company's share price has recently plummeted from $12 to $4.", zhEx: "該公司股價近期從 12 美元暴跌至 4 美元。", highlight: "plummeted", note: "圖表趨勢字彙（動名同形）" },
+      { id: 143, unit: "U6", part: "Part D", word: "rally", speakWord: "rally", pos: "v. / n.", zh: "回升", enEx: "Sales rallied in the second half of the year.", zhEx: "下半年銷售額回升。", highlight: "rallied", note: "圖表趨勢字彙（動名同形）" },
+      { id: 144, unit: "U6", part: "Part D", word: "fluctuate", speakWord: "fluctuate", pos: "v.", zh: "振盪；波動", enEx: "Prices began to fluctuate in the fourth quarter.", zhEx: "第四季價格開始振盪波動。", highlight: "fluctuate", note: "圖表趨勢字彙（限動詞）" },
+      { id: 145, unit: "U6", part: "Part D", word: "level off", speakWord: "level off", pos: "phr.", zh: "持平", enEx: "After a quick rise, sales began to level off.", zhEx: "快速上升後，銷售額開始持平。", highlight: "level off", note: "圖表趨勢字彙（限動詞片語）" },
 
-      // -------------------- UNIT 5: Part B --------------------
-      { id: 15, unit: "U5", part: "Part B", word: "classic", ttsWord: "classic", pos: "adj. / n.", zh: "經典的；典型的；傑作", exampleEn: "Aunt Clarice always dresses in the most classic designs.", exampleZh: "克萊莉斯阿姨總是穿著最經典的款式。", note: "注意區分 classical（古典的）；另例：I want to read that book again. It's a classic." },
-      { id: 16, unit: "U5", part: "Part B", word: "classical", ttsWord: "classical", pos: "adj.", zh: "古典的", exampleEn: "Our boss listens to classical music in order to relax.", exampleZh: "我們的老闆為了放鬆會聽古典音樂。", note: "注意區分 classic（經典的）" },
-      { id: 17, unit: "U5", part: "Part B", word: "selling point", ttsWord: "selling point", pos: "n.", zh: "賣點；銷售特色", exampleEn: "The best selling point of this house is the swimming pool in the backyard.", exampleZh: "這間房子最佳的賣點就是後院的游泳池。", note: "" },
-      { id: 18, unit: "U5", part: "Part B", word: "reevaluate", ttsWord: "reevaluate", pos: "v.", zh: "重新評估", exampleEn: "If we don't want to lose money, we'll have to reevaluate our investment plan.", exampleZh: "如果我們不想要虧損，我們將必須重新評估我們的投資計畫。", note: "字首 re- 表「重新」" },
-      { id: 19, unit: "U5", part: "Part B", word: "evaluate", ttsWord: "evaluate", pos: "v.", zh: "評估", exampleEn: "The company often evaluates the performance of its salesmen.", exampleZh: "該公司經常評估業務員的表現。", note: "名詞為 evaluation" },
-      { id: 20, unit: "U5", part: "Part B", word: "evaluation", ttsWord: "evaluation", pos: "n.", zh: "評估；考核", exampleEn: "Each of our employees goes through an evaluation every six months.", exampleZh: "每位員工每半年都要接受一次考核。", note: "動詞為 evaluate" },
-      { id: 21, unit: "U5", part: "Part B", word: "chain", ttsWord: "chain", pos: "n.", zh: "連鎖商店", exampleEn: "We're looking to open a chain of convenience stores in L.A.", exampleZh: "我們預計將在洛杉磯開設連鎖便利商店。", note: "直營店 direct store / 加盟店 franchise store" },
-      { id: 22, unit: "U5", part: "Part B", word: "high-end", ttsWord: "high-end", pos: "adj.", zh: "高檔的", exampleEn: "Fifth Avenue is known for its high-end shops.", exampleZh: "第五大道以高檔名店林立而聞名。", note: "反義詞：low-end" },
-      { id: 23, unit: "U5", part: "Part B", word: "low-end", ttsWord: "low-end", pos: "adj.", zh: "低水準的；便宜的", exampleEn: "Although the first car I bought was a low-end model, I still loved to drive it.", exampleZh: "雖然我買的第一部車是低階款式，但我還是喜歡開它。", note: "反義詞：high-end" },
-      { id: 24, unit: "U5", part: "Part B", word: "demand", ttsWord: "demand", pos: "n. / v.", zh: "需求；要求", exampleEn: "Black-and-white photo paper really isn't in high demand.", exampleZh: "黑白相紙的需求量真的不高。", note: "動詞例句：The customer demanded a refund for the broken camera." },
-      { id: 25, unit: "U5", part: "Part B", word: "demanding", ttsWord: "demanding", pos: "adj.", zh: "苛求的；高要求的", exampleEn: "Alice's job is very demanding. She always works long hours.", exampleZh: "艾莉絲的工作很嚴苛。她總是長時間工作。", note: "" },
-      { id: 26, unit: "U5", part: "Part B", word: "pick sb.'s brain(s)", ttsWord: "pick someone's brain", pos: "phr.", zh: "聽取某人的意見或建議", exampleEn: "Can I pick your brain on the project I'm working on?", exampleZh: "你對於我正在進行的這個案子有什麼想法嗎？", note: "會議必考慣用語" },
-      { id: 27, unit: "U5", part: "Part B", word: "go out of style", ttsWord: "go out of style", pos: "phr.", zh: "退流行", exampleEn: "Blue jeans will never go out of style.", exampleZh: "藍色牛仔褲永不退流行。", note: "亦可說 go out of fashion；反義 come into style" },
-      { id: 28, unit: "U5", part: "Part B", word: "come into style", ttsWord: "come into style", pos: "phr.", zh: "開始流行", exampleEn: "These types of jackets came into style after they were worn in a Hollywood film.", exampleZh: "這幾款夾克因為在好萊塢電影中被演員穿過而開始流行起來。", note: "反義詞：go out of style" },
-      { id: 29, unit: "U5", part: "Part B", word: "wrap up", ttsWord: "wrap up", pos: "phr.", zh: "結束", exampleEn: "I'm so tired. We didn't wrap up the meeting until after 10 o'clock.", exampleZh: "我好累。我們直到十點之後才結束會議。", note: "常用於結束會議或簡報" },
-
-      // -------------------- UNIT 5: Part C --------------------
-      { id: 30, unit: "U5", part: "Part C", word: "brainstorm", ttsWord: "brainstorm", pos: "v. / n.", zh: "集思廣益", exampleEn: "The class brainstormed ideas for a science project.", exampleZh: "全班集思廣益想科學計畫的點子。", note: "名詞例句：We're having a brainstorm session with some coworkers from the Chicago office." },
-      { id: 31, unit: "U5", part: "Part C", word: "futuristic", ttsWord: "futuristic", pos: "adj.", zh: "未來的", exampleEn: "I love to watch movies with futuristic themes.", exampleZh: "我喜歡看有關未來主題的電影。", note: "名詞為 future" },
-      { id: 32, unit: "U5", part: "Part C", word: "future", ttsWord: "future", pos: "n.", zh: "未來", exampleEn: "What are you going to do in the future, after you graduate?", exampleZh: "你將來畢業後打算做什麼？", note: "形容詞為 futuristic" },
-      { id: 33, unit: "U5", part: "Part C", word: "feature", ttsWord: "feature", pos: "n. / v.", zh: "特色；以……為特色", exampleEn: "This camera has too many features. I am confused.", exampleZh: "這台相機有太多功能。我覺得很困惑。", note: "動詞例句：This magazine features Chinese food." },
-      { id: 34, unit: "U5", part: "Part C", word: "clarify", ttsWord: "clarify", pos: "v.", zh: "闡明；澄清", exampleEn: "I have some statistics to clarify what I am talking about.", exampleZh: "我有一些統計資料能說明我所說的。", note: "名詞為 clarification" },
-      { id: 35, unit: "U5", part: "Part C", word: "clarification", ttsWord: "clarification", pos: "n.", zh: "說明", exampleEn: "Could I get some clarification on the rules? I don't know what to do.", exampleZh: "可以替我說明一下這些規則嗎？我不知道該怎麼做。", note: "動詞為 clarify" },
-      { id: 36, unit: "U5", part: "Part C", word: "sleek", ttsWord: "sleek", pos: "adj.", zh: "時髦的；雅致的", exampleEn: "Chris thinks the Lamborghini is the sleekest car on the market.", exampleZh: "克里斯認為藍寶堅尼是市場上最時髦的車。", note: "" },
-      { id: 37, unit: "U5", part: "Part C", word: "background", ttsWord: "background", pos: "n.", zh: "背景", exampleEn: "It was a picture of my family with the church in the background.", exampleZh: "這是我家人的照片，背景是教堂。", note: "" },
-      { id: 38, unit: "U5", part: "Part C", word: "slogan", ttsWord: "slogan", pos: "n.", zh: "標語；口號", exampleEn: "Finding the right slogan is the key to effective advertising.", exampleZh: "找到適當的標語是有效廣告的關鍵。", note: "" },
-      { id: 39, unit: "U5", part: "Part C", word: "catchy", ttsWord: "catchy", pos: "adj.", zh: "引起注意的；琅琅上口的", exampleEn: "We will need a catchy name for our new product.", exampleZh: "我們需要替新產品取一個有吸引力的名字。", note: "另例：It came as no surprise that the catchy song became one of the band's greatest hits." },
-      { id: 40, unit: "U5", part: "Part C", word: "put heads together", ttsWord: "put heads together", pos: "phr.", zh: "一起討論", exampleEn: "Let's put our heads together and see if we can come up with a solution.", exampleZh: "我們一起來討論看看是否能找出解決之道。", note: "" },
-      { id: 41, unit: "U5", part: "Part C", word: "on the same page", ttsWord: "on the same page", pos: "phr.", zh: "想法一致", exampleEn: "Most of the people in this department are on the same page; therefore, things usually run smoothly.", exampleZh: "這個部門多數人的想法是一致的；所以事情通常進行地很順利。", note: "同義：reach a consensus / see eye to eye" },
-      { id: 42, unit: "U5", part: "Part C", word: "reach a consensus", ttsWord: "reach a consensus", pos: "phr.", zh: "達成共識", exampleEn: "I'm glad we've reached a consensus!", exampleZh: "很高興我們達成共識了！", note: "同義：on the same page / see eye to eye" },
-      { id: 43, unit: "U5", part: "Part C", word: "see eye to eye", ttsWord: "see eye to eye", pos: "phr.", zh: "看法一致；有共識", exampleEn: "I'm happy we've seen eye to eye on this project.", exampleZh: "很高興我們對此專案已有共識。", note: "同義：on the same page / reach a consensus" },
-      { id: 44, unit: "U5", part: "Part C", word: "call it a day", ttsWord: "call it a day", pos: "phr.", zh: "結束工作", exampleEn: "A: I'm tired. B: Then let's call it a day.", exampleZh: "A：我好累。B：那今天就到此為止。", note: "類似用法：call it a night / call it quits / wrap it up for today" },
-      { id: 45, unit: "U5", part: "Part C", word: "Now you're talking.", ttsWord: "Now you're talking.", pos: "phr.", zh: "好主意。", exampleEn: "A: It's really hot today. We should go swimming. B: Now you're talking.", exampleZh: "A：今天真熱。我們應該去游泳。B：好主意。", note: "意思近似 I like that idea." },
-
-      // -------------------- UNIT 5: Part D --------------------
-      { id: 46, unit: "U5", part: "Part D", word: "expand", ttsWord: "expand", pos: "v.", zh: "擴充；擴張", exampleEn: "The company has expanded quickly in recent years.", exampleZh: "該公司近年快速擴張。", note: "名詞為 expansion" },
-      { id: 47, unit: "U5", part: "Part D", word: "expansion", ttsWord: "expansion", pos: "n.", zh: "擴張", exampleEn: "The city has planned an expansion of its subway system.", exampleZh: "該城市計畫擴建地下鐵系統。", note: "動詞為 expand" },
-      { id: 48, unit: "U5", part: "Part D", word: "operation", ttsWord: "operation", pos: "n.", zh: "營運；經營", exampleEn: "Jack is learning how to improve his business operations.", exampleZh: "傑克在學習如何改善公司營運。", note: "動詞為 operate" },
-      { id: 49, unit: "U5", part: "Part D", word: "operate", ttsWord: "operate", pos: "v.", zh: "營業；運作", exampleEn: "The company operates restaurants in seven different cities.", exampleZh: "該公司在七個不同的城市經營餐廳。", note: "名詞為 operation" },
-      { id: 50, unit: "U5", part: "Part D", word: "pharmaceutical", ttsWord: "pharmaceutical", pos: "adj.", zh: "製藥的", exampleEn: "There are many pharmaceutical research labs in Montreal.", exampleZh: "蒙特婁有許多製藥的研究實驗室。", note: "衍生字：pharmacy（藥房）、pharmacist（藥劑師）" },
-      { id: 51, unit: "U5", part: "Part D", word: "pharmacy", ttsWord: "pharmacy", pos: "n.", zh: "藥房", exampleEn: "Lisa went to the pharmacy to pick up her husband's medicine.", exampleZh: "麗莎去藥房替她的先生拿藥。", note: "" },
-      { id: 52, unit: "U5", part: "Part D", word: "pharmacist", ttsWord: "pharmacist", pos: "n.", zh: "藥劑師", exampleEn: "The pharmacist gave the customer two bottles of pills.", exampleZh: "藥劑師給了客人兩瓶藥丸。", note: "" },
-      { id: 53, unit: "U5", part: "Part D", word: "risky", ttsWord: "risky", pos: "adj.", zh: "冒險的", exampleEn: "Investing all of your money in a single company is risky.", exampleZh: "把所有的錢投資在單一公司是很危險的。", note: "名詞／動詞為 risk" },
-      { id: 54, unit: "U5", part: "Part D", word: "risk", ttsWord: "risk", pos: "n. / v.", zh: "風險；冒……的風險", exampleEn: "Sometimes you need to take risks in order to make money.", exampleZh: "有時候為了賺錢你必須冒一點風險。", note: "動詞例句：We don't want to risk losing this client." },
-      { id: 55, unit: "U5", part: "Part D", word: "population", ttsWord: "population", pos: "n.", zh: "人口", exampleEn: "Due to an extremely low birthrate, the population of this country is aging.", exampleZh: "因為出生率極低，這個國家的人口正逐漸老化。", note: "" },
-      { id: 56, unit: "U5", part: "Part D", word: "stereotype", ttsWord: "stereotype", pos: "n.", zh: "刻板印象", exampleEn: "You shouldn't say women don't know how to park a car. That's just a stereotype.", exampleZh: "你不應該說女人不知道怎麼停車。那只是種刻板印象。", note: "" },
-      { id: 57, unit: "U5", part: "Part D", word: "economic", ttsWord: "economic", pos: "adj.", zh: "經濟的", exampleEn: "The economic situation is so bad now that you'll be lucky to find a job.", exampleZh: "現在的經濟情況這麼差，能找到工作是幸運的。", note: "易混淆字！economical 是「節儉的」" },
-      { id: 58, unit: "U5", part: "Part D", word: "economical", ttsWord: "economical", pos: "adj.", zh: "節約的；節儉的", exampleEn: "He doesn't make much money, so he is very economical.", exampleZh: "他賺得不多，所以非常節儉。", note: "易混淆字！economic 是「經濟的」" },
-      { id: 59, unit: "U5", part: "Part D", word: "economy", ttsWord: "economy", pos: "n.", zh: "經濟", exampleEn: "The economy of the seaside town depends mainly on tourism.", exampleZh: "這座濱海小鎮的經濟主要仰賴觀光業。", note: "" },
-      { id: 60, unit: "U5", part: "Part D", word: "competition", ttsWord: "competition", pos: "n.", zh: "競爭；競爭對手", exampleEn: "I don't think the supermarket sees our little store as the competition.", exampleZh: "我不認為那間超市會把我們這間小店視為競爭對手。", note: "動詞 compete / 形容詞 competitive" },
-      { id: 61, unit: "U5", part: "Part D", word: "compete", ttsWord: "compete", pos: "v.", zh: "競爭", exampleEn: "We can't compete with these companies that make their products overseas.", exampleZh: "我們無法和這些在國外製造產品的公司競爭。", note: "" },
-      { id: 62, unit: "U5", part: "Part D", word: "competitive", ttsWord: "competitive", pos: "adj.", zh: "競爭的", exampleEn: "Ryan wants to make his company more competitive in the cell phone market.", exampleZh: "萊恩想要使他的公司在手機市場更具競爭力。", note: "" },
-      { id: 63, unit: "U5", part: "Part D", word: "starving", ttsWord: "starving", pos: "adj.", zh: "飢餓的", exampleEn: "Tim hasn't eaten since yesterday. He is starving.", exampleZh: "提姆從昨天開始就沒吃東西。他很餓。", note: "美式英文可說 I'm starved. 或 I'm starving." },
-      { id: 64, unit: "U5", part: "Part D", word: "hands down", ttsWord: "hands down", pos: "phr.", zh: "毫無疑問地", exampleEn: "Chocolate is hands down the most popular ice cream flavor.", exampleZh: "毫無疑問地，巧克力是最受歡迎的冰淇淋口味。", note: "同義：without a doubt / no doubt / undoubtedly / definitely" },
-      { id: 65, unit: "U5", part: "Part D", word: "When it comes to", ttsWord: "When it comes to", pos: "phr.", zh: "談到……；就……而論", exampleEn: "When it comes to quality, this store has the best food.", exampleZh: "談到品質，這間店的食物一級棒。", note: "後接 N. 或 V-ing；同義 In terms of / As far as ... is concerned" },
-      { id: 66, unit: "U5", part: "Part D", word: "It's time for / to", ttsWord: "It's time to", pos: "phr.", zh: "該是……的時候了", exampleEn: "It's time to get back to work.", exampleZh: "是時候該回去工作了。", note: "另例：It's time for bed. / It's time for Bob to start producing better sales numbers." },
-
-      // -------------------- UNIT 6: Part A --------------------
-      { id: 67, unit: "U6", part: "Part A", word: "portrait", ttsWord: "portrait", pos: "n.", zh: "肖像；照片", exampleEn: "Cindy keeps a portrait of her mother on her work desk.", exampleZh: "辛蒂在她的辦公桌上放一張她母親的照片。", note: "" },
-      { id: 68, unit: "U6", part: "Part A", word: "founder", ttsWord: "founder", pos: "n.", zh: "創辦人", exampleEn: "Who is the founder of this organization?", exampleZh: "這個機構的創辦人是誰？", note: "動詞為 found" },
-      { id: 69, unit: "U6", part: "Part A", word: "found", ttsWord: "found", pos: "v.", zh: "創辦；建立", exampleEn: "The college was founded by a priest in 1550.", exampleZh: "一位神父在一五五○年創辦了這所大學。", note: "三態：found-founded-founded" },
-      { id: 70, unit: "U6", part: "Part A", word: "stand", ttsWord: "stand", pos: "n. / v.", zh: "攤子；站著；忍受", exampleEn: "There is a fruit stand outside of my house.", exampleZh: "我家外面有一間水果攤。", note: "動詞例句：The man stood in the doorway. / I can't stand the smell of cigarette smoke." },
-      { id: 71, unit: "U6", part: "Part A", word: "distribution", ttsWord: "distribution", pos: "n.", zh: "經銷；分配", exampleEn: "The company can provide distribution for your goods with direct shipping.", exampleZh: "公司可以將貨物直接配送給您。", note: "動詞 distribute / 批發商 distributor" },
-      { id: 72, unit: "U6", part: "Part A", word: "distribute", ttsWord: "distribute", pos: "v.", zh: "發送；分發", exampleEn: "The woman distributed information about the discounted clothing items.", exampleZh: "那名女子散布了有關打折服飾商品的資訊。", note: "" },
-      { id: 73, unit: "U6", part: "Part A", word: "distributor", ttsWord: "distributor", pos: "n.", zh: "批發商", exampleEn: "We need to find a new distributor. Our current one can't handle all of the orders.", exampleZh: "我們需要找一個新的批發商。我們目前的批發商無法處理全部的訂單。", note: "" },
-      { id: 74, unit: "U6", part: "Part A", word: "start out as", ttsWord: "start out as", pos: "phr.", zh: "發跡；起家", exampleEn: "The fast-food chain started out as a single, small takeout restaurant.", exampleZh: "該速食連鎖店是以單獨一家小型的外賣餐廳起家的。", note: "start out + V-ing 表「一開始做某事」" },
-      { id: 75, unit: "U6", part: "Part A", word: "break out", ttsWord: "break out", pos: "phr.", zh: "爆發；發生；冒疹；逃脫", exampleEn: "It's important to remain calm when a fire breaks out.", exampleZh: "發生火災時保持鎮靜很重要。", note: "另可指皮膚冒疹（broke out in red dots）或逃獄（break out of jail）" },
-      { id: 76, unit: "U6", part: "Part A", word: "branch into", ttsWord: "branch into", pos: "phr.", zh: "擴充（業務）", exampleEn: "The bank has now branched into selling insurance.", exampleZh: "那間銀行現在將業務擴展至保險銷售。", note: "亦可說 branch out into" },
-      { id: 77, unit: "U6", part: "Part A", word: "branch", ttsWord: "branch", pos: "n.", zh: "分公司；部門", exampleEn: "Denise is the new manager of the company's Southeast Asian branch office.", exampleZh: "德妮絲是這間公司東南亞分公司的新任經理。", note: "" },
-      { id: 78, unit: "U6", part: "Part A", word: "be a household name", ttsWord: "be a household name", pos: "phr.", zh: "家喻戶曉", exampleEn: "McDonald's is a household name around the world.", exampleZh: "麥當勞聞名全球。", note: "" },
-
-      // -------------------- UNIT 6: Part B --------------------
-      { id: 79, unit: "U6", part: "Part B", word: "compare", ttsWord: "compare", pos: "v.", zh: "比較", exampleEn: "After comparing the two cameras, Sean decided to buy the smaller one.", exampleZh: "比較過那兩台相機之後，尚恩決定買比較小的那台。", note: "名詞為 comparison" },
-      { id: 80, unit: "U6", part: "Part B", word: "comparison", ttsWord: "comparison", pos: "n.", zh: "比較", exampleEn: "The news story made a comparison between the American and Canadian health care systems.", exampleZh: "這則新聞報導比較了美國和加拿大的健保制度。", note: "動詞為 compare" },
-      { id: 81, unit: "U6", part: "Part B", word: "by comparison with", ttsWord: "by comparison with", pos: "phr.", zh: "相較於……；與……相比", exampleEn: "By comparison with other European countries, car prices in England are quite high.", exampleZh: "和歐洲其他國家相比，英國的汽車價格很高。", note: "亦可說 in comparison with" },
-      { id: 82, unit: "U6", part: "Part B", word: "eagle-eyed", ttsWord: "eagle-eyed", pos: "adj.", zh: "目光銳利的；眼力好的", exampleEn: "My eagle-eyed lawyer warns me about the small print on the contracts I sign.", exampleZh: "我的眼尖律師提醒我注意簽署的合約中以小字印刷的細則。", note: "" },
-      { id: 83, unit: "U6", part: "Part B", word: "standout", ttsWord: "standout", pos: "adj. / n.", zh: "優秀的；傑出的；佼佼者", exampleEn: "Jim is a standout student; he has the highest GPA in the school.", exampleZh: "吉姆是個傑出的學生；他的GPA全校最高。", note: "名詞例句：The one we went to last night is a standout." },
-      { id: 84, unit: "U6", part: "Part B", word: "stand out", ttsWord: "stand out", pos: "phr.", zh: "脫穎而出", exampleEn: "Betty's red dress made her stand out in the crowd.", exampleZh: "貝琪的紅色洋裝使她在人群中格外醒目。", note: "" },
-      { id: 85, unit: "U6", part: "Part B", word: "rollout", ttsWord: "rollout", pos: "n.", zh: "首次發布", exampleEn: "After the product rollout, we'll need to watch our sales numbers.", exampleZh: "產品推出後，我們需要密切關注銷售數據。", note: "" },
-      { id: 86, unit: "U6", part: "Part B", word: "storage", ttsWord: "storage", pos: "n.", zh: "儲存；儲藏", exampleEn: "There is plenty of storage space in the large house.", exampleZh: "這棟大房子有充足的儲物空間。", note: "" },
-      { id: 87, unit: "U6", part: "Part B", word: "stock", ttsWord: "stock", pos: "v.", zh: "囤貨；儲備存貨", exampleEn: "The company has decided to stock more of its merchandise to avoid losses caused by supply chain issues.", exampleZh: "公司已決定儲備更多商品，以避免供應鏈問題導致的損失。", note: "相關片語：stock up on / in stock / out of stock" },
-      { id: 88, unit: "U6", part: "Part B", word: "stock up on", ttsWord: "stock up on", pos: "phr.", zh: "大量採購；囤積某物", exampleEn: "Be sure to stock up on batteries, candles, and food before a typhoon.", exampleZh: "務必在颱風來之前儲備好電池、蠟燭和食物。", note: "" },
-      { id: 89, unit: "U6", part: "Part B", word: "in stock", ttsWord: "in stock", pos: "phr.", zh: "有存貨", exampleEn: "We should call the grocery store and find out if the special cheese we want is in stock right now.", exampleZh: "我們應該打電話到那家雜貨店看看我們想要的特殊起司目前是否有貨。", note: "反義詞：out of stock" },
-      { id: 90, unit: "U6", part: "Part B", word: "out of stock", ttsWord: "out of stock", pos: "phr.", zh: "缺貨", exampleEn: "The shoes that I wanted were out of stock in my size, so I couldn't buy them.", exampleZh: "我想要的那雙鞋子我的尺寸缺貨，所以我沒辦法買。", note: "反義詞：in stock" },
-      { id: 91, unit: "U6", part: "Part B", word: "indication", ttsWord: "indication", pos: "n.", zh: "跡象、暗示；表明、顯示", exampleEn: "Last month's sudden increase in book sales is an indication that the author's popularity has increased greatly.", exampleZh: "上個月書籍銷量突然增加顯示了這位作者的人氣激增。", note: "" },
-      { id: 92, unit: "U6", part: "Part B", word: "figure", ttsWord: "figure", pos: "n.", zh: "數字", exampleEn: "The accountant checked the figures on the report twice.", exampleZh: "會計仔細檢查了報告中的數字兩次。", note: "" },
-      { id: 93, unit: "U6", part: "Part B", word: "take a dive", ttsWord: "take a dive", pos: "phr.", zh: "暴跌；突降", exampleEn: "The stock market took a steep dive during the 2008 financial crisis.", exampleZh: "二○○八年金融危機期間，股價大幅下跌。", note: "指價格下跌或表現變差" },
-
-      // -------------------- UNIT 6: Part C --------------------
-      { id: 94, unit: "U6", part: "Part C", word: "market share", ttsWord: "market share", pos: "n.", zh: "市場占有率", exampleEn: "The corporation's market share is up three percent this quarter.", exampleZh: "這間公司本季增加了百分之三的市占率。", note: "" },
-      { id: 95, unit: "U6", part: "Part C", word: "the lion's share", ttsWord: "the lion's share", pos: "phr.", zh: "最大或最好的一份", exampleEn: "Belinda did the lion's share of the work for her team.", exampleZh: "貝琳達為她的團隊處理大部分的工作。", note: "" },
-      { id: 96, unit: "U6", part: "Part C", word: "have one's fair share of", ttsWord: "have one's fair share of", pos: "phr.", zh: "有許多的……；遇到過多的……", exampleEn: "Rita has had more than her fair share of disappointments in life.", exampleZh: "麗塔在生命中遭受了太多的挫折。", note: "" },
-      { id: 97, unit: "U6", part: "Part C", word: "Web browser", ttsWord: "Web browser", pos: "n.", zh: "網路瀏覽器", exampleEn: "Most people use one of the three major Web browsers.", exampleZh: "多數人使用三大網路瀏覽器之一。", note: "動詞為 browse" },
-      { id: 98, unit: "U6", part: "Part C", word: "browse", ttsWord: "browse", pos: "v.", zh: "瀏覽；隨意觀看", exampleEn: "I spend at least two hours browsing the Internet every day.", exampleZh: "我每天至少花兩小時瀏覽網路。", note: "" },
-      { id: 99, unit: "U6", part: "Part C", word: "portion", ttsWord: "portion", pos: "n.", zh: "部分；比例；一份", exampleEn: "The biggest portion of our revenue comes from retail sales.", exampleZh: "我們最大部分的收益來自零售業績。", note: "亦可指食物的一份（= serving）" },
-      { id: 100, unit: "U6", part: "Part C", word: "represent", ttsWord: "represent", pos: "v.", zh: "代表；象徵", exampleEn: "This line represents the changes in the value of the stocks over time.", exampleZh: "這條線表示股價長期以來的變化。", note: "名詞為 representative" },
-      { id: 101, unit: "U6", part: "Part C", word: "representative", ttsWord: "representative", pos: "n.", zh: "代表人", exampleEn: "A representative of our company will meet you at the airport.", exampleZh: "本公司的代表會在機場與您碰面。", note: "常簡稱為 rep" },
-      { id: 102, unit: "U6", part: "Part C", word: "dominate", ttsWord: "dominate", pos: "v.", zh: "在……中占主要地位；支配", exampleEn: "Tech Phone has dominated the cell phone industry for years.", exampleZh: "Tech Phone 公司已經稱霸手機產業很多年了。", note: "名詞 domination / 形容詞 dominant" },
-      { id: 103, unit: "U6", part: "Part C", word: "domination", ttsWord: "domination", pos: "n.", zh: "支配；控制", exampleEn: "FineAir's domination of the Asian airline market is likely to continue.", exampleZh: "FineAir 很有可能持續稱霸亞洲的航空市場。", note: "" },
-      { id: 104, unit: "U6", part: "Part C", word: "dominant", ttsWord: "dominant", pos: "adj.", zh: "占優勢的；主導的", exampleEn: "The Internet has become the dominant source of information in the world.", exampleZh: "網路已變成全球最主要的資訊來源。", note: "" },
-      { id: 105, unit: "U6", part: "Part C", word: "respectively", ttsWord: "respectively", pos: "adv.", zh: "分別地", exampleEn: "Emily and James are four and eight years old, respectively.", exampleZh: "艾蜜莉和詹姆士分別是四歲和八歲。", note: "形容詞為 respective" },
-      { id: 106, unit: "U6", part: "Part C", word: "respective", ttsWord: "respective", pos: "adj.", zh: "分別的", exampleEn: "All photos on the website are owned by the respective photographers.", exampleZh: "網站上所有的照片皆由不同的攝影者所有。", note: "" },
-      { id: 107, unit: "U6", part: "Part C", word: "account for", ttsWord: "account for", pos: "phr.", zh: "占（比例）；解釋；導致", exampleEn: "Sylvia's deals accounted for almost one third of total sales last year.", exampleZh: "希薇亞去年的業績占了將近全部的三分之一。", note: "另可表「解釋（explain）」或「導致、是……的原因」" },
-
-      // -------------------- UNIT 6: Part D --------------------
-      { id: 108, unit: "U6", part: "Part D", word: "examine", ttsWord: "examine", pos: "v.", zh: "探討；檢視；檢查", exampleEn: "After collecting the data, a team of experts will examine it and make a report.", exampleZh: "在搜集數據之後，一群專家會加以檢視並提交報告。", note: "另例：Joey straightened out his arm so the doctor could examine it." },
-      { id: 109, unit: "U6", part: "Part D", word: "plunge", ttsWord: "plunge", pos: "v. / n.", zh: "大幅下降", exampleEn: "Demand for our product plunged following the negative news reports.", exampleZh: "在負面的新聞報導之後，我們產品的需求量急遽下降。", note: "同義詞：plummet" },
-      { id: 110, unit: "U6", part: "Part D", word: "decline", ttsWord: "decline", pos: "n. / v.", zh: "減少；降低", exampleEn: "Unfortunately, there was a decline in profits last month due to costly purchases.", exampleZh: "很遺憾地，由於高昂的開銷，上個月的營收有所下降。", note: "動詞例句：The number of employees has declined from 283 to 252." },
-      { id: 111, unit: "U6", part: "Part D", word: "surge", ttsWord: "surge", pos: "v. / n.", zh: "激增；劇烈增加", exampleEn: "Sales began to surge as soon as the word got out.", exampleZh: "消息一傳播出去，銷售額就開始增加。", note: "名詞例句：Our workload has increased recently as there has been a surge in business." },
-      { id: 112, unit: "U6", part: "Part D", word: "enormously", ttsWord: "enormously", pos: "adv.", zh: "大幅地；非常地", exampleEn: "The takeover will allow us to grow our customer base enormously.", exampleZh: "這筆收購案將讓我們得以大幅擴充我們的顧客群。", note: "同義詞：tremendously" },
-      { id: 113, unit: "U6", part: "Part D", word: "tremendously", ttsWord: "tremendously", pos: "adv.", zh: "極大地；極端地", exampleEn: "The newly upgraded Internet connection in our office has tremendously improved workflow.", exampleZh: "辦公室裡新升級的網路速度大大改善了工作流程。", note: "同義詞：enormously" },
-      { id: 114, unit: "U6", part: "Part D", word: "significantly", ttsWord: "significantly", pos: "adv.", zh: "可觀地", exampleEn: "Denise's work improved significantly after she became happier in her social life.", exampleZh: "丹妮絲在社交生活中更開心之後，工作上也有了可觀的進步。", note: "形容詞 significant / 反義 insignificant" },
-      { id: 115, unit: "U6", part: "Part D", word: "significant", ttsWord: "significant", pos: "adj.", zh: "數量相當大的；顯著的", exampleEn: "There's been a significant rise in food prices.", exampleZh: "食物的價格顯著上揚。", note: "反義詞：insignificant" },
-      { id: 116, unit: "U6", part: "Part D", word: "insignificant", ttsWord: "insignificant", pos: "adj.", zh: "無足輕重的；不重要的", exampleEn: "The amount of money I lost on the stock market was almost insignificant.", exampleZh: "我在股市損失的錢微乎其微。", note: "反義詞：significant" },
-      { id: 117, unit: "U6", part: "Part D", word: "consecutive", ttsWord: "consecutive", pos: "adj.", zh: "連續不斷的", exampleEn: "Our team worked overtime for three consecutive weeks in order to complete the important project in time.", exampleZh: "我們的團隊已經連續加班了三週，為了及時完成那個重要的專案。", note: "副詞 consecutively（= in a row）" },
-      { id: 118, unit: "U6", part: "Part D", word: "consecutively", ttsWord: "consecutively", pos: "adv.", zh: "連續地；接連地", exampleEn: "So far this year, the basketball team has not won more than three games consecutively.", exampleZh: "今年截至目前為止，這支籃球隊未曾連勝超過三場。", note: "等於 in a row" },
-      { id: 119, unit: "U6", part: "Part D", word: "remainder", ttsWord: "remainder", pos: "n.", zh: "剩餘部分", exampleEn: "Only 80 percent of the team attended the meeting, so the remainder were sent copies of the PPT and minutes via e-mail.", exampleZh: "只有八成的團隊成員出席會議，所以剩下的其他人透過電子郵件收到了簡報和會議記錄。", note: "常以 the remainder of 表達剩餘的人事物" },
-      { id: 120, unit: "U6", part: "Part D", word: "pay off", ttsWord: "pay off", pos: "phr.", zh: "得到好結果；付清", exampleEn: "We have to work extra hard in the beginning to establish the company, but it will pay off in the end.", exampleZh: "我們在建立公司的初期需要格外努力，但最終一切會是值得的。", note: "及物用法表「付清」：Nancy has finally paid off her credit card debts." },
-      { id: 121, unit: "U6", part: "Part D", word: "bounce back", ttsWord: "bounce back", pos: "phr.", zh: "回升", exampleEn: "The firm had a tough year with sales dropping, but they're hoping to bounce back soon with a new strategy.", exampleZh: "該公司因為銷售減少度過慘澹的一年，但他們希望可以靠著新的策略絕地重生。", note: "" },
-      { id: 122, unit: "U6", part: "Part D", word: "set a record", ttsWord: "set a record", pos: "phr.", zh: "創造紀錄", exampleEn: "Congratulations to the employee of the month, Ben Thomas, who set a new monthly sales record of $442,000.", exampleZh: "恭喜本月最佳員工，班·湯姆士，他創下單月四十四萬兩千元的銷售紀錄。", note: "亦可說 break a record" },
-      { id: 123, unit: "U6", part: "Part D", word: "off the record", ttsWord: "off the record", pos: "phr.", zh: "不留紀錄的；非正式的", exampleEn: "The policeman would only speak to the reporter off the record.", exampleZh: "那個警察只會在不留紀錄的情況下和那名記者說話。", note: "對比：on record（有紀錄的）" },
-      { id: 124, unit: "U6", part: "Part D", word: "on record", ttsWord: "on record", pos: "phr.", zh: "有紀錄的", exampleEn: "Peter has the fastest time on record at our school for running twice around the track.", exampleZh: "彼德創下我們學校跑道跑兩圈的最快紀錄。", note: "對比：off the record" },
-      { id: 125, unit: "U6", part: "Part D", word: "without a doubt", ttsWord: "without a doubt", pos: "phr.", zh: "毫無疑問地", exampleEn: "Online sales are without a doubt going to keep growing over the next few years.", exampleZh: "線上銷售毫無疑問地會在未來幾年持續成長。", note: "同義：there is little/no doubt that" },
-      { id: 126, unit: "U6", part: "Part D", word: "onwards and upwards", ttsWord: "onwards and upwards", pos: "phr.", zh: "節節高升", exampleEn: "I'm so glad we finally reached an agreement with the difficult client. Onwards and upwards!", exampleZh: "很高興我們終於跟那個要求很多的客戶達到共識。繼續再創佳績！", note: "" },
-      { id: 127, unit: "U6", part: "Part D", word: "due to the fact that", ttsWord: "due to the fact that", pos: "phr.", zh: "由於……；因為……", exampleEn: "The software didn't work due to the fact that the operating system was too old.", exampleZh: "該軟體無法運作的原因是作業系統過於老舊。", note: "用來引出某事發生的原因" },
-      { id: 128, unit: "U6", part: "Part D", word: "skyrocket", ttsWord: "skyrocket", pos: "v.", zh: "大幅上升；猛增", exampleEn: "Sales skyrocketed in the third quarter.", exampleZh: "第三季銷售額猛增。", note: "圖表趨勢字彙（限動詞）" },
-      { id: 129, unit: "U6", part: "Part D", word: "plummet", ttsWord: "plummet", pos: "v. / n.", zh: "大幅下降", exampleEn: "The company's share price has recently plummeted from $12 to $4.", exampleZh: "該公司股價近期從12美元暴跌至4美元。", note: "圖表趨勢字彙（動名皆可）" },
-      { id: 130, unit: "U6", part: "Part D", word: "rally", ttsWord: "rally", pos: "v. / n.", zh: "回升", exampleEn: "Sales rallied in the second half of the year.", exampleZh: "下半年銷售額回升了。", note: "圖表趨勢字彙（動名皆可）" },
-      { id: 131, unit: "U6", part: "Part D", word: "fluctuate", ttsWord: "fluctuate", pos: "v.", zh: "振盪；波動", exampleEn: "Prices began to fluctuate in October.", exampleZh: "價格在十月開始波動。", note: "圖表趨勢字彙（限動詞）" },
-      { id: 132, unit: "U6", part: "Part D", word: "level off", ttsWord: "level off", pos: "phr.", zh: "持平", exampleEn: "After rising for months, sales began to level off.", exampleZh: "連續上漲幾個月後，銷售開始持平。", note: "圖表趨勢字彙（限動詞）" },
-
-      // -------------------- UNIT 11: Part A --------------------
-      { id: 133, unit: "U11", part: "Part A", word: "gimmick", ttsWord: "gimmick", pos: "n.", zh: "花招；噱頭", exampleEn: "Free food and drinks are always good gimmicks to attract customers.", exampleZh: "免費的食物和飲料總是吸引顧客的好噱頭。", note: "" },
-      { id: 134, unit: "U11", part: "Part A", word: "prize wheel", ttsWord: "prize wheel", pos: "n.", zh: "獎品轉盤", exampleEn: "Set up the prize wheel at the front of the booth.", exampleZh: "在攤位前面設置獎品轉盤吧。", note: "" },
-      { id: 135, unit: "U11", part: "Part A", word: "giveaway", ttsWord: "giveaway", pos: "n.", zh: "贈品", exampleEn: "Customers always love a giveaway, so let's brainstorm some ideas.", exampleZh: "顧客總是喜歡贈品，所以來集思廣益想出一些點子吧。", note: "相關片語：give away" },
-      { id: 136, unit: "U11", part: "Part A", word: "give away", ttsWord: "give away", pos: "phr.", zh: "贈送；捐贈", exampleEn: "Margot gave away her old clothes to charity.", exampleZh: "瑪格把她的舊衣服捐給慈善機構。", note: "" },
-      { id: 137, unit: "U11", part: "Part A", word: "spin", ttsWord: "spin", pos: "n. / v.", zh: "旋轉", exampleEn: "The basketball player did a spin to trick an opposing player.", exampleZh: "該名籃球選手為了騙過對手，做了一個轉身運球的動作。", note: "動詞三態 spin-spun-spun；例：The dancer spun around many times on one foot." },
-      { id: 138, unit: "U11", part: "Part A", word: "import", ttsWord: "import", pos: "n. / v.", zh: "進口貨；進口", exampleEn: "He started an import business to bring in cheap electronics.", exampleZh: "他展開了進口事業，引進平價的電子產品。", note: "動詞例句：Will's company imports car parts from Vietnam." },
-      { id: 139, unit: "U11", part: "Part A", word: "awesome", ttsWord: "awesome", pos: "adj.", zh: "棒極的", exampleEn: "They had an awesome time on their vacation.", exampleZh: "他們度過了一個很棒的假期。", note: "" },
-      { id: 140, unit: "U11", part: "Part A", word: "What's the deal with", ttsWord: "What's the deal with", pos: "phr.", zh: "（某事物）是什麼情況？", exampleEn: "What's the deal with the concert? Will it be canceled because of the rain?", exampleZh: "演唱會現在是什麼情況？它會因為下雨而被取消嗎？", note: "" },
-      { id: 141, unit: "U11", part: "Part A", word: "I'm game.", ttsWord: "I'm game.", pos: "phr.", zh: "我來試試。", exampleEn: "If you want to try out the new Thai restaurant, I'm game.", exampleZh: "如果你想試試看新的泰式餐廳，我也想去試試。", note: "同義：I'm up for it/that." },
-      { id: 142, unit: "U11", part: "Part A", word: "I'm up for it.", ttsWord: "I'm up for it.", pos: "phr.", zh: "我要參加。／我躍躍欲試。", exampleEn: "A: Are you ready to take on new challenges? B: Sure. I'm up for it.", exampleZh: "A：你準備好迎接新挑戰了嗎？B：當然。我準備好要嘗試了。", note: "同義：I'm game." },
-
-      // -------------------- UNIT 11: Part B --------------------
-      { id: 143, unit: "U11", part: "Part B", word: "supplement", ttsWord: "supplement", pos: "n. / v.", zh: "補充；補給品；增加", exampleEn: "Pregnant women often take supplements to help their babies grow healthily.", exampleZh: "懷孕的女性通常會吃補品來幫助寶寶健康成長。", note: "動詞例句：William supplements his allowance with a part-time job." },
-      { id: 144, unit: "U11", part: "Part B", word: "protein", ttsWord: "protein", pos: "n.", zh: "蛋白質", exampleEn: "The body needs protein to help build muscle.", exampleZh: "身體需要蛋白質幫助肌肉生長。", note: "" },
-      { id: 145, unit: "U11", part: "Part B", word: "chemical", ttsWord: "chemical", pos: "n.", zh: "化學物質；化學製品", exampleEn: "Water's chemical makeup is two hydrogen atoms and one oxygen atom.", exampleZh: "水的化學組成是二個氫原子加上一個氧原子。", note: "" },
-      { id: 146, unit: "U11", part: "Part B", word: "pass muster", ttsWord: "pass muster", pos: "phr.", zh: "通過考驗而及格；成功達標", exampleEn: "Your bedroom is very messy. There is no way it will pass muster with Mom.", exampleZh: "你的房間真是一團亂。這樣是不可能通過媽媽的檢查的。", note: "另例：The necklaces Alexandria made were so impressive that they could pass muster in an upscale jewelry store." },
-      { id: 147, unit: "U11", part: "Part B", word: "extend one's reach", ttsWord: "extend one's reach", pos: "phr.", zh: "擴充、拓展某人的範圍", exampleEn: "The delivery company bought new airplanes to extend its reach around the country.", exampleZh: "貨運公司引進新飛機，為的是要將服務擴展至全國。", note: "" },
-
-      // -------------------- UNIT 11: Part C --------------------
-      { id: 148, unit: "U11", part: "Part C", word: "revolutionary", ttsWord: "revolutionary", pos: "adj.", zh: "革命性的", exampleEn: "This product is so revolutionary that it will change everything.", exampleZh: "這項產品實在太具革命性了，它將改變一切。", note: "名詞為 revolution" },
-      { id: 149, unit: "U11", part: "Part C", word: "revolution", ttsWord: "revolution", pos: "n.", zh: "革命；變革", exampleEn: "By switching to wind power, the company has joined the green revolution.", exampleZh: "這間公司改用風力發電，加入環保革命的行列。", note: "形容詞為 revolutionary" },
-      { id: 150, unit: "U11", part: "Part C", word: "mineral", ttsWord: "mineral", pos: "n.", zh: "礦物質", exampleEn: "Calcium is a very important mineral that helps keep bones strong.", exampleZh: "鈣是一種重要的礦物質，可以幫助骨骼強健。", note: "" },
-      { id: 151, unit: "U11", part: "Part C", word: "specifics", ttsWord: "specifics", pos: "n.", zh: "詳情；細節", exampleEn: "I had a meeting with the bank to go over the specifics of the loan.", exampleZh: "我和銀行有個會議，要討論有關貸款的細節。", note: "形容詞為 specific" },
-      { id: 152, unit: "U11", part: "Part C", word: "specific", ttsWord: "specific", pos: "adj.", zh: "特定的", exampleEn: "Cynthia wants the dress to be a specific color, and she will not wear any other color.", exampleZh: "辛希亞想要穿某個特定顏色的洋裝，她不會穿任何其他的顏色。", note: "名詞為 specifics" },
-      { id: 153, unit: "U11", part: "Part C", word: "limited-time", ttsWord: "limited-time", pos: "adj.", zh: "時間有限的；限時的", exampleEn: "It's a limited-time offer, so we must act soon.", exampleZh: "這是個限時的優惠，所以我們動作一定要快點。", note: "" },
-      { id: 154, unit: "U11", part: "Part C", word: "appropriately", ttsWord: "appropriately", pos: "adv.", zh: "適當地", exampleEn: "He appropriately arrived 10 minutes early.", exampleZh: "他恰當地早到了十分鐘。", note: "形容詞為 appropriate" },
-      { id: 155, unit: "U11", part: "Part C", word: "appropriate", ttsWord: "appropriate", pos: "adj.", zh: "恰當的；合宜的", exampleEn: "Nate made sure to wear appropriate clothes for his job interview.", exampleZh: "耐特確保自己穿了合宜的服裝去面試工作。", note: "副詞為 appropriately" },
-      { id: 156, unit: "U11", part: "Part C", word: "astonishing", ttsWord: "astonishing", pos: "adj.", zh: "驚人的；令人訝異的", exampleEn: "There are an astonishing 300 billion stars in our galaxy.", exampleZh: "銀河中有為數驚人的三千億顆星星。", note: "動詞為 astonish" },
-      { id: 157, unit: "U11", part: "Part C", word: "astonish", ttsWord: "astonish", pos: "v.", zh: "使驚訝；使訝異", exampleEn: "Watching the man walk on the wire between the two tall buildings astonished the people on the ground.", exampleZh: "看著那名男子在兩棟高樓之間走鋼索，讓地面上的人們嘖嘖稱奇。", note: "形容詞為 astonishing" },
-      { id: 158, unit: "U11", part: "Part C", word: "slip sb.'s mind", ttsWord: "slip someone's mind", pos: "phr.", zh: "忘記", exampleEn: "I forgot to take the trash out this morning. It must have slipped my mind.", exampleZh: "我今天早上忘記要把垃圾拿去丟。我肯定是忘了這件事。", note: "" },
-      { id: 159, unit: "U11", part: "Part C", word: "pay an arm and a leg", ttsWord: "pay an arm and a leg", pos: "phr.", zh: "付出極高的代價", exampleEn: "The mechanic wanted me to pay an arm and a leg to have my car fixed.", exampleZh: "技工想要我付高價修理我的車子。", note: "主詞為人；同義 pay a fortune" },
-      { id: 160, unit: "U11", part: "Part C", word: "pay a fortune", ttsWord: "pay a fortune", pos: "phr.", zh: "花大錢", exampleEn: "Walter pays a fortune to rent a small apartment in a fashionable part of New York City.", exampleZh: "華特花大錢在紐約市的高級地段租了一間小公寓。", note: "同義：pay an arm and a leg" },
-      { id: 161, unit: "U11", part: "Part C", word: "cost an arm and a leg", ttsWord: "cost an arm and a leg", pos: "phr.", zh: "（某物）非常昂貴", exampleEn: "The jewelry Rita bought cost an arm and a leg, and she only wears it on special occasions.", exampleZh: "瑞妲買的珠寶非常昂貴，她只有在特殊場合才會佩戴。", note: "主詞為物；同義 cost a fortune" }
+      // -------------------- Unit 11: Part A --------------------
+      { id: 146, unit: "U11", part: "Part A", word: "gimmick", speakWord: "gimmick", pos: "n.", zh: "花招；噱頭", enEx: "Free food and drinks are always good gimmicks to attract customers.", zhEx: "免費的食物和飲料總是吸引顧客的好噱頭。", highlight: "gimmicks", note: "" },
+      { id: 147, unit: "U11", part: "Part A", word: "prize wheel", speakWord: "prize wheel", pos: "n.", zh: "獎品轉盤", enEx: "Set up the prize wheel at the front of the booth.", zhEx: "在攤位前面設置獎品轉盤吧。", highlight: "prize wheel", note: "" },
+      { id: 148, unit: "U11", part: "Part A", word: "giveaway", speakWord: "giveaway", pos: "n.", zh: "贈品", enEx: "Customers always love a giveaway, so let's brainstorm some ideas.", zhEx: "顧客總是喜歡贈品，所以來集思廣益想出一些點子吧。", highlight: "giveaway", note: "" },
+      { id: 149, unit: "U11", part: "Part A", word: "give away", speakWord: "give away", pos: "phr.", zh: "贈送；捐贈", enEx: "Margot gave away her old clothes to charity.", zhEx: "瑪格把她的舊衣服捐給慈善機構。", highlight: "gave away", note: "" },
+      { id: 150, unit: "U11", part: "Part A", word: "spin", speakWord: "spin", pos: "n.", zh: "旋轉", enEx: "The basketball player did a spin to trick an opposing player.", zhEx: "該名籃球選手為了騙過對手，做了一個轉身運球的動作。", highlight: "spin", note: "" },
+      { id: 151, unit: "U11", part: "Part A", word: "spin", speakWord: "spin", pos: "v.", zh: "旋轉 (spin-spun-spun)", enEx: "The dancer spun around many times on one foot.", zhEx: "那位舞者單腳旋轉了很多圈。", highlight: "spun", note: "" },
+      { id: 152, unit: "U11", part: "Part A", word: "import", speakWord: "import", pos: "n.", zh: "進口貨；進口", enEx: "He started an import business to bring in cheap electronics.", zhEx: "他展開了進口事業，引進平價的電子產品。", highlight: "import", note: "" },
+      { id: 153, unit: "U11", part: "Part A", word: "import", speakWord: "import", pos: "v.", zh: "進口", enEx: "Will's company imports car parts from Vietnam.", zhEx: "威爾的公司從越南進口汽車零件。", highlight: "imports", note: "" },
+      { id: 154, unit: "U11", part: "Part A", word: "awesome", speakWord: "awesome", pos: "adj.", zh: "棒極的", enEx: "They had an awesome time on their vacation.", zhEx: "他們度過了一個很棒的假期。", highlight: "awesome", note: "" },
+      { id: 155, unit: "U11", part: "Part A", word: "What's the deal with", speakWord: "What's the deal with", pos: "phr.", zh: "（某事物）是什麼情況？", enEx: "What's the deal with the concert? Will it be canceled because of the rain?", zhEx: "演唱會現在是什麼情況？它會因為下雨而被取消嗎？", highlight: "What's the deal with", note: "" },
+      { id: 156, unit: "U11", part: "Part A", word: "I'm game.", speakWord: "I'm game.", pos: "phr.", zh: "我來試試。", enEx: "If you want to try out the new Thai restaurant, I'm game.", zhEx: "如果你想試試看新的泰式餐廳，我也想去試試。", highlight: "I'm game", note: "" },
+      { id: 157, unit: "U11", part: "Part A", word: "I'm up for it.", speakWord: "I'm up for it.", pos: "phr.", zh: "我要參加。／我躍躍欲試。", enEx: "A: Are you ready to take on new challenges? B: Sure. I'm up for it.", zhEx: "A：你準備好迎接新挑戰了嗎？B：當然。我準備好要嘗試了。", highlight: "I'm up for it", note: "" },
+      // -------------------- Unit 11: Part B --------------------
+      { id: 158, unit: "U11", part: "Part B", word: "supplement", speakWord: "supplement", pos: "n.", zh: "補充；補給品", enEx: "Pregnant women often take supplements to help their babies grow healthily.", zhEx: "懷孕的女性通常會吃補品來幫助寶寶健康成長。", highlight: "supplements", note: "" },
+      { id: 159, unit: "U11", part: "Part B", word: "supplement", speakWord: "supplement", pos: "v.", zh: "增加；補充", enEx: "William supplements his allowance with a part-time job.", zhEx: "威廉做兼職工作來增補零用錢。", highlight: "supplements", note: "" },
+      { id: 160, unit: "U11", part: "Part B", word: "protein", speakWord: "protein", pos: "n.", zh: "蛋白質", enEx: "The body needs protein to help build muscle.", zhEx: "身體需要蛋白質幫助肌肉生長。", highlight: "protein", note: "" },
+      { id: 161, unit: "U11", part: "Part B", word: "chemical", speakWord: "chemical", pos: "n.", zh: "化學物質；化學製品", enEx: "Water's chemical makeup is two hydrogen atoms and one oxygen atom.", zhEx: "水的化學組成是二個氫原子加上一個氧原子。", highlight: "chemical", note: "" },
+      { id: 162, unit: "U11", part: "Part B", word: "pass muster", speakWord: "pass muster", pos: "phr.", zh: "通過考驗而及格；成功達標", enEx: "Your bedroom is very messy. There is no way it will pass muster with Mom.", zhEx: "你的房間真是一團亂。這樣是不可能通過媽媽的檢查的。", highlight: "pass muster", note: "" },
+      { id: 163, unit: "U11", part: "Part B", word: "extend one's reach", speakWord: "extend one's reach", pos: "phr.", zh: "擴充、拓展某人的範圍", enEx: "The delivery company bought new airplanes to extend its reach around the country.", zhEx: "貨運公司引進新飛機，為的是要將服務擴展至全國。", highlight: "extend its reach", note: "" },
+      // -------------------- Unit 11: Part C --------------------
+      { id: 164, unit: "U11", part: "Part C", word: "revolutionary", speakWord: "revolutionary", pos: "adj.", zh: "革命性的", enEx: "This product is so revolutionary that it will change everything.", zhEx: "這項產品實在太具革命性了，它將改變一切。", highlight: "revolutionary", note: "" },
+      { id: 165, unit: "U11", part: "Part C", word: "revolution", speakWord: "revolution", pos: "n.", zh: "革命；變革", enEx: "By switching to wind power, the company has joined the green revolution.", zhEx: "這間公司改用風力發電，加入環保革命的行列。", highlight: "revolution", note: "" },
+      { id: 166, unit: "U11", part: "Part C", word: "mineral", speakWord: "mineral", pos: "n.", zh: "礦物質", enEx: "Calcium is a very important mineral that helps keep bones strong.", zhEx: "鈣是一種重要的礦物質，可以幫助骨骼強健。", highlight: "mineral", note: "" },
+      { id: 167, unit: "U11", part: "Part C", word: "specifics", speakWord: "specifics", pos: "n.", zh: "詳情；細節", enEx: "I had a meeting with the bank to go over the specifics of the loan.", zhEx: "我和銀行有個會議，要討論有關貸款的細節。", highlight: "specifics", note: "" },
+      { id: 168, unit: "U11", part: "Part C", word: "specific", speakWord: "specific", pos: "adj.", zh: "特定的", enEx: "Cynthia wants the dress to be a specific color, and she will not wear any other color.", zhEx: "辛希亞想要穿某個特定顏色的洋裝，她不會穿任何其他的顏色。", highlight: "specific", note: "" },
+      { id: 169, unit: "U11", part: "Part C", word: "limited-time", speakWord: "limited-time", pos: "adj.", zh: "時間有限的；限時的", enEx: "It's a limited-time offer, so we must act soon.", zhEx: "這是個限時的優惠，所以我們動作一定要快點。", highlight: "limited-time", note: "" },
+      { id: 170, unit: "U11", part: "Part C", word: "appropriately", speakWord: "appropriately", pos: "adv.", zh: "適當地", enEx: "He appropriately arrived 10 minutes early.", zhEx: "他恰當地早到了十分鐘。", highlight: "appropriately", note: "" },
+      { id: 171, unit: "U11", part: "Part C", word: "appropriate", speakWord: "appropriate", pos: "adj.", zh: "恰當的；合宜的", enEx: "Nate made sure to wear appropriate clothes for his job interview.", zhEx: "耐特確保自己穿了合宜的服裝去面試工作。", highlight: "appropriate", note: "" },
+      { id: 172, unit: "U11", part: "Part C", word: "astonishing", speakWord: "astonishing", pos: "adj.", zh: "驚人的；令人訝異的", enEx: "There are an astonishing 300 billion stars in our galaxy.", zhEx: "銀河中有為數驚人的三千億顆星星。", highlight: "astonishing", note: "" },
+      { id: 173, unit: "U11", part: "Part C", word: "astonish", speakWord: "astonish", pos: "v.", zh: "使驚訝；使訝異", enEx: "Watching the man walk on the wire between the two tall buildings astonished the people on the ground.", zhEx: "看著那名男子在兩棟高樓之間走鋼索，讓地面上的人們嘖嘖稱奇。", highlight: "astonished", note: "" },
+      { id: 174, unit: "U11", part: "Part C", word: "slip sb.'s mind", speakWord: "slip someone's mind", pos: "phr.", zh: "忘記", enEx: "I forgot to take the trash out this morning. It must have slipped my mind.", zhEx: "我今天早上忘記要把垃圾拿去丟。我肯定是忘了這件事。", highlight: "slipped my mind", note: "" },
+      { id: 175, unit: "U11", part: "Part C", word: "pay an arm and a leg", speakWord: "pay an arm and a leg", pos: "phr.", zh: "付出極高的代價", enEx: "The mechanic wanted me to pay an arm and a leg to have my car fixed.", zhEx: "技工想要我付高價修理我的車子。", highlight: "pay an arm and a leg", note: "" },
+      { id: 176, unit: "U11", part: "Part C", word: "pay a fortune", speakWord: "pay a fortune", pos: "phr.", zh: "花大錢", enEx: "Walter pays a fortune to rent a small apartment in a fashionable part of New York City.", zhEx: "華特花大錢在紐約市的高級地段租了一間小公寓。", highlight: "pays a fortune", note: "" },
+      { id: 177, unit: "U11", part: "Part C", word: "cost an arm and a leg", speakWord: "cost an arm and a leg", pos: "phr.", zh: "（某物）非常昂貴", enEx: "The jewelry Rita bought cost an arm and a leg, and she only wears it on special occasions.", zhEx: "瑞妲買的珠寶非常昂貴，她只有在特殊場合才會佩戴。", highlight: "cost an arm and a leg", note: "" }
     ];
 
-    // =========================================================================
-    // 2. STATE & PERSISTENCE (localStorage)
-    // =========================================================================
-    const STORAGE_FAV = "cute_vocab_favs_v1";
-    const STORAGE_MASTER = "cute_vocab_mastered_v1";
+    /* =========================================================================
+       2. SAFE STORAGE & APP STATE
+       ========================================================================= */
+    const STORE_KEY = "strawberry_vocab_state_v2";
 
-    let favorites = new Set(JSON.parse(localStorage.getItem(STORAGE_FAV) || "[]"));
-    let mastered = new Set(JSON.parse(localStorage.getItem(STORAGE_MASTER) || "[]"));
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {};
+    }
 
-    let currentFilter = "all"; // all | U5 | U6 | U11 | fav
-    let currentMode = "card";  // card | list
-    let speechRate = 1.0;      // 1.0 | 0.75
-    let deck = [...VOCAB_DATA];
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({
+          known: [...knownSet],
+          starred: [...starredSet],
+          filter: currentFilter,
+          speed: speechRate,
+          clozeMode: clozeMode
+        }));
+      } catch (e) {}
+    }
+
+    const saved = loadState();
+    const knownSet = new Set(Array.isArray(saved.known) ? saved.known : []);
+    const starredSet = new Set(Array.isArray(saved.starred) ? saved.starred : []);
+    let currentFilter = saved.filter || "all";
+    let speechRate = saved.speed === 0.75 ? 0.75 : 1.0;
+    let clozeMode = Boolean(saved.clozeMode);
+
+    let deck = [];
     let currentIndex = 0;
     let isFlipped = false;
 
-    // DOM Elements
-    const flipCardEl = document.getElementById("flip-card");
-    const cardStageEl = document.getElementById("card-stage");
-    const cardControlsEl = document.getElementById("card-controls");
-    const emptyStateEl = document.getElementById("empty-state");
-    const flashcardViewEl = document.getElementById("flashcard-view");
-    const listViewEl = document.getElementById("list-view");
-    const wordListContainerEl = document.getElementById("word-list-container");
-    const searchInputEl = document.getElementById("search-input");
+    /* =========================================================================
+       3. DOM REFERENCES
+       ========================================================================= */
+    const el = {
+      speedBtn: document.getElementById("speed-btn"),
+      speedText: document.getElementById("speed-text"),
+      shuffleBtn: document.getElementById("shuffle-btn"),
+      listBtn: document.getElementById("list-btn"),
+      filterBar: document.getElementById("filter-bar"),
+      progressFill: document.getElementById("progress-fill"),
+      progressLabel: document.getElementById("progress-label"),
+      stage: document.getElementById("stage"),
+      swipeWrap: document.getElementById("swipe-wrap"),
+      flipCard: document.getElementById("flip-card"),
+      emptyState: document.getElementById("empty-state"),
+      emptyTitle: document.getElementById("empty-title"),
+      emptyDesc: document.getElementById("empty-desc"),
+      resetFilterBtn: document.getElementById("reset-filter-btn"),
 
-    const frontUnitBadge = document.getElementById("front-unit-badge");
-    const frontPosBadge = document.getElementById("front-pos-badge");
-    const frontWord = document.getElementById("front-word");
-    const frontStatusPill = document.getElementById("front-status-pill");
+      frontUnitBadge: document.getElementById("front-unit-badge"),
+      frontPosBadge: document.getElementById("front-pos-badge"),
+      starBtn: document.getElementById("star-btn"),
+      frontWord: document.getElementById("front-word"),
+      speakWordBtn: document.getElementById("speak-word-btn"),
 
-    const backWordMini = document.getElementById("back-word-mini");
-    const backPosMini = document.getElementById("back-pos-mini");
-    const backZh = document.getElementById("back-zh");
-    const backExampleEn = document.getElementById("back-example-en");
-    const backExampleZh = document.getElementById("back-example-zh");
-    const backNoteWrap = document.getElementById("back-note-wrap");
-    const backNote = document.getElementById("back-note");
+      backUnitBadge: document.getElementById("back-unit-badge"),
+      backPosBadge: document.getElementById("back-pos-badge"),
+      backWordMini: document.getElementById("back-word-mini"),
+      clozeBtn: document.getElementById("cloze-btn"),
+      backScroll: document.getElementById("back-scroll"),
+      backZh: document.getElementById("back-zh"),
+      speakExBtn: document.getElementById("speak-ex-btn"),
+      backEnEx: document.getElementById("back-en-ex"),
+      backZhEx: document.getElementById("back-zh-ex"),
+      backNote: document.getElementById("back-note"),
 
-    const progressText = document.getElementById("progress-text");
-    const masteredText = document.getElementById("mastered-text");
-    const progressBar = document.getElementById("progress-bar");
-    const favCountEl = document.getElementById("fav-count");
-    const mascotMsgEl = document.getElementById("mascot-msg");
+      cardCounter: document.getElementById("card-counter"),
+      prevBtn: document.getElementById("prev-btn"),
+      knownBtn: document.getElementById("known-btn"),
+      nextBtn: document.getElementById("next-btn"),
 
-    const favBtn = document.getElementById("fav-btn");
-    const favIcon = document.getElementById("fav-icon");
-    const masterBtn = document.getElementById("master-btn");
-    const masterIcon = document.getElementById("master-icon");
-    const speedBtn = document.getElementById("speed-btn");
-    const speedLabel = document.getElementById("speed-label");
-    const modeBtn = document.getElementById("mode-btn");
-    const toastEl = document.getElementById("toast");
+      drawerBackdrop: document.getElementById("drawer-backdrop"),
+      drawerSheet: document.getElementById("drawer-sheet"),
+      drawerTitle: document.getElementById("drawer-title"),
+      closeDrawerBtn: document.getElementById("close-drawer-btn"),
+      searchInput: document.getElementById("search-input"),
+      drawerList: document.getElementById("drawer-list"),
+      toast: document.getElementById("toast")
+    };
 
-    // =========================================================================
-    // 3. HELPER FUNCTIONS (TTS, HIGHLIGHT, TOAST, BADGE STYLES)
-    // =========================================================================
-    let toastTimer = null;
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.remove("hidden", "toast-enter");
-      void toastEl.offsetWidth; // trigger reflow
-      toastEl.classList.add("toast-enter");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toastEl.classList.add("hidden");
-      }, 1800);
+    /* =========================================================================
+       4. ROCK-SOLID MOBILE WEB SPEECH API (iOS Safari & Android Chrome)
+       ========================================================================= */
+    let cachedVoices = [];
+    let activeSpeakBtn = null;
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      cachedVoices = window.speechSynthesis.getVoices() || [];
     }
 
-    function speakText(text) {
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      if (typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+    }
+
+    function pickBestEnglishVoice() {
+      if (!cachedVoices.length && "speechSynthesis" in window) {
+        cachedVoices = window.speechSynthesis.getVoices() || [];
+      }
+      if (!cachedVoices.length) return null;
+      return (
+        cachedVoices.find(v => /Samantha|Google US English|Aaron/i.test(v.name) && v.lang.startsWith("en")) ||
+        cachedVoices.find(v => v.lang === "en-US") ||
+        cachedVoices.find(v => v.lang.startsWith("en-US")) ||
+        cachedVoices.find(v => v.lang.startsWith("en")) ||
+        null
+      );
+    }
+
+    function cleanForSpeech(text) {
+      return String(text || "")
+        .replace(/\bsb\.'s\b/gi, "someone's")
+        .replace(/\bsb\.\b/gi, "someone")
+        .replace(/\bsth\.\b/gi, "something")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    // Must be called synchronously inside user click/tap handler for iOS Safari!
+    function speakEnglish(text, btnEl) {
       if (!("speechSynthesis" in window)) {
-        showToast("您的瀏覽器不支援語音朗讀功能 😿");
+        showToast("此瀏覽器不支援語音朗讀 😿");
         return;
       }
-      try {
-        window.speechSynthesis.cancel();
-        // Clean text to ensure natural English pronunciation
-        const cleanText = text
-          .replace(/\bsb\.'s\b/gi, "someone's")
-          .replace(/\bsb\.\b/gi, "someone")
-          .replace(/\bsth\.\b/gi, "something");
+      const cleaned = cleanForSpeech(text);
+      if (!cleaned) return;
 
-        const utter = new SpeechSynthesisUtterance(cleanText);
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+
+        if (activeSpeakBtn) {
+          activeSpeakBtn.classList.remove("is-speaking");
+          activeSpeakBtn = null;
+        }
+
+        const utter = new SpeechSynthesisUtterance(cleaned);
         utter.lang = "en-US";
         utter.rate = speechRate;
-        utter.pitch = 1.02;
+        utter.pitch = 1.0;
 
-        // Prefer a natural en-US voice if available
-        const voices = window.speechSynthesis.getVoices();
-        const enVoice = voices.find(v => v.lang === "en-US" && /Google|Samantha|Alex|Natural/i.test(v.name))
-                     || voices.find(v => v.lang === "en-US");
-        if (enVoice) utter.voice = enVoice;
+        const voice = pickBestEnglishVoice();
+        if (voice) utter.voice = voice;
+
+        if (btnEl) {
+          activeSpeakBtn = btnEl;
+          btnEl.classList.add("is-speaking");
+        }
+
+        const clearAnim = () => {
+          if (btnEl) btnEl.classList.remove("is-speaking");
+          if (activeSpeakBtn === btnEl) activeSpeakBtn = null;
+        };
+        utter.onend = clearAnim;
+        utter.onerror = clearAnim;
 
         window.speechSynthesis.speak(utter);
-      } catch (err) {
-        showToast("發音播放失敗，請再試一次 🔊");
+      } catch (e) {
+        showToast("發音播放失敗，請再點一次 🔊");
       }
     }
 
-    // Highlight the target word/phrase inside the example sentence
-    function highlightExample(sentence, word) {
-      const escapedSentence = sentence
+    /* =========================================================================
+       5. UI HELPERS (Toast, Badges, Example Highlight / Cloze)
+       ========================================================================= */
+    let toastTimer = null;
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.toast.classList.remove("show"), 1600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-      // Build smart search terms from word/phrase
-      const baseClean = word
-        .replace(/\(s\)/gi, "")
-        .replace(/sth\.\/sb\./gi, "")
-        .replace(/sb\.'s/gi, "")
-        .replace(/one's/gi, "")
-        .replace(/[.?!]/g, "")
-        .trim();
+    function unitBadgeClass(unit) {
+      if (unit === "U5") return "badge badge-u5";
+      if (unit === "U6") return "badge badge-u6";
+      return "badge badge-u11";
+    }
 
-      if (!baseClean) return escapedSentence;
+    function unitLabel(unit) {
+      if (unit === "U5") return "Unit 5";
+      if (unit === "U6") return "Unit 6";
+      return "Unit 11";
+    }
 
-      // Try exact or inflected match first
-      const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const firstToken = baseClean.split(/\s+/)[0];
+    function formatExample(item) {
+      const safeEx = escapeHtml(item.enEx);
+      const target = item.highlight || item.word;
+      if (!target) return safeEx;
 
-      // Full phrase match
-      let regex = new RegExp(`(${escapeRegex(baseClean)}\\w*)`, "i");
-      if (regex.test(escapedSentence)) {
-        return escapedSentence.replace(regex, '<span class="hl-word">$1</span>');
-      }
+      const safeTarget = escapeHtml(target);
+      const regex = new RegExp(safeTarget.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
 
-      // Fallback: match stem of single word (e.g., afford -> afforded, compare -> comparing)
-      if (baseClean.indexOf(" ") === -1 && baseClean.length >= 4) {
-        const stem = baseClean.replace(/(e|y)$/i, "");
-        regex = new RegExp(`\\b(${escapeRegex(stem)}\\w*)\\b`, "i");
-        if (regex.test(escapedSentence)) {
-          return escapedSentence.replace(regex, '<span class="hl-word">$1</span>');
+      if (!regex.test(safeEx)) return safeEx;
+
+      return safeEx.replace(regex, (matched) => {
+        if (clozeMode) {
+          return `<span class="cloze-blank" data-answer="${matched}" role="button" tabindex="0">_______</span>`;
         }
-      }
-
-      // Fallback for phrases with pronouns (e.g. pick your brain, slipped my mind)
-      if (firstToken && firstToken.length >= 3) {
-        const stem = firstToken.replace(/(e|y)$/i, "");
-        regex = new RegExp(`\\b(${escapeRegex(stem)}\\w*)\\b`, "i");
-        if (regex.test(escapedSentence)) {
-          return escapedSentence.replace(regex, '<span class="hl-word">$1</span>');
-        }
-      }
-
-      return escapedSentence;
-    }
-
-    function getUnitStyle(unit) {
-      if (unit === "U5") {
-        return {
-          label: "🍓 Unit 5",
-          classes: "bg-[#FFE4E8] text-[#D95972] border border-[#FFC2CD]"
-        };
-      }
-      if (unit === "U6") {
-        return {
-          label: "🍋 Unit 6",
-          classes: "bg-[#FFF3CD] text-[#8A6116] border border-[#FFE08A]"
-        };
-      }
-      return {
-        label: "🍃 Unit 11",
-        classes: "bg-[#E2F7EC] text-[#236B4A] border border-[#B8EBD0]"
-      };
-    }
-
-    function updateMascotMessage() {
-      const total = deck.length;
-      if (total === 0) {
-        mascotMsgEl.textContent = "快去收藏不熟的單字吧 🧸";
-        return;
-      }
-      const masteredInDeck = deck.filter(item => mastered.has(item.id)).length;
-      const ratio = masteredInDeck / total;
-
-      if (ratio === 1) {
-        mascotMsgEl.textContent = "太強了！這個範圍全部熟記完成 🎉🍓";
-      } else if (ratio >= 0.7) {
-        mascotMsgEl.textContent = "快背完這單元了，期末考一定高分加油 🍓";
-      } else if (ratio >= 0.3) {
-        mascotMsgEl.textContent = "進度超棒！喝口水繼續衝刺 ✨";
-      } else if (currentIndex > 0 && currentIndex % 10 === 0) {
-        mascotMsgEl.textContent = "已經看過好多張了，你超認真的 🌟";
-      } else {
-        mascotMsgEl.textContent = "今天也很棒喔，一起輕鬆背單字 ✨";
-      }
-    }
-
-    // =========================================================================
-    // 4. DECK FILTERING & RENDERING
-    // =========================================================================
-    function applyFilter(filterName) {
-      currentFilter = filterName;
-      if (filterName === "all") {
-        deck = [...VOCAB_DATA];
-      } else if (filterName === "fav") {
-        deck = VOCAB_DATA.filter(item => favorites.has(item.id));
-      } else {
-        deck = VOCAB_DATA.filter(item => item.unit === filterName);
-      }
-
-      currentIndex = 0;
-      isFlipped = false;
-      flipCardEl.classList.remove("is-flipped");
-
-      renderFilterPills();
-      renderCurrentCard();
-      if (currentMode === "list") {
-        renderWordList();
-      }
-    }
-
-    function renderFilterPills() {
-      favCountEl.textContent = favorites.size;
-      document.querySelectorAll(".filter-pill").forEach(btn => {
-        const f = btn.dataset.filter;
-        const active = f === currentFilter;
-        btn.className = "filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition-all cursor-pointer";
-        if (active) {
-          if (f === "U5") btn.classList.add("bg-[#FF8FA3]", "text-white", "border-[#E06A80]", "shadow-sm");
-          else if (f === "U6") btn.classList.add("bg-[#FFD166]", "text-[#5C4742]", "border-[#E5B343]", "shadow-sm");
-          else if (f === "U11") btn.classList.add("bg-[#7BD3A8]", "text-white", "border-[#54B586]", "shadow-sm");
-          else if (f === "fav") btn.classList.add("bg-[#FFB703]", "text-white", "border-[#E09F00]", "shadow-sm");
-          else btn.classList.add("bg-[#5C4742]", "text-white", "border-[#4A3531]", "shadow-sm");
-        } else {
-          btn.classList.add("bg-white", "text-[#7A635C]", "border-[#FFE4E8]", "hover:border-[#FFB3C1]");
-        }
+        return `<mark>${matched}</mark>`;
       });
     }
 
-    function renderCurrentCard() {
-      const total = deck.length;
-      const masteredInDeck = deck.filter(item => mastered.has(item.id)).length;
-      favCountEl.textContent = favorites.size;
+    /* =========================================================================
+       6. FILTERING & RENDERING
+       ========================================================================= */
+    function updateCounts() {
+      document.getElementById("cnt-all").textContent = VOCAB.length;
+      document.getElementById("cnt-U5").textContent = VOCAB.filter(v => v.unit === "U5").length;
+      document.getElementById("cnt-U6").textContent = VOCAB.filter(v => v.unit === "U6").length;
+      document.getElementById("cnt-U11").textContent = VOCAB.filter(v => v.unit === "U11").length;
+      document.getElementById("cnt-starred").textContent = starredSet.size;
+      document.getElementById("cnt-unknown").textContent = VOCAB.length - knownSet.size;
 
-      if (total === 0) {
-        cardStageEl.classList.add("hidden");
-        cardControlsEl.classList.add("hidden");
-        emptyStateEl.classList.remove("hidden");
-        progressText.textContent = "第 0 / 0 張";
-        masteredText.textContent = "✅ 已熟記 0 / 0";
-        progressBar.style.width = "0%";
-        updateMascotMessage();
+      const pct = Math.round((knownSet.size / VOCAB.length) * 100);
+      el.progressFill.style.width = `${pct}%`;
+      el.progressLabel.textContent = `已熟記 ${knownSet.size} / ${VOCAB.length}`;
+
+      document.querySelectorAll(".filter-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === currentFilter);
+      });
+    }
+
+    function buildDeck(filter, keepCurrentId) {
+      currentFilter = filter;
+      if (filter === "all") deck = [...VOCAB];
+      else if (filter === "starred") deck = VOCAB.filter(v => starredSet.has(v.id));
+      else if (filter === "unknown") deck = VOCAB.filter(v => !knownSet.has(v.id));
+      else deck = VOCAB.filter(v => v.unit === filter);
+
+      if (keepCurrentId) {
+        const idx = deck.findIndex(v => v.id === keepCurrentId);
+        currentIndex = idx >= 0 ? idx : Math.min(currentIndex, Math.max(0, deck.length - 1));
+      } else {
+        currentIndex = 0;
+      }
+
+      isFlipped = false;
+      el.flipCard.classList.remove("is-flipped");
+      saveState();
+      updateCounts();
+      renderCard();
+    }
+
+    function renderCard() {
+      updateCounts();
+
+      if (deck.length === 0) {
+        el.swipeWrap.style.display = "none";
+        el.emptyState.classList.add("show");
+        el.cardCounter.textContent = "0 / 0";
+        if (currentFilter === "starred") {
+          el.emptyTitle.textContent = "目前還沒有收藏的單字 ⭐";
+          el.emptyDesc.textContent = "在單字卡右上角點星星，就能把不熟的單字集中複習！";
+        } else if (currentFilter === "unknown") {
+          el.emptyTitle.textContent = "太強了！全部都熟記了 🎉";
+          el.emptyDesc.textContent = "期末考一定沒問題，可以回全部單字再快速掃過一次喔！";
+        } else {
+          el.emptyTitle.textContent = "這個分類目前沒有單字喔！";
+          el.emptyDesc.textContent = "回到全部單字繼續複習吧 ✨";
+        }
         return;
       }
 
-      cardStageEl.classList.remove("hidden");
-      cardControlsEl.classList.remove("hidden");
-      emptyStateEl.classList.add("hidden");
+      el.emptyState.classList.remove("show");
+      el.swipeWrap.style.display = "block";
 
       const item = deck[currentIndex];
-      const uStyle = getUnitStyle(item.unit);
+      const uClass = unitBadgeClass(item.unit);
+      const uText = `${unitLabel(item.unit)} · ${item.part}`;
 
-      // Front Face (Unit & POS strictly separated from pure word)
-      frontUnitBadge.textContent = `${uStyle.label} · ${item.part}`;
-      frontUnitBadge.className = `inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold ${uStyle.classes}`;
-      frontPosBadge.textContent = item.pos;
-      frontWord.textContent = item.word;
+      // Front Face
+      el.frontUnitBadge.className = uClass;
+      el.frontUnitBadge.textContent = uText;
+      el.frontPosBadge.textContent = item.pos;
+      el.frontWord.textContent = item.word;
 
-      // Dynamic font sizing for long phrases
-      if (item.word.length > 20) {
-        frontWord.className = "font-en text-2xl sm:text-4xl font-bold text-[#4A3531] tracking-wide leading-tight break-words max-w-full";
-      } else {
-        frontWord.className = "font-en text-3xl sm:text-5xl font-bold text-[#4A3531] tracking-wide leading-tight break-words max-w-full";
-      }
+      // Auto-scale font size for long phrases
+      el.frontWord.classList.remove("len-md", "len-lg");
+      if (item.word.length > 20) el.frontWord.classList.add("len-lg");
+      else if (item.word.length > 13) el.frontWord.classList.add("len-md");
+
+      const isStarred = starredSet.has(item.id);
+      el.starBtn.textContent = isStarred ? "⭐" : "☆";
+      el.starBtn.classList.toggle("starred", isStarred);
 
       // Back Face
-      backWordMini.textContent = item.word;
-      backPosMini.textContent = item.pos;
-      backZh.textContent = item.zh;
-      backExampleEn.innerHTML = highlightExample(item.exampleEn, item.word);
-      backExampleZh.textContent = item.exampleZh;
+      el.backUnitBadge.className = uClass;
+      el.backUnitBadge.textContent = item.unit;
+      el.backPosBadge.textContent = item.pos;
+      el.backWordMini.textContent = item.word;
+      el.clozeBtn.classList.toggle("active", clozeMode);
+      el.clozeBtn.textContent = clozeMode ? "👁️ 顯示答案" : "🙈 挖空測驗";
 
-      if (item.note && item.note.trim() !== "") {
-        backNoteWrap.classList.remove("hidden");
-        backNote.textContent = item.note;
+      el.backZh.textContent = item.zh;
+      el.backEnEx.innerHTML = formatExample(item);
+      el.backZhEx.textContent = item.zhEx;
+
+      if (item.note) {
+        el.backNote.style.display = "block";
+        el.backNote.textContent = `💡 ${item.note}`;
       } else {
-        backNoteWrap.classList.add("hidden");
+        el.backNote.style.display = "none";
       }
+      el.backScroll.scrollTop = 0;
 
-      // Favorite & Mastered states
-      const isFav = favorites.has(item.id);
-      favIcon.textContent = isFav ? "⭐" : "☆";
-      favBtn.classList.toggle("bg-[#FFF3CD]", isFav);
-      favBtn.classList.toggle("bg-white", !isFav);
-
-      const isMaster = mastered.has(item.id);
-      masterIcon.textContent = isMaster ? "✅" : "⬜";
-      masterBtn.classList.toggle("bg-[#E2F7EC]", isMaster);
-      masterBtn.classList.toggle("bg-white", !isMaster);
-      frontStatusPill.style.opacity = isMaster ? "1" : "0";
-
-      // Progress bar
-      progressText.textContent = `第 ${currentIndex + 1} / ${total} 張`;
-      masteredText.textContent = `✅ 已熟記 ${masteredInDeck} / ${total}`;
-      const pct = Math.round(((currentIndex + 1) / total) * 100);
-      progressBar.style.width = `${pct}%`;
-
-      updateMascotMessage();
+      // Bottom Dock
+      el.cardCounter.textContent = `${currentIndex + 1} / ${deck.length}`;
+      const isKnown = knownSet.has(item.id);
+      el.knownBtn.className = isKnown ? "dock-btn dock-btn-known" : "dock-btn";
+      el.knownBtn.textContent = isKnown ? "🔄 還不熟" : "✅ 記住了";
     }
 
-    function renderWordList() {
-      const q = searchInputEl.value.trim().toLowerCase();
-      const filtered = deck.filter(item => {
-        if (!q) return true;
-        return (
-          item.word.toLowerCase().includes(q) ||
-          item.zh.toLowerCase().includes(q) ||
-          item.exampleEn.toLowerCase().includes(q) ||
-          item.exampleZh.toLowerCase().includes(q)
-        );
-      });
-
-      if (filtered.length === 0) {
-        wordListContainerEl.innerHTML = `
-          <div class="bg-white rounded-3xl p-8 text-center gummy-card text-sm text-[#8C736C]">
-            找不到符合「${q.replace(/</g, "&lt;")}」的單字喔 😿
-          </div>`;
-        return;
-      }
-
-      wordListContainerEl.innerHTML = filtered.map(item => {
-        const uStyle = getUnitStyle(item.unit);
-        const isFav = favorites.has(item.id);
-        const isMaster = mastered.has(item.id);
-        return `
-          <div class="bg-white rounded-2xl p-4 border-2 border-[#FFE4E8] shadow-sm flex flex-col gap-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${uStyle.classes}">${uStyle.label} · ${item.part}</span>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#F3EEFF] text-[#6B4E9B]">${item.pos}</span>
-                ${isMaster ? '<span class="text-[11px] font-bold text-[#2A7B56]">✅ 已熟記</span>' : ''}
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="toggleFavById(${item.id})"
-                  class="gummy-btn px-2 py-1 rounded-xl text-xs font-bold border ${isFav ? 'bg-[#FFF3CD] border-[#FFE08A]' : 'bg-white border-[#F3DCE0]'}">
-                  ${isFav ? '⭐' : '☆'}
-                </button>
-                <button type="button" onclick="speakById(${item.id})"
-                  class="gummy-btn px-2.5 py-1 rounded-xl bg-[#FFE4E8] text-[#D95972] text-xs font-bold">
-                  🔊
-                </button>
-              </div>
-            </div>
-            <div class="flex items-baseline justify-between gap-2 flex-wrap">
-              <span class="font-en text-lg font-bold text-[#4A3531]">${item.word}</span>
-              <span class="text-sm font-bold text-[#D95972]">${item.zh}</span>
-            </div>
-            <div class="text-xs text-[#6B5751] bg-[#FFF9F5] rounded-xl p-2.5 border border-[#FCE4EC]">
-              <div class="font-en leading-relaxed">${highlightExample(item.exampleEn, item.word)}</div>
-              <div class="text-[#8C736C] mt-0.5">${item.exampleZh}</div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    // Global handlers for list buttons
-    window.speakById = function(id) {
-      const item = VOCAB_DATA.find(v => v.id === id);
-      if (item) speakText(item.ttsWord || item.word);
-    };
-
-    window.toggleFavById = function(id) {
-      if (favorites.has(id)) {
-        favorites.delete(id);
-        showToast("已取消收藏");
-      } else {
-        favorites.add(id);
-        showToast("已加入不熟收藏 ⭐");
-      }
-      localStorage.setItem(STORAGE_FAV, JSON.stringify([...favorites]));
-      favCountEl.textContent = favorites.size;
-      if (currentFilter === "fav") {
-        applyFilter("fav");
-      } else {
-        renderWordList();
-        renderCurrentCard();
-      }
-    };
-
-    // =========================================================================
-    // 5. CARD INTERACTIONS (FLIP, NAVIGATE, SHUFFLE, SWIPE, KEYBOARD)
-    // =========================================================================
     function flipCard() {
       if (deck.length === 0) return;
       isFlipped = !isFlipped;
-      flipCardEl.classList.toggle("is-flipped", isFlipped);
+      el.flipCard.classList.toggle("is-flipped", isFlipped);
     }
 
     function goNext() {
       if (deck.length === 0) return;
       isFlipped = false;
-      flipCardEl.classList.remove("is-flipped");
+      el.flipCard.classList.remove("is-flipped");
       currentIndex = (currentIndex + 1) % deck.length;
-      renderCurrentCard();
+      renderCard();
     }
 
     function goPrev() {
       if (deck.length === 0) return;
       isFlipped = false;
-      flipCardEl.classList.remove("is-flipped");
+      el.flipCard.classList.remove("is-flipped");
       currentIndex = (currentIndex - 1 + deck.length) % deck.length;
-      renderCurrentCard();
+      renderCard();
     }
 
-    // Click to flip
-    flipCardEl.addEventListener("click", flipCard);
+    /* =========================================================================
+       7. SLIDE-UP LIST & SEARCH DRAWER
+       ========================================================================= */
+    function openDrawer() {
+      el.drawerBackdrop.classList.add("open");
+      el.drawerSheet.classList.add("open");
+      el.searchInput.value = "";
+      renderDrawerList();
+    }
 
-    // Speech buttons (stopPropagation so card doesn't flip!)
-    document.getElementById("speak-word-btn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (deck[currentIndex]) speakText(deck[currentIndex].ttsWord || deck[currentIndex].word);
+    function closeDrawer() {
+      el.drawerBackdrop.classList.remove("open");
+      el.drawerSheet.classList.remove("open");
+      el.searchInput.blur();
+    }
+
+    function renderDrawerList() {
+      const q = el.searchInput.value.trim().toLowerCase();
+      const base = deck.length > 0 ? deck : VOCAB;
+      const filtered = base.filter(item =>
+        !q ||
+        item.word.toLowerCase().includes(q) ||
+        item.zh.toLowerCase().includes(q)
+      );
+
+      el.drawerTitle.textContent = `📋 單字列表 (${filtered.length})`;
+
+      if (filtered.length === 0) {
+        el.drawerList.innerHTML = `<div style="text-align:center; padding:32px; color:var(--choco-muted); font-weight:700;">找不到符合的單字喔 😿</div>`;
+        return;
+      }
+
+      el.drawerList.innerHTML = filtered.map(item => {
+        const uClass = unitBadgeClass(item.unit);
+        const marks = (starredSet.has(item.id) ? "⭐" : "") + (knownSet.has(item.id) ? "✅" : "");
+        return `
+          <div class="list-item" data-jump-id="${item.id}">
+            <div class="list-item-main">
+              <div class="list-item-top">
+                <span class="${uClass}" style="font-size:10.5px; padding:2px 7px;">${item.unit}</span>
+                <span class="badge badge-pos" style="font-size:10.5px; padding:2px 7px;">${escapeHtml(item.pos)}</span>
+                <span style="font-size:11px;">${marks}</span>
+              </div>
+              <div class="list-item-word">${escapeHtml(item.word)}</div>
+              <div class="list-item-zh">${escapeHtml(item.zh)}</div>
+            </div>
+            <button class="list-speak-btn" type="button" data-speak-id="${item.id}" aria-label="唸單字">🔊</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* =========================================================================
+       8. EVENT LISTENERS (Click, Cloze Tap, Swipe, Keyboard)
+       ========================================================================= */
+    // Flip card on tap
+    el.flipCard.addEventListener("click", () => {
+      if (justSwiped) return;
+      flipCard();
     });
 
-    document.getElementById("speak-word-back-btn").addEventListener("click", (e) => {
+    // Audio buttons (stopPropagation so card NEVER flips!)
+    el.speakWordBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (deck[currentIndex]) speakText(deck[currentIndex].ttsWord || deck[currentIndex].word);
+      if (deck[currentIndex]) speakEnglish(deck[currentIndex].speakWord, el.speakWordBtn);
     });
 
-    document.getElementById("speak-example-btn").addEventListener("click", (e) => {
+    el.speakExBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (deck[currentIndex]) speakText(deck[currentIndex].exampleEn);
+      if (deck[currentIndex]) speakEnglish(deck[currentIndex].enEx, el.speakExBtn);
     });
 
-    // Prev / Next
-    document.getElementById("prev-btn").addEventListener("click", goPrev);
-    document.getElementById("next-btn").addEventListener("click", goNext);
+    // Cloze mode toggle & tap-to-reveal blank
+    el.clozeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      clozeMode = !clozeMode;
+      saveState();
+      renderCard();
+      showToast(clozeMode ? "已開啟挖空測驗模式 🙈" : "已顯示完整例句 👁️");
+    });
 
-    // Favorite toggle
-    favBtn.addEventListener("click", () => {
+    el.backEnEx.addEventListener("click", (e) => {
+      const blank = e.target.closest(".cloze-blank");
+      if (blank) {
+        e.stopPropagation();
+        if (blank.classList.contains("revealed")) {
+          blank.classList.remove("revealed");
+          blank.textContent = "_______";
+        } else {
+          blank.classList.add("revealed");
+          blank.textContent = blank.dataset.answer;
+        }
+      }
+    });
+
+    // Star / Bookmark toggle
+    el.starBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
       if (deck.length === 0) return;
       const item = deck[currentIndex];
-      if (favorites.has(item.id)) {
-        favorites.delete(item.id);
-        showToast("已從收藏移除");
-        if (currentFilter === "fav") {
-          deck = VOCAB_DATA.filter(v => favorites.has(v.id));
-          if (currentIndex >= deck.length) currentIndex = Math.max(0, deck.length - 1);
-          isFlipped = false;
-          flipCardEl.classList.remove("is-flipped");
+      if (starredSet.has(item.id)) {
+        starredSet.delete(item.id);
+        showToast("已取消收藏");
+        if (currentFilter === "starred") {
+          buildDeck("starred");
+          return;
         }
       } else {
-        favorites.add(item.id);
+        starredSet.add(item.id);
         showToast("已加入不熟收藏 ⭐");
       }
-      localStorage.setItem(STORAGE_FAV, JSON.stringify([...favorites]));
-      renderCurrentCard();
+      saveState();
+      renderCard();
     });
 
-    // Mastered toggle
-    masterBtn.addEventListener("click", () => {
+    // Known / Mastered toggle
+    el.knownBtn.addEventListener("click", () => {
       if (deck.length === 0) return;
       const item = deck[currentIndex];
-      if (mastered.has(item.id)) {
-        mastered.delete(item.id);
-        showToast("已取消熟記標記");
+      if (knownSet.has(item.id)) {
+        knownSet.delete(item.id);
+        showToast("已標記為還不熟 🔄");
       } else {
-        mastered.add(item.id);
-        showToast("太棒了！標記為已熟記 ✅");
+        knownSet.add(item.id);
+        showToast("太棒了！已熟記 ✅");
+        if (currentFilter === "unknown") {
+          buildDeck("unknown");
+          return;
+        }
       }
-      localStorage.setItem(STORAGE_MASTER, JSON.stringify([...mastered]));
-      renderCurrentCard();
+      saveState();
+      renderCard();
     });
 
-    // Shuffle
-    document.getElementById("shuffle-btn").addEventListener("click", () => {
+    // Navigation
+    el.prevBtn.addEventListener("click", goPrev);
+    el.nextBtn.addEventListener("click", goNext);
+
+    // Header actions
+    el.speedBtn.addEventListener("click", () => {
+      speechRate = speechRate === 1.0 ? 0.75 : 1.0;
+      el.speedText.textContent = `${speechRate}x`;
+      el.speedBtn.classList.toggle("speed-slow", speechRate === 0.75);
+      saveState();
+      showToast(speechRate === 0.75 ? "已切換為慢速發音 (0.75x) 🐢" : "已切換為正常語速 (1.0x) 🐇");
+    });
+
+    el.shuffleBtn.addEventListener("click", () => {
       if (deck.length <= 1) return;
       for (let i = deck.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -1054,86 +1713,113 @@
       }
       currentIndex = 0;
       isFlipped = false;
-      flipCardEl.classList.remove("is-flipped");
-      renderCurrentCard();
+      el.flipCard.classList.remove("is-flipped");
+      renderCard();
       showToast("已隨機洗牌 🔀");
     });
 
-    // Speed toggle
-    speedBtn.addEventListener("click", () => {
-      speechRate = speechRate === 1.0 ? 0.75 : 1.0;
-      speedLabel.textContent = `${speechRate}x`;
-      showToast(speechRate === 0.75 ? "已切換為慢速發音 (0.75x) 🐢" : "已切換為正常語速 (1.0x) 🐇");
-    });
+    el.listBtn.addEventListener("click", openDrawer);
+    el.closeDrawerBtn.addEventListener("click", closeDrawer);
+    el.drawerBackdrop.addEventListener("click", closeDrawer);
+    el.searchInput.addEventListener("input", renderDrawerList);
 
-    // Mode toggle (Card vs List)
-    modeBtn.addEventListener("click", () => {
-      if (currentMode === "card") {
-        currentMode = "list";
-        modeBtn.textContent = "🃏 單字卡";
-        flashcardViewEl.classList.add("hidden");
-        listViewEl.classList.remove("hidden");
-        renderWordList();
-      } else {
-        currentMode = "card";
-        modeBtn.textContent = "📋 列表";
-        listViewEl.classList.add("hidden");
-        flashcardViewEl.classList.remove("hidden");
-        renderCurrentCard();
+    // Drawer item click (jump or pronounce)
+    el.drawerList.addEventListener("click", (e) => {
+      const speakBtn = e.target.closest("[data-speak-id]");
+      if (speakBtn) {
+        e.stopPropagation();
+        const id = Number(speakBtn.dataset.speakId);
+        const item = VOCAB.find(v => v.id === id);
+        if (item) speakEnglish(item.speakWord, speakBtn);
+        return;
       }
-    });
-
-    // Filter pills
-    document.querySelectorAll(".filter-pill").forEach(btn => {
-      btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
-    });
-
-    document.getElementById("back-to-all-btn").addEventListener("click", () => applyFilter("all"));
-
-    // Search in list mode
-    searchInputEl.addEventListener("input", renderWordList);
-
-    // Keyboard Shortcuts
-    document.addEventListener("keydown", (e) => {
-      if (currentMode !== "card" || document.activeElement === searchInputEl) return;
-      if (e.code === "Space") {
-        e.preventDefault();
-        flipCard();
-      } else if (e.code === "ArrowRight") {
-        goNext();
-      } else if (e.code === "ArrowLeft") {
-        goPrev();
-      } else if (e.key.toLowerCase() === "s") {
-        if (deck[currentIndex]) {
-          speakText(isFlipped ? deck[currentIndex].exampleEn : (deck[currentIndex].ttsWord || deck[currentIndex].word));
+      const row = e.target.closest("[data-jump-id]");
+      if (row) {
+        const id = Number(row.dataset.jumpId);
+        const idx = deck.findIndex(v => v.id === id);
+        if (idx >= 0) {
+          currentIndex = idx;
+          isFlipped = false;
+          el.flipCard.classList.remove("is-flipped");
+          renderCard();
         }
+        closeDrawer();
       }
     });
 
-    // Mobile Touch Swipe on Card
-    let touchStartX = 0;
-    let touchStartY = 0;
-    cardStageEl.addEventListener("touchstart", (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-      touchStartY = e.changedTouches[0].screenY;
+    // Filter bar
+    el.filterBar.addEventListener("click", (e) => {
+      const pill = e.target.closest(".filter-pill");
+      if (pill) buildDeck(pill.dataset.filter);
+    });
+
+    el.resetFilterBtn.addEventListener("click", () => buildDeck("all"));
+
+    // Touch Swipe with Horizontal Drag Follow & Vertical Scroll Protection
+    let startX = 0, startY = 0, deltaX = 0, isDraggingX = false, justSwiped = false;
+
+    el.stage.addEventListener("touchstart", (e) => {
+      if (deck.length === 0 || e.touches.length !== 1) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      deltaX = 0;
+      isDraggingX = false;
+      el.swipeWrap.classList.remove("dragging");
     }, { passive: true });
 
-    cardStageEl.addEventListener("touchend", (e) => {
-      const dx = e.changedTouches[0].screenX - touchStartX;
-      const dy = e.changedTouches[0].screenY - touchStartY;
-      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-        if (dx < 0) goNext();
-        else goPrev();
+    el.stage.addEventListener("touchmove", (e) => {
+      if (deck.length === 0 || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - startX;
+      const dy = e.touches[0].clientY - startY;
+
+      if (!isDraggingX && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        isDraggingX = true;
+        el.swipeWrap.classList.add("dragging");
+      }
+
+      if (isDraggingX) {
+        deltaX = dx;
+        const rot = Math.max(-8, Math.min(8, dx * 0.03));
+        el.swipeWrap.style.transform = `translateX(${dx * 0.65}px) rotate(${rot}deg)`;
       }
     }, { passive: true });
 
-    // Preload voices
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.getVoices();
-    }
+    el.stage.addEventListener("touchend", () => {
+      if (!isDraggingX) return;
+      el.swipeWrap.classList.remove("dragging");
+      el.swipeWrap.style.transform = "";
 
-    // Initial Render
-    applyFilter("all");
+      if (Math.abs(deltaX) > 55) {
+        justSwiped = true;
+        if (deltaX < 0) goNext();
+        else goPrev();
+        setTimeout(() => { justSwiped = false; }, 120);
+      }
+      isDraggingX = false;
+      deltaX = 0;
+    }, { passive: true });
+
+    // Desktop keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (el.drawerSheet.classList.contains("open")) {
+        if (e.key === "Escape") closeDrawer();
+        return;
+      }
+      if (e.code === "Space") { e.preventDefault(); flipCard(); }
+      else if (e.code === "ArrowRight") goNext();
+      else if (e.code === "ArrowLeft") goPrev();
+      else if (e.key.toLowerCase() === "s" && deck[currentIndex]) {
+        if (isFlipped) speakEnglish(deck[currentIndex].enEx, el.speakExBtn);
+        else speakEnglish(deck[currentIndex].speakWord, el.speakWordBtn);
+      }
+    });
+
+    /* =========================================================================
+       9. INITIALIZE APP
+       ========================================================================= */
+    el.speedText.textContent = `${speechRate}x`;
+    el.speedBtn.classList.toggle("speed-slow", speechRate === 0.75);
+    buildDeck(currentFilter);
   </script>
 </body>
 </html>
