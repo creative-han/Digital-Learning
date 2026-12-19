@@ -1,1753 +1,1140 @@
+```html
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ABC 童話森林小教室｜國小低年級英文字母與自然發音互動系統</title>
-  <!-- 載入 Tailwind CSS -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🍓 期末考隨身單字卡 · Unit 5, 6, 11</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 載入適合兒童閱讀與書寫的圓潤字體 (包含單層 a 與 g 的 Comic Neue / Andika / Nunito 與思源黑體) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&family=Comic+Neue:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <!-- 載入 Canvas Confetti 做為答對時的可愛彩帶星星慶祝特效 -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#FFFDF5',
-            skysoft: '#8ECAE6',
-            coral: '#FF8FA3',
-            meadow: '#95D5B2',
-            sunshine: '#FFD166',
-            cocoa: '#5C4742',
-            earth: '#D4A373',
-          },
-          fontFamily: {
-            kids: ['"Andika"', '"Comic Neue"', '"Nunito"', '"Noto Sans TC"', 'sans-serif'],
-            body: ['"Nunito"', '"Noto Sans TC"', 'sans-serif'],
-          },
-          boxShadow: {
-            storybook: '0 8px 0px rgba(92, 71, 66, 0.12), 0 12px 24px rgba(92, 71, 66, 0.08)',
-            btn: '0 5px 0px rgba(92, 71, 66, 0.2)',
-            btnActive: '0 2px 0px rgba(92, 71, 66, 0.2)',
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Google Fonts: Fredoka (cute rounded English) + Zen Maru Gothic & Noto Sans TC (cute rounded Chinese) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
 
   <style>
+    :root {
+      --bg-cream: #FFF9F5;
+      --dot-pink: #FDE2E4;
+      --strawberry: #FF8FA3;
+      --strawberry-dark: #E06A80;
+      --butter: #FFE599;
+      --mint: #B8EBD0;
+      --choco: #5C4742;
+      --choco-light: #8C736C;
+    }
+
     body {
-      background-color: #FFFDF5;
-      color: #5C4742;
-      font-family: 'Nunito', 'Noto Sans TC', sans-serif;
-      background-image:
-        radial-gradient(#FFD16644 2px, transparent 2px),
-        radial-gradient(#8ECAE633 2px, transparent 2px);
-      background-size: 40px 40px;
-      background-position: 0 0, 20px 20px;
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(var(--dot-pink) 2px, transparent 2px);
+      background-size: 24px 24px;
+      color: var(--choco);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* 確保英文字母採用標準兒童單層 a 與單層 g */
-    .font-school {
-      font-family: 'Andika', 'Comic Neue', sans-serif;
+    .font-en {
+      font-family: 'Fredoka', 'Zen Maru Gothic', sans-serif;
     }
 
-    /* 繪本風立體按鈕效果 */
-    .story-btn {
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
-      box-shadow: 0 4px 0 rgba(92, 71, 66, 0.18);
-    }
-    .story-btn:hover {
-      transform: translateY(-2px);
-    }
-    .story-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 rgba(92, 71, 66, 0.18);
+    /* Gummy / Soft 3D Button & Card Shadows */
+    .gummy-card {
+      box-shadow: 0 10px 25px -5px rgba(255, 143, 163, 0.22), 0 4px 10px -2px rgba(92, 71, 66, 0.06);
+      border: 2.5px solid #FFE4E8;
     }
 
-    /* 手繪虛線框 */
-    .dashed-storybook {
-      border: 3px dashed #E6CCB2;
+    .gummy-btn {
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, background-color 0.15s ease;
+      box-shadow: 0 4px 0 rgba(92, 71, 66, 0.12);
+    }
+    .gummy-btn:active {
+      transform: translateY(3px) scale(0.97);
+      box-shadow: 0 1px 0 rgba(92, 71, 66, 0.12);
     }
 
-    /* 畫布防觸控捲動 */
-    #writingCanvas {
-      touch-action: none;
-      cursor: crosshair;
+    .gummy-btn-pink {
+      background-color: #FF8FA3;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #E06A80;
+    }
+    .gummy-btn-pink:hover {
+      background-color: #FF7B93;
+    }
+    .gummy-btn-pink:active {
+      transform: translateY(3px) scale(0.97);
+      box-shadow: 0 1px 0 #E06A80;
     }
 
-    /* 溫和彈跳動畫 */
+    /* 3D Flip Card */
+    .perspective-1000 {
+      perspective: 1100px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+
+    @media (min-width: 640px) {
+      .flip-card-inner {
+        min-height: 390px;
+      }
+    }
+
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.75rem;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Highlighter marker style for example sentence */
+    .hl-word {
+      background: linear-gradient(180deg, transparent 45%, #FFE08A 45%, #FFE08A 92%, transparent 92%);
+      padding: 0 3px;
+      font-weight: 700;
+      color: #4A3531;
+      border-radius: 3px;
+    }
+
+    /* Cute floating animation for mascot */
     @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(2deg); }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
     }
     .animate-float {
-      animation: floatSlow 3.5s ease-in-out infinite;
+      animation: floatSlow 3.2s ease-in-out infinite;
     }
 
-    @keyframes popIn {
-      0% { transform: scale(0.8); opacity: 0; }
-      70% { transform: scale(1.06); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
+    /* Custom scrollbar for card back if text is long */
+    .cute-scroll::-webkit-scrollbar {
+      width: 5px;
     }
-    .animate-pop {
-      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    .cute-scroll::-webkit-scrollbar-thumb {
+      background: #FFD6DE;
+      border-radius: 999px;
     }
 
-    /* 自訂捲軸 */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+    /* Toast notification */
+    .toast-enter {
+      animation: toastPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
-    ::-webkit-scrollbar-track {
-      background: #FFF8E7;
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #FFD166;
-      border-radius: 999px;
+    @keyframes toastPop {
+      from { opacity: 0; transform: translate(-50%, 16px) scale(0.92); }
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
     }
   </style>
 </head>
-<body class="min-h-screen pb-12 selection:bg-sunshine selection:text-cocoa">
+<body class="min-h-screen pb-10">
 
-  <!-- 頂部童話森林導覽列與星星收集冊 -->
-  <header class="sticky top-0 z-30 bg-[#FFFDF5]/95 backdrop-blur-md border-b-4 border-sunshine/60 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- 品牌標題與小熊老師頭像 -->
-      <div class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-2xl bg-sunshine/40 border-2 border-sunshine flex items-center justify-center shadow-sm animate-float">
-          <!-- 可愛小熊老師 SVG -->
-          <svg viewBox="0 0 100 100" class="w-10 h-10">
-            <circle cx="25" cy="28" r="14" fill="#B07D62"/>
-            <circle cx="75" cy="28" r="14" fill="#B07D62"/>
-            <circle cx="25" cy="28" r="7" fill="#E6B8A2"/>
-            <circle cx="75" cy="28" r="7" fill="#E6B8A2"/>
-            <circle cx="50" cy="54" r="34" fill="#C68B59"/>
-            <ellipse cx="50" cy="64" rx="16" ry="12" fill="#FFF3E0"/>
-            <!-- 眼鏡 -->
-            <circle cx="37" cy="48" r="10" fill="none" stroke="#5C4742" stroke-width="3.5"/>
-            <circle cx="63" cy="48" r="10" fill="none" stroke="#5C4742" stroke-width="3.5"/>
-            <line x1="47" y1="48" x2="53" y2="48" stroke="#5C4742" stroke-width="3.5"/>
-            <!-- 眼睛與腮紅 -->
-            <circle cx="37" cy="48" r="3.5" fill="#5C4742"/>
-            <circle cx="63" cy="48" r="3.5" fill="#5C4742"/>
-            <circle cx="26" cy="58" r="5" fill="#FF8FA3" opacity="0.6"/>
-            <circle cx="74" cy="58" r="5" fill="#FF8FA3" opacity="0.6"/>
-            <ellipse cx="50" cy="59" rx="5" ry="3.5" fill="#5C4742"/>
-            <path d="M44 67 Q50 73 56 67" fill="none" stroke="#5C4742" stroke-width="3" stroke-linecap="round"/>
+  <!-- Main Container -->
+  <div class="max-w-2xl mx-auto px-4 pt-4 sm:pt-6">
+
+    <!-- Header with Cute Bear Mascot -->
+    <header class="bg-white/90 backdrop-blur-sm rounded-3xl p-4 sm:p-5 gummy-card mb-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Cute Inline SVG Bear Mascot holding a mini book -->
+        <div class="shrink-0 animate-float" aria-hidden="true">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ears -->
+            <circle cx="17" cy="18" r="8" fill="#D9A077"/>
+            <circle cx="17" cy="18" r="4.5" fill="#FFC2CD"/>
+            <circle cx="47" cy="18" r="8" fill="#D9A077"/>
+            <circle cx="47" cy="18" r="4.5" fill="#FFC2CD"/>
+            <!-- Head -->
+            <ellipse cx="32" cy="33" rx="21" ry="19" fill="#E6B38A"/>
+            <!-- Snout -->
+            <ellipse cx="32" cy="37" rx="8.5" ry="6.5" fill="#FFF3E6"/>
+            <!-- Eyes -->
+            <circle cx="24" cy="30" r="2.6" fill="#4A3531"/>
+            <circle cx="23.2" cy="29.2" r="0.9" fill="#FFFFFF"/>
+            <circle cx="40" cy="30" r="2.6" fill="#4A3531"/>
+            <circle cx="39.2" cy="29.2" r="0.9" fill="#FFFFFF"/>
+            <!-- Blush -->
+            <ellipse cx="18.5" cy="35" rx="3.8" ry="2.2" fill="#FF9EB5" fill-opacity="0.7"/>
+            <ellipse cx="45.5" cy="35" rx="3.8" ry="2.2" fill="#FF9EB5" fill-opacity="0.7"/>
+            <!-- Nose & Smile -->
+            <ellipse cx="32" cy="34.8" rx="2.4" ry="1.7" fill="#5C4742"/>
+            <path d="M29.2 38.2C30.2 39.6 31.3 39.6 32 38.6C32.7 39.6 33.8 39.6 34.8 38.2" stroke="#5C4742" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Cute Mini Book -->
+            <rect x="20" y="46" width="24" height="13" rx="3" fill="#FF8FA3"/>
+            <path d="M32 46V59" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="10" cy="10" r="2" fill="#FFD166"/>
+            <path d="M55 11L56.2 13.5L59 14L57 16L57.5 18.8L55 17.5L52.5 18.8L53 16L51 14L53.8 13.5L55 11Z" fill="#FFD166"/>
           </svg>
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-xl sm:text-2xl font-black text-cocoa tracking-wide">ABC 童話森林小教室</h1>
-            <span class="hidden sm:inline-block px-2.5 py-0.5 text-xs font-bold bg-meadow/50 text-cocoa rounded-full border border-meadow">低年級互動繪本</span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-black tracking-tight text-[#5C4742]">期末考隨身單字卡</h1>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#FFE4E8] text-[#D95972]">161 詞</span>
           </div>
-          <p class="text-xs sm:text-sm text-cocoa/75 font-medium">跟著波波熊老師一起畫四線格、聽自然發音！</p>
+          <p id="mascot-msg" class="text-xs sm:text-sm text-[#8C736C] mt-0.5 truncate">今天也很棒喔，一起輕鬆背單字 ✨</p>
         </div>
       </div>
 
-      <!-- 模式切換分頁 + 語速控制 + 星星收集進度 -->
-      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-        <!-- 學習模式 / 遊戲測驗模式切換 -->
-        <div class="bg-[#FFF4D2] p-1 rounded-2xl border-2 border-sunshine flex gap-1">
-          <button id="tabLearnBtn" onclick="switchMainMode('learn')" class="px-3 sm:px-4 py-1.5 rounded-xl font-bold text-sm bg-sunshine text-cocoa shadow-sm transition">
-            📖 字母小教室
-          </button>
-          <button id="tabQuizBtn" onclick="switchMainMode('quiz')" class="px-3 sm:px-4 py-1.5 rounded-xl font-bold text-sm text-cocoa/75 hover:bg-white/60 transition">
-            🎮 森林大挑戰
-          </button>
-        </div>
-
-        <!-- 語速切換按鈕 -->
-        <button id="speechRateBtn" onclick="toggleSpeechRate()" title="切換發音速度" class="story-btn px-3 py-1.5 rounded-2xl bg-skysoft/35 hover:bg-skysoft/50 border-2 border-skysoft text-xs sm:text-sm font-bold text-cocoa flex items-center gap-1.5">
-          <span id="rateIcon">🐇</span>
-          <span id="rateLabel">正常語速</span>
+      <!-- Speed Toggle & Mode Toggle -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="speed-btn" type="button" title="切換發音語速"
+          class="gummy-btn px-2.5 py-2 rounded-2xl bg-[#FFF3CD] text-[#8A6116] text-xs font-bold border border-[#FFE08A] flex items-center gap-1">
+          <span>🐢</span><span id="speed-label">1.0x</span>
         </button>
+        <button id="mode-btn" type="button"
+          class="gummy-btn px-3 py-2 rounded-2xl bg-[#E8F8F0] text-[#2A7B56] text-xs font-bold border border-[#B8EBD0]">
+          📋 列表
+        </button>
+      </div>
+    </header>
 
-        <!-- 我的星星收集冊 -->
-        <div onclick="openStarModal()" class="cursor-pointer story-btn bg-white px-3.5 py-1.5 rounded-2xl border-2 border-sunshine flex items-center gap-2">
-          <span class="text-lg">⭐</span>
-          <div class="text-left">
-            <div class="text-[11px] font-bold text-cocoa/70 leading-none">星星收集冊</div>
-            <div class="text-sm font-black text-cocoa leading-tight"><span id="starCountText">0</span> / 26 顆</div>
-          </div>
-          <div class="w-14 sm:w-20 h-2.5 bg-amber-100 rounded-full overflow-hidden border border-sunshine">
-            <div id="starProgressBar" class="h-full bg-sunshine transition-all duration-500" style="width: 0%"></div>
-          </div>
-        </div>
+    <!-- Unit Filter Pills -->
+    <nav class="flex items-center gap-2 overflow-x-auto pb-2 mb-3 no-scrollbar" aria-label="單元篩選">
+      <button data-filter="all" class="filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition-all">
+        🌈 全部
+      </button>
+      <button data-filter="U5" class="filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition-all">
+        🍓 Unit 5
+      </button>
+      <button data-filter="U6" class="filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition-all">
+        🍋 Unit 6
+      </button>
+      <button data-filter="U11" class="filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition-all">
+        🍃 Unit 11
+      </button>
+      <button data-filter="fav" class="filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition-all">
+        ⭐ 不熟收藏 (<span id="fav-count">0</span>)
+      </button>
+    </nav>
+
+    <!-- Progress Bar -->
+    <div class="bg-white/80 rounded-2xl px-4 py-2.5 border border-[#FFE4E8] mb-4">
+      <div class="flex items-center justify-between text-xs font-bold text-[#8C736C] mb-1.5">
+        <span id="progress-text">第 1 / 161 張</span>
+        <span id="mastered-text">✅ 已熟記 0 / 161</span>
+      </div>
+      <div class="w-full h-2.5 bg-[#FCEAEF] rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-[#FF8FA3] via-[#FFB3C1] to-[#FFD166] rounded-full transition-all duration-300" style="width: 1%"></div>
       </div>
     </div>
-  </header>
 
-  <!-- 主內容區 -->
-  <main class="max-w-7xl mx-auto px-4 pt-5">
+    <!-- ==================== FLASHCARD MODE ==================== -->
+    <main id="flashcard-view">
 
-    <!-- 小老師對話氣泡橫幅 -->
-    <section class="mb-5 bg-white rounded-3xl p-3.5 sm:p-4 shadow-storybook border-2 border-[#F3E5AB] flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 shrink-0 rounded-full bg-coral/25 border-2 border-coral flex items-center justify-center text-2xl">
-          🐻
-        </div>
-        <div>
-          <span class="inline-block text-xs font-extrabold text-coral bg-coral/15 px-2 py-0.5 rounded-full mb-0.5">波波熊老師說：</span>
-          <p id="teacherMessage" class="text-sm sm:text-base font-bold text-cocoa">
-            歡迎來到童話森林！點選一個英文字母，我們先聽聽它的聲音，再一起在四線格裡寫寫看吧！
-          </p>
-        </div>
+      <!-- Empty State (e.g. Favorites empty) -->
+      <div id="empty-state" class="hidden bg-white rounded-3xl p-10 text-center gummy-card">
+        <div class="text-5xl mb-3">🧸</div>
+        <p class="text-base font-bold text-[#5C4742] mb-1">目前還沒有收藏不熟的單字喔！</p>
+        <p class="text-xs text-[#8C736C] mb-5">在單字卡下方點選「⭐ 收藏」，就能把容易忘記的單字集中複習。</p>
+        <button id="back-to-all-btn" type="button" class="gummy-btn gummy-btn-pink px-5 py-2.5 rounded-2xl text-sm font-bold">
+          回到全部單字
+        </button>
       </div>
-      <button onclick="speakTeacherEncouragement()" class="story-btn shrink-0 px-3.5 py-2 rounded-2xl bg-meadow/40 hover:bg-meadow/60 border-2 border-meadow text-xs sm:text-sm font-extrabold text-cocoa flex items-center gap-1.5">
-        <span>🔊</span> 聽老師念一遍
-      </button>
-    </section>
 
-    <!-- ==================== 視圖一：字母探險與四線格教室 ==================== -->
-    <div id="learnView" class="space-y-6">
+      <!-- 3D Flip Card Wrapper -->
+      <div id="card-stage" class="perspective-1000 select-none">
+        <div id="flip-card" class="flip-card-inner cursor-pointer" role="button" tabindex="0" aria-label="點擊翻轉單字卡">
 
-      <!-- 1. 字母探險地圖 (A-Z 選擇區) -->
-      <section class="bg-white rounded-3xl p-4 sm:p-5 shadow-storybook border-2 border-skysoft/60">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <div class="flex items-center gap-2">
-            <span class="text-xl">🗺️</span>
-            <h2 class="text-lg sm:text-xl font-black text-cocoa">字母探險地圖</h2>
-            <span class="text-xs font-bold text-cocoa/60 hidden md:inline">（點選字母開始學習，獲得星星會亮起來喔！）</span>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <!-- 精選入門快速切換 -->
-            <div class="flex items-center gap-1 bg-cream px-2.5 py-1 rounded-2xl border border-amber-200">
-              <span class="text-xs font-bold text-cocoa/70">入門推薦：</span>
-              <button onclick="selectLetter('A')" class="px-2 py-0.5 text-xs font-black rounded-lg bg-coral/20 hover:bg-coral/40 text-cocoa">Aa</button>
-              <button onclick="selectLetter('B')" class="px-2 py-0.5 text-xs font-black rounded-lg bg-skysoft/30 hover:bg-skysoft/50 text-cocoa">Bb</button>
-              <button onclick="selectLetter('C')" class="px-2 py-0.5 text-xs font-black rounded-lg bg-meadow/30 hover:bg-meadow/50 text-cocoa">Cc</button>
-              <button onclick="selectLetter('S')" class="px-2 py-0.5 text-xs font-black rounded-lg bg-sunshine/40 hover:bg-sunshine/60 text-cocoa">Ss</button>
-              <button onclick="selectLetter('M')" class="px-2 py-0.5 text-xs font-black rounded-lg bg-purple-200/60 hover:bg-purple-200 text-cocoa">Mm</button>
-            </div>
-
-            <!-- 大小寫切換開關 -->
-            <div class="bg-skysoft/20 p-1 rounded-2xl border-2 border-skysoft flex items-center gap-1">
-              <button id="caseUpperBtn" onclick="setCaseMode('upper')" class="px-3 py-1 rounded-xl text-xs sm:text-sm font-black bg-skysoft text-cocoa shadow-sm transition">
-                大寫 A-Z
-              </button>
-              <button id="caseLowerBtn" onclick="setCaseMode('lower')" class="px-3 py-1 rounded-xl text-xs sm:text-sm font-black text-cocoa/70 hover:bg-white/60 transition">
-                小寫 a-z
-              </button>
-              <button id="caseBothBtn" onclick="setCaseMode('both')" class="px-3 py-1 rounded-xl text-xs sm:text-sm font-black text-cocoa/70 hover:bg-white/60 transition">
-                大小寫 Aa
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 26個字母按鈕網格 -->
-        <div id="alphabetGrid" class="grid grid-cols-7 sm:grid-cols-9 md:grid-cols-13 gap-2">
-          <!-- 由 JavaScript 動態生成 -->
-        </div>
-      </section>
-
-      <!-- 2. 核心互動雙欄：左側「四線格三階段手寫區」 + 右側「自然發音與生活單字卡」 -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-        <!-- 左側 (7欄)：四線格描紅與手寫練習區 -->
-        <section class="lg:col-span-7 bg-white rounded-3xl p-4 sm:p-6 shadow-storybook border-2 border-meadow">
-          <!-- 標題與三階段鷹架教學切換 -->
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <div>
-              <h2 class="text-lg sm:text-xl font-black text-cocoa flex items-center gap-2">
-                <span>✏️</span> 四線格魔法練習本
-                <span id="currentWritingBadge" class="font-school text-xl px-3 py-0.5 rounded-xl bg-sunshine/50 border border-sunshine text-cocoa">A a</span>
-              </h2>
-              <p class="text-xs text-cocoa/70 font-medium mt-0.5">藍天頂線 → 雲朵虛線 → 草地基線 → 泥土底線，注意字母住在哪一層喔！</p>
-            </div>
-
-            <!-- 鷹架三階段按鈕 -->
-            <div class="flex flex-wrap gap-1.5 bg-cream p-1.5 rounded-2xl border-2 border-meadow/60 w-full sm:w-auto justify-center">
-              <button id="stage1Btn" onclick="setScaffoldStage(1)" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1 bg-meadow text-cocoa shadow-sm">
-                <span>👀</span> 1.看筆順示範
-              </button>
-              <button id="stage2Btn" onclick="setScaffoldStage(2)" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1 text-cocoa/75 hover:bg-white">
-                <span>🖍️</span> 2.虛線描紅
-              </button>
-              <button id="stage3Btn" onclick="setScaffoldStage(3)" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1 text-cocoa/75 hover:bg-white">
-                <span>🌟</span> 3.獨立挑戰
-              </button>
-            </div>
-          </div>
-
-          <!-- 階段提示說明條與筆順控制列 -->
-          <div id="stageHintBanner" class="mb-3 px-3.5 py-2.5 rounded-2xl bg-skysoft/20 border border-skysoft/50 text-xs sm:text-sm font-bold text-cocoa flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-col gap-0.5">
-              <span id="stageHintText">👀 第一步：觀察紅色起筆圓點與筆順動畫，看看字母怎麼長大！</span>
-              <div class="flex flex-wrap items-center gap-2">
-                <span id="strokeStepDetail" class="text-xs font-extrabold text-coral">正在示範：準備開始（共 3 筆）</span>
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-              <button id="animSpeedBtn" onclick="toggleAnimSpeed()" class="story-btn px-2.5 py-1.5 rounded-xl bg-meadow/40 hover:bg-meadow/65 border border-meadow text-xs font-extrabold text-cocoa shadow-sm">
-                🐢 慢速示範
-              </button>
-              <button id="stepStrokeBtn" onclick="playNextSingleStroke()" class="story-btn px-2.5 py-1.5 rounded-xl bg-sunshine/70 hover:bg-sunshine border border-[#E09F3E] text-xs font-extrabold text-cocoa shadow-sm">
-                👣 一步一步看 (第 1 筆)
-              </button>
-              <button id="replayStrokeBtn" onclick="replayStrokeAnimation()" class="story-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-sunshine/40 border border-skysoft text-xs font-extrabold text-cocoa shadow-sm">
-                ▶ 重新播放全部筆順
-              </button>
-              <button id="peekHintBtn" onclick="togglePeekHint()" class="hidden story-btn px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-400 text-xs font-extrabold text-cocoa shadow-sm">
-                💡 偷看筆順提示
-              </button>
-            </div>
-          </div>
-
-          <!-- 四線格繪圖畫布容器 -->
-          <div id="canvasContainer" class="relative rounded-3xl overflow-hidden border-4 border-[#E6CCB2] bg-[#FFFDF9] shadow-inner">
-            <!-- 左側童話位置小圖示提示 -->
-            <div class="pointer-events-none absolute left-2 top-0 bottom-0 flex flex-col justify-between py-4 z-10 text-xs font-bold select-none opacity-85">
-              <span class="bg-skysoft/40 text-sky-900 px-1.5 py-0.5 rounded-md">☁️ 天空線</span>
-              <span class="bg-amber-100/80 text-amber-900 px-1.5 py-0.5 rounded-md">🌼 中間線</span>
-              <span class="bg-meadow/50 text-emerald-950 px-1.5 py-0.5 rounded-md">🌱 草地線</span>
-              <span class="bg-earth/30 text-amber-950 px-1.5 py-0.5 rounded-md">🪱 泥土線</span>
-            </div>
-
-            <canvas id="writingCanvas" width="640" height="300" class="w-full h-[270px] sm:h-[310px] block"></canvas>
-          </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button id="stepStrokeBtn" onclick="playNextSingleStroke()" class="story-btn px-2.5 py-1.5 rounded-xl bg-sunshine/60 hover:bg-sunshine border border-[#E09F3E] text-xs font-extrabold text-cocoa shadow-sm">
-                👣 單筆拆解
-              </button>
-              <button id="replayStrokeBtn" onclick="replayStrokeAnimation()" class="story-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-sunshine/40 border border-skysoft text-xs font-extrabold text-cocoa shadow-sm">
-                🔄 重播全部
-              </button>
-            </div>
-          </div>
-
-          <!-- 四線格繪圖畫布容器 -->
-          <div class="relative rounded-3xl overflow-hidden border-4 border-[#E6CCB2] bg-[#FFFDF9] shadow-inner">
-            <!-- 左側童話位置小圖示提示 -->
-            <div class="pointer-events-none absolute left-2 top-0 bottom-0 flex flex-col justify-between py-4 z-10 text-xs font-bold select-none opacity-85">
-              <span class="bg-skysoft/40 text-sky-900 px-1.5 py-0.5 rounded-md">☁️ 天空線</span>
-              <span class="bg-amber-100/80 text-amber-900 px-1.5 py-0.5 rounded-md">🌼 中間線</span>
-              <span class="bg-meadow/50 text-emerald-950 px-1.5 py-0.5 rounded-md">🌱 草地線</span>
-              <span class="bg-earth/30 text-amber-950 px-1.5 py-0.5 rounded-md">🪱 泥土線</span>
-            </div>
-
-            <canvas id="writingCanvas" class="w-full h-[270px] sm:h-[310px] block"></canvas>
-          </div>
-
-          <!-- 蠟筆顏色選擇與工具列 -->
-          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <!-- 多色蠟筆 -->
-            <div class="flex items-center gap-2 bg-cream px-3 py-2 rounded-2xl border border-amber-200">
-              <span class="text-xs font-extrabold text-cocoa/75">選蠟筆：</span>
-              <button onclick="setBrushColor('#FF597B')" class="crayon-btn w-7 h-7 rounded-full bg-[#FF597B] ring-2 ring-offset-2 ring-cocoa transition transform hover:scale-110" title="草莓紅"></button>
-              <button onclick="setBrushColor('#219EBC')" class="crayon-btn w-7 h-7 rounded-full bg-[#219EBC] transition transform hover:scale-110" title="海洋藍"></button>
-              <button onclick="setBrushColor('#2D6A4F')" class="crayon-btn w-7 h-7 rounded-full bg-[#2D6A4F] transition transform hover:scale-110" title="森林綠"></button>
-              <button onclick="setBrushColor('#8338EC')" class="crayon-btn w-7 h-7 rounded-full bg-[#8338EC] transition transform hover:scale-110" title="葡萄紫"></button>
-              <button onclick="setBrushColor('#5C4742')" class="crayon-btn w-7 h-7 rounded-full bg-[#5C4742] transition transform hover:scale-110" title="巧克力棕"></button>
-            </div>
-
-            <!-- 橡皮擦、清除、我寫好了完成按鈕 -->
-            <div class="flex flex-wrap items-center gap-2">
-              <button id="eraserBtn" onclick="toggleEraser()" class="story-btn px-3 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-xs sm:text-sm font-extrabold text-cocoa flex items-center gap-1">
-                <span>🧽</span> 橡皮擦
-              </button>
-              <button onclick="clearUserDrawing()" class="story-btn px-3 py-2 rounded-2xl bg-gray-100 hover:bg-gray-200 border-2 border-gray-300 text-xs sm:text-sm font-extrabold text-cocoa flex items-center gap-1">
-                <span>🗑️</span> 全部重寫
-              </button>
-              <button onclick="completeLetterPractice()" class="story-btn px-4 py-2 rounded-2xl bg-coral hover:bg-[#ff758f] border-2 border-[#e05770] text-white text-xs sm:text-sm font-black flex items-center gap-1.5">
-                <span>🎉</span> 我寫好了！領星星
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- 右側 (5欄)：自然發音 (Phonics) 與生活單字繪本卡 -->
-        <section class="lg:col-span-5 bg-white rounded-3xl p-4 sm:p-6 shadow-storybook border-2 border-coral/70 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <h2 class="text-lg sm:text-xl font-black text-cocoa flex items-center gap-2">
-                <span>🎵</span> 自然發音與單字繪本
-              </h2>
-              <span id="phonicsBadge" class="px-3 py-1 rounded-full bg-coral/20 text-coral font-black text-xs sm:text-sm">
-                Phonics: /æ/
+          <!-- FRONT FACE -->
+          <div class="flip-card-face gummy-card p-5 sm:p-7 justify-between">
+            <!-- Top Row: Separate Unit Badge & POS Badge (NEVER on same line as word) -->
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span id="front-unit-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold">
+                🍓 Unit 5 · Part A
+              </span>
+              <span id="front-pos-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#F3EEFF] text-[#6B4E9B] border border-[#E2D4FF]">
+                adj. / n.
               </span>
             </div>
 
-            <!-- 可愛繪本插畫主卡片 -->
-            <div class="rounded-3xl bg-gradient-to-b from-[#FFF9E6] to-[#FFF2F4] border-2 border-sunshine p-5 text-center relative overflow-hidden">
-              <!-- 左上角大寫與小寫展示 -->
-              <div class="flex items-center justify-between mb-2">
-                <div class="font-school text-5xl sm:text-6xl font-bold text-coral drop-shadow-sm leading-none">
-                  <span id="cardBigLetter">A</span><span id="cardSmallLetter" class="text-sky-600 ml-1">a</span>
-                </div>
-                <div class="text-right">
-                  <span id="cardWordZh" class="inline-block px-3 py-1 rounded-2xl bg-white/90 border border-sunshine text-base sm:text-lg font-black text-cocoa shadow-sm">
-                    蘋果
-                  </span>
-                </div>
+            <!-- Center: PURE English Word / Phrase ONLY -->
+            <div class="my-auto py-6 text-center flex flex-col items-center justify-center">
+              <div id="front-word" class="font-en text-3xl sm:text-5xl font-bold text-[#4A3531] tracking-wide leading-tight break-words max-w-full">
+                latest
               </div>
 
-              <!-- 專屬可愛 SVG 單字插畫容器 -->
-              <div id="wordIllustrationBox" class="w-40 h-40 sm:w-44 sm:h-44 mx-auto my-2 rounded-3xl bg-white/85 border-2 border-dashed border-coral/40 flex items-center justify-center p-3 shadow-sm">
-                <!-- 動態注入 SVG 插畫 -->
-              </div>
-
-              <!-- 單字拼寫 (首字母高亮) -->
-              <div class="mt-2">
-                <div id="cardWordEn" class="font-school text-3xl sm:text-4xl font-bold tracking-wide text-cocoa">
-                  <span class="text-coral">A</span>pple
-                </div>
-                <p id="cardSentence" class="mt-1.5 text-xs sm:text-sm font-bold text-cocoa/80 bg-white/75 rounded-xl py-1.5 px-3 inline-block">
-                  "A is for Apple. 紅紅的大蘋果！"
-                </p>
-              </div>
+              <!-- Pure English TTS Button -->
+              <button id="speak-word-btn" type="button"
+                class="gummy-btn gummy-btn-pink mt-7 px-5 py-2.5 rounded-full text-sm font-bold inline-flex items-center gap-2">
+                <span class="text-base">🔊</span>
+                <span>聽單字發音</span>
+              </button>
             </div>
 
-            <!-- 三大發音互動按鈕區 -->
-            <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <button onclick="speakLetterName()" class="story-btn p-3 rounded-2xl bg-skysoft/35 hover:bg-skysoft/55 border-2 border-skysoft text-center">
-                <div class="text-xl mb-0.5">🔤</div>
-                <div class="text-xs font-black text-cocoa">聽字母名稱</div>
-                <div id="btnSubLetterName" class="text-[11px] font-bold text-cocoa/70">Letter A</div>
-              </button>
-
-              <button onclick="speakPhonicsSound()" class="story-btn p-3 rounded-2xl bg-sunshine/45 hover:bg-sunshine/70 border-2 border-sunshine text-center">
-                <div class="text-xl mb-0.5">👄</div>
-                <div class="text-xs font-black text-cocoa">聽自然發音</div>
-                <div id="btnSubPhonics" class="text-[11px] font-bold text-cocoa/70">唸法提示</div>
-              </button>
-
-              <button onclick="speakWordAndSentence()" class="story-btn p-3 rounded-2xl bg-meadow/45 hover:bg-meadow/70 border-2 border-meadow text-center">
-                <div class="text-xl mb-0.5">🍎</div>
-                <div class="text-xs font-black text-cocoa">聽單字例句</div>
-                <div id="btnSubWord" class="text-[11px] font-bold text-cocoa/70">Apple</div>
-              </button>
+            <!-- Bottom Hint -->
+            <div class="flex items-center justify-between text-xs text-[#A8928B] pt-2 border-t border-dashed border-[#F7DCE2]">
+              <span id="front-status-pill" class="font-bold text-[#2A7B56] opacity-0 transition-opacity">✅ 已熟記</span>
+              <span>輕點卡片翻面看例句 👆</span>
             </div>
           </div>
 
-          <!-- 上一個 / 下一個字母快速導航 -->
-          <div class="mt-5 pt-3 border-t-2 border-dashed border-amber-200 flex items-center justify-between">
-            <button onclick="navigateLetter(-1)" class="story-btn px-4 py-2 rounded-2xl bg-cream hover:bg-sunshine/30 border-2 border-amber-200 text-xs sm:text-sm font-black text-cocoa">
-              ⬅️ 上一個字母
-            </button>
-            <span id="letterIndexIndicator" class="text-xs font-extrabold text-cocoa/60">第 1 / 26 個字母</span>
-            <button onclick="navigateLetter(1)" class="story-btn px-4 py-2 rounded-2xl bg-cream hover:bg-sunshine/30 border-2 border-amber-200 text-xs sm:text-sm font-black text-cocoa">
-              下一個字母 ➡️
-            </button>
-          </div>
-        </section>
-      </div>
-    </div>
+          <!-- BACK FACE -->
+          <div class="flip-card-face flip-card-back gummy-card p-5 sm:p-6 justify-between">
+            <!-- Top Row -->
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-dashed border-[#F7DCE2]">
+              <div class="flex items-center gap-2 min-w-0">
+                <span id="back-word-mini" class="font-en text-lg font-bold text-[#4A3531] truncate">latest</span>
+                <span id="back-pos-mini" class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#F3EEFF] text-[#6B4E9B]">adj. / n.</span>
+              </div>
+              <button id="speak-word-back-btn" type="button" title="朗讀單字"
+                class="gummy-btn shrink-0 px-2.5 py-1 rounded-full bg-[#FFE4E8] text-[#D95972] text-xs font-bold">
+                🔊 單字
+              </button>
+            </div>
 
-    <!-- ==================== 視圖二：森林趣味互動小測驗 ==================== -->
-    <div id="quizView" class="hidden space-y-6">
-      <section class="bg-white rounded-3xl p-5 sm:p-8 shadow-storybook border-4 border-sunshine max-w-4xl mx-auto">
-        <!-- 遊戲模式選擇器 -->
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b-2 border-dashed border-amber-200">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-black text-cocoa flex items-center gap-2">
-              <span>🎪</span> 童話森林趣味大挑戰
-            </h2>
-            <p class="text-xs sm:text-sm text-cocoa/75 font-medium">完成小遊戲也能幫你收集星星徽章喔！</p>
+            <!-- Middle Scrollable Content -->
+            <div class="my-auto py-3 space-y-3.5 overflow-y-auto cute-scroll max-h-[245px]">
+              <!-- Chinese Meaning -->
+              <div>
+                <div class="text-[11px] font-bold text-[#A8928B] mb-0.5">中文解釋</div>
+                <div id="back-zh" class="text-xl sm:text-2xl font-black text-[#D95972] leading-snug">
+                  最新的；最近的；最新消息
+                </div>
+              </div>
+
+              <!-- Example Box -->
+              <div class="bg-[#FFF9F5] border-2 border-[#FCE4EC] rounded-2xl p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-[11px] font-bold text-[#E06A80]">📖 課本原版例句</span>
+                  <button id="speak-example-btn" type="button"
+                    class="gummy-btn px-3 py-1 rounded-full bg-[#FFE599] text-[#7A540E] text-xs font-bold inline-flex items-center gap-1">
+                    <span>🔊</span><span>聽例句發音</span>
+                  </button>
+                </div>
+                <p id="back-example-en" class="font-en text-sm sm:text-base text-[#4A3531] leading-relaxed mb-1.5"></p>
+                <p id="back-example-zh" class="text-xs sm:text-sm text-[#7A635C] leading-relaxed"></p>
+              </div>
+
+              <!-- Note / Tip -->
+              <div id="back-note-wrap" class="bg-[#E8F8F0] border border-[#B8EBD0] rounded-xl px-3 py-2 text-xs text-[#236B4A] leading-relaxed">
+                <span class="font-bold">💡 小提醒：</span><span id="back-note"></span>
+              </div>
+            </div>
+
+            <!-- Bottom Hint -->
+            <div class="text-right text-[11px] text-[#A8928B] pt-1">
+              輕點卡片翻回正面 🔄
+            </div>
           </div>
 
-          <div class="flex gap-2 bg-cream p-1.5 rounded-2xl border-2 border-sunshine">
-            <button id="quizTypeAudioBtn" onclick="setQuizType('audio')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black bg-coral text-white shadow-sm transition">
-              🔊 聽音辨字大挑戰
-            </button>
-            <button id="quizTypeCaseBtn" onclick="setQuizType('case')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black text-cocoa/75 hover:bg-white transition">
-              🧩 大小寫配對樂
-            </button>
-          </div>
         </div>
+      </div>
 
-        <!-- 測驗分數與連勝提示 -->
-        <div class="flex items-center justify-between mb-5 bg-[#FFF9E6] px-4 py-2.5 rounded-2xl border border-sunshine">
-          <div class="text-sm font-black text-cocoa">
-            本次答對題數：<span id="quizScoreText" class="text-coral text-lg">0</span> 題
-          </div>
-          <button onclick="generateQuizQuestion()" class="story-btn px-3 py-1 rounded-xl bg-white border border-amber-300 text-xs font-extrabold text-cocoa">
-            換一題 🎲
+      <!-- Controls Below Card -->
+      <div id="card-controls" class="mt-5 space-y-3">
+        <!-- Primary Navigation -->
+        <div class="grid grid-cols-2 gap-3">
+          <button id="prev-btn" type="button"
+            class="gummy-btn py-3 rounded-2xl bg-white border-2 border-[#FFE4E8] text-[#5C4742] font-bold text-sm flex items-center justify-center gap-1.5">
+            <span>⬅️</span><span>上一張</span>
+          </button>
+          <button id="next-btn" type="button"
+            class="gummy-btn gummy-btn-pink py-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-1.5">
+            <span>下一張</span><span>➡️</span>
           </button>
         </div>
 
-        <!-- 題目顯示區 -->
-        <div id="quizQuestionBox" class="text-center mb-6">
-          <!-- 動態產生題目 -->
+        <!-- Secondary Actions -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <button id="fav-btn" type="button"
+            class="gummy-btn py-2.5 rounded-2xl bg-white border-2 border-[#FFE599] text-[#8A6116] font-bold text-xs sm:text-sm flex items-center justify-center gap-1">
+            <span id="fav-icon">☆</span><span>收藏</span>
+          </button>
+          <button id="master-btn" type="button"
+            class="gummy-btn py-2.5 rounded-2xl bg-white border-2 border-[#B8EBD0] text-[#2A7B56] font-bold text-xs sm:text-sm flex items-center justify-center gap-1">
+            <span id="master-icon">⬜</span><span>已熟記</span>
+          </button>
+          <button id="shuffle-btn" type="button"
+            class="gummy-btn py-2.5 rounded-2xl bg-white border-2 border-[#E2D4FF] text-[#6B4E9B] font-bold text-xs sm:text-sm flex items-center justify-center gap-1">
+            <span>🔀</span><span>隨機洗牌</span>
+          </button>
         </div>
 
-        <!-- 3張選項卡片 -->
-        <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <!-- 動態產生選項 -->
-        </div>
+        <!-- Keyboard & Swipe Tip -->
+        <p class="text-center text-[11px] text-[#A8928B] pt-1">
+          手機可左右滑動切卡 ｜ 電腦可用 <kbd class="px-1.5 py-0.5 bg-white rounded border border-[#EED8DD]">Space</kbd> 翻面、<kbd class="px-1.5 py-0.5 bg-white rounded border border-[#EED8DD]">←</kbd><kbd class="px-1.5 py-0.5 bg-white rounded border border-[#EED8DD]">→</kbd> 切卡、<kbd class="px-1.5 py-0.5 bg-white rounded border border-[#EED8DD]">S</kbd> 聽發音
+        </p>
+      </div>
+    </main>
 
-        <!-- 小老師即時回饋區 -->
-        <div id="quizFeedbackBox" class="mt-6 hidden rounded-2xl p-4 text-center font-bold text-base animate-pop">
-        </div>
-      </section>
-    </div>
-
-  </main>
-
-  <!-- ==================== 星星收集冊彈出視窗 ==================== -->
-  <div id="starModal" class="fixed inset-0 z-50 hidden bg-cocoa/40 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-cream rounded-3xl max-w-2xl w-full p-6 border-4 border-sunshine shadow-2xl animate-pop max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-4">
-        <div class="flex items-center gap-2">
-          <span class="text-3xl">🏆</span>
-          <div>
-            <h3 class="text-xl font-black text-cocoa">我的童話星星收集冊</h3>
-            <p class="text-xs font-bold text-cocoa/70">完成四線格練習或答對測驗題目就能點亮星星！</p>
-          </div>
-        </div>
-        <button onclick="closeStarModal()" class="w-9 h-9 rounded-full bg-coral/20 hover:bg-coral/40 text-cocoa font-black text-lg flex items-center justify-center">
-          ✕
-        </button>
+    <!-- ==================== LIST MODE ==================== -->
+    <section id="list-view" class="hidden space-y-3">
+      <!-- Search Input -->
+      <div class="relative">
+        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-base">🔍</span>
+        <input id="search-input" type="text" placeholder="搜尋英文單字、中文解釋或例句..."
+          class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border-2 border-[#FFE4E8] text-sm text-[#5C4742] focus:outline-none focus:border-[#FF8FA3] shadow-sm" />
       </div>
 
-      <div id="starAlbumGrid" class="grid grid-cols-5 sm:grid-cols-7 gap-2.5 my-4">
-        <!-- 動態生成 26 顆星星徽章 -->
-      </div>
+      <!-- Word List Container -->
+      <div id="word-list-container" class="space-y-2.5"></div>
+    </section>
 
-      <div class="mt-5 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-amber-200">
-        <button onclick="resetAllStars()" class="text-xs font-bold text-cocoa/50 hover:text-coral underline">
-          清除紀錄重新挑戰
-        </button>
-        <button onclick="closeStarModal()" class="story-btn px-5 py-2 rounded-2xl bg-sunshine font-black text-cocoa text-sm">
-          繼續去探險！
-        </button>
-      </div>
-    </div>
   </div>
 
-  <!-- 頁尾版權與教學說明 -->
-  <footer class="max-w-7xl mx-auto px-4 mt-10 text-center text-xs text-cocoa/60 font-medium">
-    <p>🌟 ABC 童話森林小教室 — 專為國小低年級設計的四線格鷹架書寫與自然發音互動繪本系統</p>
-  </footer>
+  <!-- Cute Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#5C4742] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-lg pointer-events-none"></div>
 
   <script>
     // =========================================================================
-    // 1. 完整 A-Z 兒童繪本資料庫 (包含單字、中文、自然發音提示、例句、可愛插畫參數)
+    // 1. COMPLETE VOCABULARY DATA (161 ITEMS: UNIT 5, UNIT 6, UNIT 11)
     // =========================================================================
-    const ALPHABET_DATA = [
-      { letter: 'A', lower: 'a', word: 'Apple', zh: '蘋果', phonics: '/æ/ 嘴巴張大「哎」', speakPhonics: 'a, a, apple', sentence: 'A is for Apple. 紅紅的大蘋果！', emoji: '🍎', bg: '#FFE5EC', color: '#FF597B', shape: 'apple' },
-      { letter: 'B', lower: 'b', word: 'Bear', zh: '小熊', phonics: '/b/ 雙唇輕彈「啵」', speakPhonics: 'b, b, bear', sentence: 'B is for Bear. 可愛的波波熊！', emoji: '🐻', bg: '#FDE4CF', color: '#B07D62', shape: 'bear' },
-      { letter: 'C', lower: 'c', word: 'Cat', zh: '小貓', phonics: '/k/ 喉嚨輕吐「可」', speakPhonics: 'c, c, cat', sentence: 'C is for Cat. 喵喵叫的小花貓！', emoji: '🐱', bg: '#FFF1E6', color: '#F4A261', shape: 'cat' },
-      { letter: 'D', lower: 'd', word: 'Dog', zh: '小狗', phonics: '/d/ 舌尖輕彈「得」', speakPhonics: 'd, d, dog', sentence: 'D is for Dog. 搖尾巴的小黃狗！', emoji: '🐶', bg: '#E2ECE9', color: '#8D6E63', shape: 'dog' },
-      { letter: 'E', lower: 'e', word: 'Elephant', zh: '大象', phonics: '/ɛ/ 微笑開口「欸」', speakPhonics: 'e, e, elephant', sentence: 'E is for Elephant. 長鼻子的大象！', emoji: '🐘', bg: '#E0F4FF', color: '#6C9BCF', shape: 'elephant' },
-      { letter: 'F', lower: 'f', word: 'Fish', zh: '小魚', phonics: '/f/ 上齒輕咬下唇吹氣', speakPhonics: 'f, f, fish', sentence: 'F is for Fish. 水裡游的小金魚！', emoji: '🐠', bg: '#CAF0F8', color: '#0096C7', shape: 'fish' },
-      { letter: 'G', lower: 'g', word: 'Giraffe', zh: '長頸鹿', phonics: '/g/ 喉嚨發音「哥」', speakPhonics: 'g, g, giraffe', sentence: 'G is for Giraffe. 脖子長長的長頸鹿！', emoji: '🦒', bg: '#FFF3B0', color: '#E09F3E', shape: 'giraffe' },
-      { letter: 'H', lower: 'h', word: 'House', zh: '小房子', phonics: '/h/ 哈氣暖手「喝」', speakPhonics: 'h, h, house', sentence: 'H is for House. 森林裡的溫暖小屋！', emoji: '🏡', bg: '#FFD6BA', color: '#E76F51', shape: 'house' },
-      { letter: 'I', lower: 'i', word: 'Ice cream', zh: '冰淇淋', phonics: '/ɪ/ 短促有力「一」', speakPhonics: 'i, i, ice cream', sentence: 'I is for Ice cream. 甜甜的冰淇淋！', emoji: '🍦', bg: '#FFCCD5', color: '#FF758F', shape: 'icecream' },
-      { letter: 'J', lower: 'j', word: 'Juice', zh: '果汁', phonics: '/dʒ/ 嘴唇微翹「居」', speakPhonics: 'j, j, juice', sentence: 'J is for Juice. 好喝的柳橙果汁！', emoji: '🧃', bg: '#FFE8D6', color: '#FB8500', shape: 'juice' },
-      { letter: 'K', lower: 'k', word: 'Kite', zh: '風箏', phonics: '/k/ 輕快爆破「可」', speakPhonics: 'k, k, kite', sentence: 'K is for Kite. 飛高高的彩色風箏！', emoji: '🪁', bg: '#E0AAFF', color: '#7B2CBF', shape: 'kite' },
-      { letter: 'L', lower: 'l', word: 'Lion', zh: '獅子', phonics: '/l/ 舌尖頂上齒齦「了」', speakPhonics: 'l, l, lion', sentence: 'L is for Lion. 森林裡的獅子王！', emoji: '🦁', bg: '#FFE5B4', color: '#D97706', shape: 'lion' },
-      { letter: 'M', lower: 'm', word: 'Monkey', zh: '猴子', phonics: '/m/ 雙唇緊閉哼聲「嗯」', speakPhonics: 'm, m, monkey', sentence: 'M is for Monkey. 愛吃香蕉的小猴子！', emoji: '🐵', bg: '#F3D5B5', color: '#9C6644', shape: 'monkey' },
-      { letter: 'N', lower: 'n', word: 'Nest', zh: '鳥巢', phonics: '/n/ 舌尖頂住鼻音「呢」', speakPhonics: 'n, n, nest', sentence: 'N is for Nest. 小鳥溫暖的家！', emoji: '🪺', bg: '#D8F3DC', color: '#40916C', shape: 'nest' },
-      { letter: 'O', lower: 'o', word: 'Octopus', zh: '章魚', phonics: '/ɑ/ 嘴巴圓圓「喔」', speakPhonics: 'o, o, octopus', sentence: 'O is for Octopus. 八隻腳的小章魚！', emoji: '🐙', bg: '#FFCAD4', color: '#F25C54', shape: 'octopus' },
-      { letter: 'P', lower: 'p', word: 'Pig', zh: '小豬', phonics: '/p/ 雙唇爆破吹氣「潑」', speakPhonics: 'p, p, pig', sentence: 'P is for Pig. 粉紅色的胖小豬！', emoji: '🐷', bg: '#FFE5EC', color: '#FF8FA3', shape: 'pig' },
-      { letter: 'Q', lower: 'q', word: 'Queen', zh: '女王', phonics: '/kw/ 圓唇發音「闊」', speakPhonics: 'q, q, queen', sentence: 'Q is for Queen. 戴皇冠的漂亮女王！', emoji: '👑', bg: '#FFF3B0', color: '#D4A373', shape: 'queen' },
-      { letter: 'R', lower: 'r', word: 'Rabbit', zh: '小兔子', phonics: '/r/ 舌尖微捲「若」', speakPhonics: 'r, r, rabbit', sentence: 'R is for Rabbit. 長耳朵的小白兔！', emoji: '🐰', bg: '#F8EDEB', color: '#E5989B', shape: 'rabbit' },
-      { letter: 'S', lower: 's', word: 'Sun', zh: '太陽', phonics: '/s/ 牙齒輕合嘶嘶聲「絲」', speakPhonics: 's, s, sun', sentence: 'S is for Sun. 微笑的暖暖大太陽！', emoji: '☀️', bg: '#FFF3B0', color: '#F59E0B', shape: 'sun' },
-      { letter: 'T', lower: 't', word: 'Tiger', zh: '老虎', phonics: '/t/ 舌尖輕彈吐氣「特」', speakPhonics: 't, t, tiger', sentence: 'T is for Tiger. 威風的小老虎！', emoji: '🐯', bg: '#FFEDD8', color: '#EA580C', shape: 'tiger' },
-      { letter: 'U', lower: 'u', word: 'Umbrella', zh: '雨傘', phonics: '/ʌ/ 短促開口「啊」', speakPhonics: 'u, u, umbrella', sentence: 'U is for Umbrella. 下雨天撐小雨傘！', emoji: '☂️', bg: '#E0F2FE', color: '#0284C7', shape: 'umbrella' },
-      { letter: 'V', lower: 'v', word: 'Violin', zh: '小提琴', phonics: '/v/ 咬下唇震動聲帶', speakPhonics: 'v, v, violin', sentence: 'V is for Violin. 拉出好聽的音樂！', emoji: '🎻', bg: '#FDE4CF', color: '#B45309', shape: 'violin' },
-      { letter: 'W', lower: 'w', word: 'Whale', zh: '鯨魚', phonics: '/w/ 嘟嘴圓唇「喔」', speakPhonics: 'w, w, whale', sentence: 'W is for Whale. 大海裡的藍鯨魚！', emoji: '🐳', bg: '#DBEAFE', color: '#2563EB', shape: 'whale' },
-      { letter: 'X', lower: 'x', word: 'Box', zh: '盒子', phonics: '/ks/ 尾音發「克斯」', speakPhonics: 'x, x, box', sentence: 'X is in Box. 裝滿禮物的驚喜盒！', emoji: '🎁', bg: '#FEF3C7', color: '#D97706', shape: 'box' },
-      { letter: 'Y', lower: 'y', word: 'Yo-yo', zh: '溜溜球', phonics: '/j/ 微笑滑音「耶」', speakPhonics: 'y, y, yo-yo', sentence: 'Y is for Yo-yo. 上下跳動的溜溜球！', emoji: '🪀', bg: '#DCFCE7', color: '#16A34A', shape: 'yoyo' },
-      { letter: 'Z', lower: 'z', word: 'Zebra', zh: '斑馬', phonics: '/z/ 像小蜜蜂嗡嗡叫', speakPhonics: 'z, z, zebra', sentence: 'Z is for Zebra. 黑白條紋的小斑馬！', emoji: '🦓', bg: '#F3F4F6', color: '#4B5563', shape: 'zebra' }
+    const VOCAB_DATA = [
+      // -------------------- UNIT 5: Warm-Up --------------------
+      { id: 1, unit: "U5", part: "Warm-Up", word: "purpose", ttsWord: "purpose", pos: "n.", zh: "目的", exampleEn: "Ask yourself what the purpose and goals of the meeting are.", exampleZh: "問自己這些會議的目的與目標是什麼。", note: "Warm-Up 核心單字" },
+      { id: 2, unit: "U5", part: "Warm-Up", word: "predict", ttsWord: "predict", pos: "v.", zh: "預想；預測", exampleEn: "Try to predict what will happen during the meeting.", exampleZh: "試著預想會議中會發生什麼事。", note: "Warm-Up 核心單字" },
+      { id: 3, unit: "U5", part: "Warm-Up", word: "agenda", ttsWord: "agenda", pos: "n.", zh: "議程", exampleEn: "Set an agenda that lists the different topics to be discussed.", exampleZh: "制定議程，列出待討論的不同議題。", note: "Warm-Up 核心單字" },
+      { id: 4, unit: "U5", part: "Warm-Up", word: "equipment", ttsWord: "equipment", pos: "n.", zh: "設備", exampleEn: "Identify and test equipment before going into the meeting.", exampleZh: "確認所需的設備並在會議前測試。", note: "Warm-Up 核心單字（不可數名詞）" },
+      { id: 5, unit: "U5", part: "Warm-Up", word: "record", ttsWord: "record", pos: "v.", zh: "記錄", exampleEn: "Give someone the job of taking notes to record what is said.", exampleZh: "指派某人記下會議中談論過的事。", note: "Warm-Up 核心單字" },
+      { id: 6, unit: "U5", part: "Warm-Up", word: "expected", ttsWord: "expected", pos: "adj.", zh: "預期的；期待的", exampleEn: "Tell meeting members what will be expected of them in the meeting.", exampleZh: "告訴與會成員你期待他們在會議中有何貢獻。", note: "Warm-Up 核心單字" },
+
+      // -------------------- UNIT 5: Part A --------------------
+      { id: 7, unit: "U5", part: "Part A", word: "latest", ttsWord: "latest", pos: "adj. / n.", zh: "最新的；最近的；最新消息", exampleEn: "The latest news about Iran was that the peace talks were a success.", exampleZh: "有關伊朗的最新消息是和平會談成功落幕。", note: "另例：Our reporter, Steve Smith, has the latest on the typhoon." },
+      { id: 8, unit: "U5", part: "Part A", word: "at the latest", ttsWord: "at the latest", pos: "phr.", zh: "最晚", exampleEn: "I should be back home by 10 p.m. at the latest.", exampleZh: "我應該最晚晚上十點會回到家。", note: "常用於時間之後表示最後期限" },
+      { id: 9, unit: "U5", part: "Part A", word: "affordable", ttsWord: "affordable", pos: "adj.", zh: "負擔得起的；平價的", exampleEn: "This store has a great selection of affordable furniture.", exampleZh: "這家店有大量各款平價家具可供挑選。", note: "動詞為 afford" },
+      { id: 10, unit: "U5", part: "Part A", word: "afford", ttsWord: "afford", pos: "v.", zh: "提供；負擔得起；禁得起", exampleEn: "Annie couldn't afford a plane ticket to New York, so she took a bus.", exampleZh: "安妮買不起到紐約的機票，所以她搭巴士。", note: "另例：The holiday afforded Harold a little extra time to get his work done. / I don't think you can afford to waste time on your hair." },
+      { id: 11, unit: "U5", part: "Part A", word: "unexpected", ttsWord: "unexpected", pos: "adj.", zh: "意外的；突如其來的", exampleEn: "Her resignation was totally unexpected.", exampleZh: "她的離職非常突然。", note: "字首 un- 表「未、無」（如 unemployed, unlicensed, unprotected）" },
+      { id: 12, unit: "U5", part: "Part A", word: "have sth./sb. in mind", ttsWord: "have something in mind", pos: "phr.", zh: "想到某事物（人）", exampleEn: "Do you have anyone in mind for the position?", exampleZh: "你有想到任何適合此職位的人嗎？", note: "比較：on one's mind（心裡惦記著）" },
+      { id: 13, unit: "U5", part: "Part A", word: "on one's mind", ttsWord: "on one's mind", pos: "phr.", zh: "心裡懸著／惦記著某事", exampleEn: "What's on your mind, Linda? Is something bothering you?", exampleZh: "琳達，妳在想什麼？有什麼事困擾妳嗎？", note: "比較：have sth. in mind（想到某事）" },
+      { id: 14, unit: "U5", part: "Part A", word: "be still on", ttsWord: "be still on", pos: "phr.", zh: "照常舉行", exampleEn: "Is the sales meeting still on or has it been canceled?", exampleZh: "我們是否還要開業務會議，還是已經取消了？", note: "用來確認活動是否照計畫舉行" },
+
+      // -------------------- UNIT 5: Part B --------------------
+      { id: 15, unit: "U5", part: "Part B", word: "classic", ttsWord: "classic", pos: "adj. / n.", zh: "經典的；典型的；傑作", exampleEn: "Aunt Clarice always dresses in the most classic designs.", exampleZh: "克萊莉斯阿姨總是穿著最經典的款式。", note: "注意區分 classical（古典的）；另例：I want to read that book again. It's a classic." },
+      { id: 16, unit: "U5", part: "Part B", word: "classical", ttsWord: "classical", pos: "adj.", zh: "古典的", exampleEn: "Our boss listens to classical music in order to relax.", exampleZh: "我們的老闆為了放鬆會聽古典音樂。", note: "注意區分 classic（經典的）" },
+      { id: 17, unit: "U5", part: "Part B", word: "selling point", ttsWord: "selling point", pos: "n.", zh: "賣點；銷售特色", exampleEn: "The best selling point of this house is the swimming pool in the backyard.", exampleZh: "這間房子最佳的賣點就是後院的游泳池。", note: "" },
+      { id: 18, unit: "U5", part: "Part B", word: "reevaluate", ttsWord: "reevaluate", pos: "v.", zh: "重新評估", exampleEn: "If we don't want to lose money, we'll have to reevaluate our investment plan.", exampleZh: "如果我們不想要虧損，我們將必須重新評估我們的投資計畫。", note: "字首 re- 表「重新」" },
+      { id: 19, unit: "U5", part: "Part B", word: "evaluate", ttsWord: "evaluate", pos: "v.", zh: "評估", exampleEn: "The company often evaluates the performance of its salesmen.", exampleZh: "該公司經常評估業務員的表現。", note: "名詞為 evaluation" },
+      { id: 20, unit: "U5", part: "Part B", word: "evaluation", ttsWord: "evaluation", pos: "n.", zh: "評估；考核", exampleEn: "Each of our employees goes through an evaluation every six months.", exampleZh: "每位員工每半年都要接受一次考核。", note: "動詞為 evaluate" },
+      { id: 21, unit: "U5", part: "Part B", word: "chain", ttsWord: "chain", pos: "n.", zh: "連鎖商店", exampleEn: "We're looking to open a chain of convenience stores in L.A.", exampleZh: "我們預計將在洛杉磯開設連鎖便利商店。", note: "直營店 direct store / 加盟店 franchise store" },
+      { id: 22, unit: "U5", part: "Part B", word: "high-end", ttsWord: "high-end", pos: "adj.", zh: "高檔的", exampleEn: "Fifth Avenue is known for its high-end shops.", exampleZh: "第五大道以高檔名店林立而聞名。", note: "反義詞：low-end" },
+      { id: 23, unit: "U5", part: "Part B", word: "low-end", ttsWord: "low-end", pos: "adj.", zh: "低水準的；便宜的", exampleEn: "Although the first car I bought was a low-end model, I still loved to drive it.", exampleZh: "雖然我買的第一部車是低階款式，但我還是喜歡開它。", note: "反義詞：high-end" },
+      { id: 24, unit: "U5", part: "Part B", word: "demand", ttsWord: "demand", pos: "n. / v.", zh: "需求；要求", exampleEn: "Black-and-white photo paper really isn't in high demand.", exampleZh: "黑白相紙的需求量真的不高。", note: "動詞例句：The customer demanded a refund for the broken camera." },
+      { id: 25, unit: "U5", part: "Part B", word: "demanding", ttsWord: "demanding", pos: "adj.", zh: "苛求的；高要求的", exampleEn: "Alice's job is very demanding. She always works long hours.", exampleZh: "艾莉絲的工作很嚴苛。她總是長時間工作。", note: "" },
+      { id: 26, unit: "U5", part: "Part B", word: "pick sb.'s brain(s)", ttsWord: "pick someone's brain", pos: "phr.", zh: "聽取某人的意見或建議", exampleEn: "Can I pick your brain on the project I'm working on?", exampleZh: "你對於我正在進行的這個案子有什麼想法嗎？", note: "會議必考慣用語" },
+      { id: 27, unit: "U5", part: "Part B", word: "go out of style", ttsWord: "go out of style", pos: "phr.", zh: "退流行", exampleEn: "Blue jeans will never go out of style.", exampleZh: "藍色牛仔褲永不退流行。", note: "亦可說 go out of fashion；反義 come into style" },
+      { id: 28, unit: "U5", part: "Part B", word: "come into style", ttsWord: "come into style", pos: "phr.", zh: "開始流行", exampleEn: "These types of jackets came into style after they were worn in a Hollywood film.", exampleZh: "這幾款夾克因為在好萊塢電影中被演員穿過而開始流行起來。", note: "反義詞：go out of style" },
+      { id: 29, unit: "U5", part: "Part B", word: "wrap up", ttsWord: "wrap up", pos: "phr.", zh: "結束", exampleEn: "I'm so tired. We didn't wrap up the meeting until after 10 o'clock.", exampleZh: "我好累。我們直到十點之後才結束會議。", note: "常用於結束會議或簡報" },
+
+      // -------------------- UNIT 5: Part C --------------------
+      { id: 30, unit: "U5", part: "Part C", word: "brainstorm", ttsWord: "brainstorm", pos: "v. / n.", zh: "集思廣益", exampleEn: "The class brainstormed ideas for a science project.", exampleZh: "全班集思廣益想科學計畫的點子。", note: "名詞例句：We're having a brainstorm session with some coworkers from the Chicago office." },
+      { id: 31, unit: "U5", part: "Part C", word: "futuristic", ttsWord: "futuristic", pos: "adj.", zh: "未來的", exampleEn: "I love to watch movies with futuristic themes.", exampleZh: "我喜歡看有關未來主題的電影。", note: "名詞為 future" },
+      { id: 32, unit: "U5", part: "Part C", word: "future", ttsWord: "future", pos: "n.", zh: "未來", exampleEn: "What are you going to do in the future, after you graduate?", exampleZh: "你將來畢業後打算做什麼？", note: "形容詞為 futuristic" },
+      { id: 33, unit: "U5", part: "Part C", word: "feature", ttsWord: "feature", pos: "n. / v.", zh: "特色；以……為特色", exampleEn: "This camera has too many features. I am confused.", exampleZh: "這台相機有太多功能。我覺得很困惑。", note: "動詞例句：This magazine features Chinese food." },
+      { id: 34, unit: "U5", part: "Part C", word: "clarify", ttsWord: "clarify", pos: "v.", zh: "闡明；澄清", exampleEn: "I have some statistics to clarify what I am talking about.", exampleZh: "我有一些統計資料能說明我所說的。", note: "名詞為 clarification" },
+      { id: 35, unit: "U5", part: "Part C", word: "clarification", ttsWord: "clarification", pos: "n.", zh: "說明", exampleEn: "Could I get some clarification on the rules? I don't know what to do.", exampleZh: "可以替我說明一下這些規則嗎？我不知道該怎麼做。", note: "動詞為 clarify" },
+      { id: 36, unit: "U5", part: "Part C", word: "sleek", ttsWord: "sleek", pos: "adj.", zh: "時髦的；雅致的", exampleEn: "Chris thinks the Lamborghini is the sleekest car on the market.", exampleZh: "克里斯認為藍寶堅尼是市場上最時髦的車。", note: "" },
+      { id: 37, unit: "U5", part: "Part C", word: "background", ttsWord: "background", pos: "n.", zh: "背景", exampleEn: "It was a picture of my family with the church in the background.", exampleZh: "這是我家人的照片，背景是教堂。", note: "" },
+      { id: 38, unit: "U5", part: "Part C", word: "slogan", ttsWord: "slogan", pos: "n.", zh: "標語；口號", exampleEn: "Finding the right slogan is the key to effective advertising.", exampleZh: "找到適當的標語是有效廣告的關鍵。", note: "" },
+      { id: 39, unit: "U5", part: "Part C", word: "catchy", ttsWord: "catchy", pos: "adj.", zh: "引起注意的；琅琅上口的", exampleEn: "We will need a catchy name for our new product.", exampleZh: "我們需要替新產品取一個有吸引力的名字。", note: "另例：It came as no surprise that the catchy song became one of the band's greatest hits." },
+      { id: 40, unit: "U5", part: "Part C", word: "put heads together", ttsWord: "put heads together", pos: "phr.", zh: "一起討論", exampleEn: "Let's put our heads together and see if we can come up with a solution.", exampleZh: "我們一起來討論看看是否能找出解決之道。", note: "" },
+      { id: 41, unit: "U5", part: "Part C", word: "on the same page", ttsWord: "on the same page", pos: "phr.", zh: "想法一致", exampleEn: "Most of the people in this department are on the same page; therefore, things usually run smoothly.", exampleZh: "這個部門多數人的想法是一致的；所以事情通常進行地很順利。", note: "同義：reach a consensus / see eye to eye" },
+      { id: 42, unit: "U5", part: "Part C", word: "reach a consensus", ttsWord: "reach a consensus", pos: "phr.", zh: "達成共識", exampleEn: "I'm glad we've reached a consensus!", exampleZh: "很高興我們達成共識了！", note: "同義：on the same page / see eye to eye" },
+      { id: 43, unit: "U5", part: "Part C", word: "see eye to eye", ttsWord: "see eye to eye", pos: "phr.", zh: "看法一致；有共識", exampleEn: "I'm happy we've seen eye to eye on this project.", exampleZh: "很高興我們對此專案已有共識。", note: "同義：on the same page / reach a consensus" },
+      { id: 44, unit: "U5", part: "Part C", word: "call it a day", ttsWord: "call it a day", pos: "phr.", zh: "結束工作", exampleEn: "A: I'm tired. B: Then let's call it a day.", exampleZh: "A：我好累。B：那今天就到此為止。", note: "類似用法：call it a night / call it quits / wrap it up for today" },
+      { id: 45, unit: "U5", part: "Part C", word: "Now you're talking.", ttsWord: "Now you're talking.", pos: "phr.", zh: "好主意。", exampleEn: "A: It's really hot today. We should go swimming. B: Now you're talking.", exampleZh: "A：今天真熱。我們應該去游泳。B：好主意。", note: "意思近似 I like that idea." },
+
+      // -------------------- UNIT 5: Part D --------------------
+      { id: 46, unit: "U5", part: "Part D", word: "expand", ttsWord: "expand", pos: "v.", zh: "擴充；擴張", exampleEn: "The company has expanded quickly in recent years.", exampleZh: "該公司近年快速擴張。", note: "名詞為 expansion" },
+      { id: 47, unit: "U5", part: "Part D", word: "expansion", ttsWord: "expansion", pos: "n.", zh: "擴張", exampleEn: "The city has planned an expansion of its subway system.", exampleZh: "該城市計畫擴建地下鐵系統。", note: "動詞為 expand" },
+      { id: 48, unit: "U5", part: "Part D", word: "operation", ttsWord: "operation", pos: "n.", zh: "營運；經營", exampleEn: "Jack is learning how to improve his business operations.", exampleZh: "傑克在學習如何改善公司營運。", note: "動詞為 operate" },
+      { id: 49, unit: "U5", part: "Part D", word: "operate", ttsWord: "operate", pos: "v.", zh: "營業；運作", exampleEn: "The company operates restaurants in seven different cities.", exampleZh: "該公司在七個不同的城市經營餐廳。", note: "名詞為 operation" },
+      { id: 50, unit: "U5", part: "Part D", word: "pharmaceutical", ttsWord: "pharmaceutical", pos: "adj.", zh: "製藥的", exampleEn: "There are many pharmaceutical research labs in Montreal.", exampleZh: "蒙特婁有許多製藥的研究實驗室。", note: "衍生字：pharmacy（藥房）、pharmacist（藥劑師）" },
+      { id: 51, unit: "U5", part: "Part D", word: "pharmacy", ttsWord: "pharmacy", pos: "n.", zh: "藥房", exampleEn: "Lisa went to the pharmacy to pick up her husband's medicine.", exampleZh: "麗莎去藥房替她的先生拿藥。", note: "" },
+      { id: 52, unit: "U5", part: "Part D", word: "pharmacist", ttsWord: "pharmacist", pos: "n.", zh: "藥劑師", exampleEn: "The pharmacist gave the customer two bottles of pills.", exampleZh: "藥劑師給了客人兩瓶藥丸。", note: "" },
+      { id: 53, unit: "U5", part: "Part D", word: "risky", ttsWord: "risky", pos: "adj.", zh: "冒險的", exampleEn: "Investing all of your money in a single company is risky.", exampleZh: "把所有的錢投資在單一公司是很危險的。", note: "名詞／動詞為 risk" },
+      { id: 54, unit: "U5", part: "Part D", word: "risk", ttsWord: "risk", pos: "n. / v.", zh: "風險；冒……的風險", exampleEn: "Sometimes you need to take risks in order to make money.", exampleZh: "有時候為了賺錢你必須冒一點風險。", note: "動詞例句：We don't want to risk losing this client." },
+      { id: 55, unit: "U5", part: "Part D", word: "population", ttsWord: "population", pos: "n.", zh: "人口", exampleEn: "Due to an extremely low birthrate, the population of this country is aging.", exampleZh: "因為出生率極低，這個國家的人口正逐漸老化。", note: "" },
+      { id: 56, unit: "U5", part: "Part D", word: "stereotype", ttsWord: "stereotype", pos: "n.", zh: "刻板印象", exampleEn: "You shouldn't say women don't know how to park a car. That's just a stereotype.", exampleZh: "你不應該說女人不知道怎麼停車。那只是種刻板印象。", note: "" },
+      { id: 57, unit: "U5", part: "Part D", word: "economic", ttsWord: "economic", pos: "adj.", zh: "經濟的", exampleEn: "The economic situation is so bad now that you'll be lucky to find a job.", exampleZh: "現在的經濟情況這麼差，能找到工作是幸運的。", note: "易混淆字！economical 是「節儉的」" },
+      { id: 58, unit: "U5", part: "Part D", word: "economical", ttsWord: "economical", pos: "adj.", zh: "節約的；節儉的", exampleEn: "He doesn't make much money, so he is very economical.", exampleZh: "他賺得不多，所以非常節儉。", note: "易混淆字！economic 是「經濟的」" },
+      { id: 59, unit: "U5", part: "Part D", word: "economy", ttsWord: "economy", pos: "n.", zh: "經濟", exampleEn: "The economy of the seaside town depends mainly on tourism.", exampleZh: "這座濱海小鎮的經濟主要仰賴觀光業。", note: "" },
+      { id: 60, unit: "U5", part: "Part D", word: "competition", ttsWord: "competition", pos: "n.", zh: "競爭；競爭對手", exampleEn: "I don't think the supermarket sees our little store as the competition.", exampleZh: "我不認為那間超市會把我們這間小店視為競爭對手。", note: "動詞 compete / 形容詞 competitive" },
+      { id: 61, unit: "U5", part: "Part D", word: "compete", ttsWord: "compete", pos: "v.", zh: "競爭", exampleEn: "We can't compete with these companies that make their products overseas.", exampleZh: "我們無法和這些在國外製造產品的公司競爭。", note: "" },
+      { id: 62, unit: "U5", part: "Part D", word: "competitive", ttsWord: "competitive", pos: "adj.", zh: "競爭的", exampleEn: "Ryan wants to make his company more competitive in the cell phone market.", exampleZh: "萊恩想要使他的公司在手機市場更具競爭力。", note: "" },
+      { id: 63, unit: "U5", part: "Part D", word: "starving", ttsWord: "starving", pos: "adj.", zh: "飢餓的", exampleEn: "Tim hasn't eaten since yesterday. He is starving.", exampleZh: "提姆從昨天開始就沒吃東西。他很餓。", note: "美式英文可說 I'm starved. 或 I'm starving." },
+      { id: 64, unit: "U5", part: "Part D", word: "hands down", ttsWord: "hands down", pos: "phr.", zh: "毫無疑問地", exampleEn: "Chocolate is hands down the most popular ice cream flavor.", exampleZh: "毫無疑問地，巧克力是最受歡迎的冰淇淋口味。", note: "同義：without a doubt / no doubt / undoubtedly / definitely" },
+      { id: 65, unit: "U5", part: "Part D", word: "When it comes to", ttsWord: "When it comes to", pos: "phr.", zh: "談到……；就……而論", exampleEn: "When it comes to quality, this store has the best food.", exampleZh: "談到品質，這間店的食物一級棒。", note: "後接 N. 或 V-ing；同義 In terms of / As far as ... is concerned" },
+      { id: 66, unit: "U5", part: "Part D", word: "It's time for / to", ttsWord: "It's time to", pos: "phr.", zh: "該是……的時候了", exampleEn: "It's time to get back to work.", exampleZh: "是時候該回去工作了。", note: "另例：It's time for bed. / It's time for Bob to start producing better sales numbers." },
+
+      // -------------------- UNIT 6: Part A --------------------
+      { id: 67, unit: "U6", part: "Part A", word: "portrait", ttsWord: "portrait", pos: "n.", zh: "肖像；照片", exampleEn: "Cindy keeps a portrait of her mother on her work desk.", exampleZh: "辛蒂在她的辦公桌上放一張她母親的照片。", note: "" },
+      { id: 68, unit: "U6", part: "Part A", word: "founder", ttsWord: "founder", pos: "n.", zh: "創辦人", exampleEn: "Who is the founder of this organization?", exampleZh: "這個機構的創辦人是誰？", note: "動詞為 found" },
+      { id: 69, unit: "U6", part: "Part A", word: "found", ttsWord: "found", pos: "v.", zh: "創辦；建立", exampleEn: "The college was founded by a priest in 1550.", exampleZh: "一位神父在一五五○年創辦了這所大學。", note: "三態：found-founded-founded" },
+      { id: 70, unit: "U6", part: "Part A", word: "stand", ttsWord: "stand", pos: "n. / v.", zh: "攤子；站著；忍受", exampleEn: "There is a fruit stand outside of my house.", exampleZh: "我家外面有一間水果攤。", note: "動詞例句：The man stood in the doorway. / I can't stand the smell of cigarette smoke." },
+      { id: 71, unit: "U6", part: "Part A", word: "distribution", ttsWord: "distribution", pos: "n.", zh: "經銷；分配", exampleEn: "The company can provide distribution for your goods with direct shipping.", exampleZh: "公司可以將貨物直接配送給您。", note: "動詞 distribute / 批發商 distributor" },
+      { id: 72, unit: "U6", part: "Part A", word: "distribute", ttsWord: "distribute", pos: "v.", zh: "發送；分發", exampleEn: "The woman distributed information about the discounted clothing items.", exampleZh: "那名女子散布了有關打折服飾商品的資訊。", note: "" },
+      { id: 73, unit: "U6", part: "Part A", word: "distributor", ttsWord: "distributor", pos: "n.", zh: "批發商", exampleEn: "We need to find a new distributor. Our current one can't handle all of the orders.", exampleZh: "我們需要找一個新的批發商。我們目前的批發商無法處理全部的訂單。", note: "" },
+      { id: 74, unit: "U6", part: "Part A", word: "start out as", ttsWord: "start out as", pos: "phr.", zh: "發跡；起家", exampleEn: "The fast-food chain started out as a single, small takeout restaurant.", exampleZh: "該速食連鎖店是以單獨一家小型的外賣餐廳起家的。", note: "start out + V-ing 表「一開始做某事」" },
+      { id: 75, unit: "U6", part: "Part A", word: "break out", ttsWord: "break out", pos: "phr.", zh: "爆發；發生；冒疹；逃脫", exampleEn: "It's important to remain calm when a fire breaks out.", exampleZh: "發生火災時保持鎮靜很重要。", note: "另可指皮膚冒疹（broke out in red dots）或逃獄（break out of jail）" },
+      { id: 76, unit: "U6", part: "Part A", word: "branch into", ttsWord: "branch into", pos: "phr.", zh: "擴充（業務）", exampleEn: "The bank has now branched into selling insurance.", exampleZh: "那間銀行現在將業務擴展至保險銷售。", note: "亦可說 branch out into" },
+      { id: 77, unit: "U6", part: "Part A", word: "branch", ttsWord: "branch", pos: "n.", zh: "分公司；部門", exampleEn: "Denise is the new manager of the company's Southeast Asian branch office.", exampleZh: "德妮絲是這間公司東南亞分公司的新任經理。", note: "" },
+      { id: 78, unit: "U6", part: "Part A", word: "be a household name", ttsWord: "be a household name", pos: "phr.", zh: "家喻戶曉", exampleEn: "McDonald's is a household name around the world.", exampleZh: "麥當勞聞名全球。", note: "" },
+
+      // -------------------- UNIT 6: Part B --------------------
+      { id: 79, unit: "U6", part: "Part B", word: "compare", ttsWord: "compare", pos: "v.", zh: "比較", exampleEn: "After comparing the two cameras, Sean decided to buy the smaller one.", exampleZh: "比較過那兩台相機之後，尚恩決定買比較小的那台。", note: "名詞為 comparison" },
+      { id: 80, unit: "U6", part: "Part B", word: "comparison", ttsWord: "comparison", pos: "n.", zh: "比較", exampleEn: "The news story made a comparison between the American and Canadian health care systems.", exampleZh: "這則新聞報導比較了美國和加拿大的健保制度。", note: "動詞為 compare" },
+      { id: 81, unit: "U6", part: "Part B", word: "by comparison with", ttsWord: "by comparison with", pos: "phr.", zh: "相較於……；與……相比", exampleEn: "By comparison with other European countries, car prices in England are quite high.", exampleZh: "和歐洲其他國家相比，英國的汽車價格很高。", note: "亦可說 in comparison with" },
+      { id: 82, unit: "U6", part: "Part B", word: "eagle-eyed", ttsWord: "eagle-eyed", pos: "adj.", zh: "目光銳利的；眼力好的", exampleEn: "My eagle-eyed lawyer warns me about the small print on the contracts I sign.", exampleZh: "我的眼尖律師提醒我注意簽署的合約中以小字印刷的細則。", note: "" },
+      { id: 83, unit: "U6", part: "Part B", word: "standout", ttsWord: "standout", pos: "adj. / n.", zh: "優秀的；傑出的；佼佼者", exampleEn: "Jim is a standout student; he has the highest GPA in the school.", exampleZh: "吉姆是個傑出的學生；他的GPA全校最高。", note: "名詞例句：The one we went to last night is a standout." },
+      { id: 84, unit: "U6", part: "Part B", word: "stand out", ttsWord: "stand out", pos: "phr.", zh: "脫穎而出", exampleEn: "Betty's red dress made her stand out in the crowd.", exampleZh: "貝琪的紅色洋裝使她在人群中格外醒目。", note: "" },
+      { id: 85, unit: "U6", part: "Part B", word: "rollout", ttsWord: "rollout", pos: "n.", zh: "首次發布", exampleEn: "After the product rollout, we'll need to watch our sales numbers.", exampleZh: "產品推出後，我們需要密切關注銷售數據。", note: "" },
+      { id: 86, unit: "U6", part: "Part B", word: "storage", ttsWord: "storage", pos: "n.", zh: "儲存；儲藏", exampleEn: "There is plenty of storage space in the large house.", exampleZh: "這棟大房子有充足的儲物空間。", note: "" },
+      { id: 87, unit: "U6", part: "Part B", word: "stock", ttsWord: "stock", pos: "v.", zh: "囤貨；儲備存貨", exampleEn: "The company has decided to stock more of its merchandise to avoid losses caused by supply chain issues.", exampleZh: "公司已決定儲備更多商品，以避免供應鏈問題導致的損失。", note: "相關片語：stock up on / in stock / out of stock" },
+      { id: 88, unit: "U6", part: "Part B", word: "stock up on", ttsWord: "stock up on", pos: "phr.", zh: "大量採購；囤積某物", exampleEn: "Be sure to stock up on batteries, candles, and food before a typhoon.", exampleZh: "務必在颱風來之前儲備好電池、蠟燭和食物。", note: "" },
+      { id: 89, unit: "U6", part: "Part B", word: "in stock", ttsWord: "in stock", pos: "phr.", zh: "有存貨", exampleEn: "We should call the grocery store and find out if the special cheese we want is in stock right now.", exampleZh: "我們應該打電話到那家雜貨店看看我們想要的特殊起司目前是否有貨。", note: "反義詞：out of stock" },
+      { id: 90, unit: "U6", part: "Part B", word: "out of stock", ttsWord: "out of stock", pos: "phr.", zh: "缺貨", exampleEn: "The shoes that I wanted were out of stock in my size, so I couldn't buy them.", exampleZh: "我想要的那雙鞋子我的尺寸缺貨，所以我沒辦法買。", note: "反義詞：in stock" },
+      { id: 91, unit: "U6", part: "Part B", word: "indication", ttsWord: "indication", pos: "n.", zh: "跡象、暗示；表明、顯示", exampleEn: "Last month's sudden increase in book sales is an indication that the author's popularity has increased greatly.", exampleZh: "上個月書籍銷量突然增加顯示了這位作者的人氣激增。", note: "" },
+      { id: 92, unit: "U6", part: "Part B", word: "figure", ttsWord: "figure", pos: "n.", zh: "數字", exampleEn: "The accountant checked the figures on the report twice.", exampleZh: "會計仔細檢查了報告中的數字兩次。", note: "" },
+      { id: 93, unit: "U6", part: "Part B", word: "take a dive", ttsWord: "take a dive", pos: "phr.", zh: "暴跌；突降", exampleEn: "The stock market took a steep dive during the 2008 financial crisis.", exampleZh: "二○○八年金融危機期間，股價大幅下跌。", note: "指價格下跌或表現變差" },
+
+      // -------------------- UNIT 6: Part C --------------------
+      { id: 94, unit: "U6", part: "Part C", word: "market share", ttsWord: "market share", pos: "n.", zh: "市場占有率", exampleEn: "The corporation's market share is up three percent this quarter.", exampleZh: "這間公司本季增加了百分之三的市占率。", note: "" },
+      { id: 95, unit: "U6", part: "Part C", word: "the lion's share", ttsWord: "the lion's share", pos: "phr.", zh: "最大或最好的一份", exampleEn: "Belinda did the lion's share of the work for her team.", exampleZh: "貝琳達為她的團隊處理大部分的工作。", note: "" },
+      { id: 96, unit: "U6", part: "Part C", word: "have one's fair share of", ttsWord: "have one's fair share of", pos: "phr.", zh: "有許多的……；遇到過多的……", exampleEn: "Rita has had more than her fair share of disappointments in life.", exampleZh: "麗塔在生命中遭受了太多的挫折。", note: "" },
+      { id: 97, unit: "U6", part: "Part C", word: "Web browser", ttsWord: "Web browser", pos: "n.", zh: "網路瀏覽器", exampleEn: "Most people use one of the three major Web browsers.", exampleZh: "多數人使用三大網路瀏覽器之一。", note: "動詞為 browse" },
+      { id: 98, unit: "U6", part: "Part C", word: "browse", ttsWord: "browse", pos: "v.", zh: "瀏覽；隨意觀看", exampleEn: "I spend at least two hours browsing the Internet every day.", exampleZh: "我每天至少花兩小時瀏覽網路。", note: "" },
+      { id: 99, unit: "U6", part: "Part C", word: "portion", ttsWord: "portion", pos: "n.", zh: "部分；比例；一份", exampleEn: "The biggest portion of our revenue comes from retail sales.", exampleZh: "我們最大部分的收益來自零售業績。", note: "亦可指食物的一份（= serving）" },
+      { id: 100, unit: "U6", part: "Part C", word: "represent", ttsWord: "represent", pos: "v.", zh: "代表；象徵", exampleEn: "This line represents the changes in the value of the stocks over time.", exampleZh: "這條線表示股價長期以來的變化。", note: "名詞為 representative" },
+      { id: 101, unit: "U6", part: "Part C", word: "representative", ttsWord: "representative", pos: "n.", zh: "代表人", exampleEn: "A representative of our company will meet you at the airport.", exampleZh: "本公司的代表會在機場與您碰面。", note: "常簡稱為 rep" },
+      { id: 102, unit: "U6", part: "Part C", word: "dominate", ttsWord: "dominate", pos: "v.", zh: "在……中占主要地位；支配", exampleEn: "Tech Phone has dominated the cell phone industry for years.", exampleZh: "Tech Phone 公司已經稱霸手機產業很多年了。", note: "名詞 domination / 形容詞 dominant" },
+      { id: 103, unit: "U6", part: "Part C", word: "domination", ttsWord: "domination", pos: "n.", zh: "支配；控制", exampleEn: "FineAir's domination of the Asian airline market is likely to continue.", exampleZh: "FineAir 很有可能持續稱霸亞洲的航空市場。", note: "" },
+      { id: 104, unit: "U6", part: "Part C", word: "dominant", ttsWord: "dominant", pos: "adj.", zh: "占優勢的；主導的", exampleEn: "The Internet has become the dominant source of information in the world.", exampleZh: "網路已變成全球最主要的資訊來源。", note: "" },
+      { id: 105, unit: "U6", part: "Part C", word: "respectively", ttsWord: "respectively", pos: "adv.", zh: "分別地", exampleEn: "Emily and James are four and eight years old, respectively.", exampleZh: "艾蜜莉和詹姆士分別是四歲和八歲。", note: "形容詞為 respective" },
+      { id: 106, unit: "U6", part: "Part C", word: "respective", ttsWord: "respective", pos: "adj.", zh: "分別的", exampleEn: "All photos on the website are owned by the respective photographers.", exampleZh: "網站上所有的照片皆由不同的攝影者所有。", note: "" },
+      { id: 107, unit: "U6", part: "Part C", word: "account for", ttsWord: "account for", pos: "phr.", zh: "占（比例）；解釋；導致", exampleEn: "Sylvia's deals accounted for almost one third of total sales last year.", exampleZh: "希薇亞去年的業績占了將近全部的三分之一。", note: "另可表「解釋（explain）」或「導致、是……的原因」" },
+
+      // -------------------- UNIT 6: Part D --------------------
+      { id: 108, unit: "U6", part: "Part D", word: "examine", ttsWord: "examine", pos: "v.", zh: "探討；檢視；檢查", exampleEn: "After collecting the data, a team of experts will examine it and make a report.", exampleZh: "在搜集數據之後，一群專家會加以檢視並提交報告。", note: "另例：Joey straightened out his arm so the doctor could examine it." },
+      { id: 109, unit: "U6", part: "Part D", word: "plunge", ttsWord: "plunge", pos: "v. / n.", zh: "大幅下降", exampleEn: "Demand for our product plunged following the negative news reports.", exampleZh: "在負面的新聞報導之後，我們產品的需求量急遽下降。", note: "同義詞：plummet" },
+      { id: 110, unit: "U6", part: "Part D", word: "decline", ttsWord: "decline", pos: "n. / v.", zh: "減少；降低", exampleEn: "Unfortunately, there was a decline in profits last month due to costly purchases.", exampleZh: "很遺憾地，由於高昂的開銷，上個月的營收有所下降。", note: "動詞例句：The number of employees has declined from 283 to 252." },
+      { id: 111, unit: "U6", part: "Part D", word: "surge", ttsWord: "surge", pos: "v. / n.", zh: "激增；劇烈增加", exampleEn: "Sales began to surge as soon as the word got out.", exampleZh: "消息一傳播出去，銷售額就開始增加。", note: "名詞例句：Our workload has increased recently as there has been a surge in business." },
+      { id: 112, unit: "U6", part: "Part D", word: "enormously", ttsWord: "enormously", pos: "adv.", zh: "大幅地；非常地", exampleEn: "The takeover will allow us to grow our customer base enormously.", exampleZh: "這筆收購案將讓我們得以大幅擴充我們的顧客群。", note: "同義詞：tremendously" },
+      { id: 113, unit: "U6", part: "Part D", word: "tremendously", ttsWord: "tremendously", pos: "adv.", zh: "極大地；極端地", exampleEn: "The newly upgraded Internet connection in our office has tremendously improved workflow.", exampleZh: "辦公室裡新升級的網路速度大大改善了工作流程。", note: "同義詞：enormously" },
+      { id: 114, unit: "U6", part: "Part D", word: "significantly", ttsWord: "significantly", pos: "adv.", zh: "可觀地", exampleEn: "Denise's work improved significantly after she became happier in her social life.", exampleZh: "丹妮絲在社交生活中更開心之後，工作上也有了可觀的進步。", note: "形容詞 significant / 反義 insignificant" },
+      { id: 115, unit: "U6", part: "Part D", word: "significant", ttsWord: "significant", pos: "adj.", zh: "數量相當大的；顯著的", exampleEn: "There's been a significant rise in food prices.", exampleZh: "食物的價格顯著上揚。", note: "反義詞：insignificant" },
+      { id: 116, unit: "U6", part: "Part D", word: "insignificant", ttsWord: "insignificant", pos: "adj.", zh: "無足輕重的；不重要的", exampleEn: "The amount of money I lost on the stock market was almost insignificant.", exampleZh: "我在股市損失的錢微乎其微。", note: "反義詞：significant" },
+      { id: 117, unit: "U6", part: "Part D", word: "consecutive", ttsWord: "consecutive", pos: "adj.", zh: "連續不斷的", exampleEn: "Our team worked overtime for three consecutive weeks in order to complete the important project in time.", exampleZh: "我們的團隊已經連續加班了三週，為了及時完成那個重要的專案。", note: "副詞 consecutively（= in a row）" },
+      { id: 118, unit: "U6", part: "Part D", word: "consecutively", ttsWord: "consecutively", pos: "adv.", zh: "連續地；接連地", exampleEn: "So far this year, the basketball team has not won more than three games consecutively.", exampleZh: "今年截至目前為止，這支籃球隊未曾連勝超過三場。", note: "等於 in a row" },
+      { id: 119, unit: "U6", part: "Part D", word: "remainder", ttsWord: "remainder", pos: "n.", zh: "剩餘部分", exampleEn: "Only 80 percent of the team attended the meeting, so the remainder were sent copies of the PPT and minutes via e-mail.", exampleZh: "只有八成的團隊成員出席會議，所以剩下的其他人透過電子郵件收到了簡報和會議記錄。", note: "常以 the remainder of 表達剩餘的人事物" },
+      { id: 120, unit: "U6", part: "Part D", word: "pay off", ttsWord: "pay off", pos: "phr.", zh: "得到好結果；付清", exampleEn: "We have to work extra hard in the beginning to establish the company, but it will pay off in the end.", exampleZh: "我們在建立公司的初期需要格外努力，但最終一切會是值得的。", note: "及物用法表「付清」：Nancy has finally paid off her credit card debts." },
+      { id: 121, unit: "U6", part: "Part D", word: "bounce back", ttsWord: "bounce back", pos: "phr.", zh: "回升", exampleEn: "The firm had a tough year with sales dropping, but they're hoping to bounce back soon with a new strategy.", exampleZh: "該公司因為銷售減少度過慘澹的一年，但他們希望可以靠著新的策略絕地重生。", note: "" },
+      { id: 122, unit: "U6", part: "Part D", word: "set a record", ttsWord: "set a record", pos: "phr.", zh: "創造紀錄", exampleEn: "Congratulations to the employee of the month, Ben Thomas, who set a new monthly sales record of $442,000.", exampleZh: "恭喜本月最佳員工，班·湯姆士，他創下單月四十四萬兩千元的銷售紀錄。", note: "亦可說 break a record" },
+      { id: 123, unit: "U6", part: "Part D", word: "off the record", ttsWord: "off the record", pos: "phr.", zh: "不留紀錄的；非正式的", exampleEn: "The policeman would only speak to the reporter off the record.", exampleZh: "那個警察只會在不留紀錄的情況下和那名記者說話。", note: "對比：on record（有紀錄的）" },
+      { id: 124, unit: "U6", part: "Part D", word: "on record", ttsWord: "on record", pos: "phr.", zh: "有紀錄的", exampleEn: "Peter has the fastest time on record at our school for running twice around the track.", exampleZh: "彼德創下我們學校跑道跑兩圈的最快紀錄。", note: "對比：off the record" },
+      { id: 125, unit: "U6", part: "Part D", word: "without a doubt", ttsWord: "without a doubt", pos: "phr.", zh: "毫無疑問地", exampleEn: "Online sales are without a doubt going to keep growing over the next few years.", exampleZh: "線上銷售毫無疑問地會在未來幾年持續成長。", note: "同義：there is little/no doubt that" },
+      { id: 126, unit: "U6", part: "Part D", word: "onwards and upwards", ttsWord: "onwards and upwards", pos: "phr.", zh: "節節高升", exampleEn: "I'm so glad we finally reached an agreement with the difficult client. Onwards and upwards!", exampleZh: "很高興我們終於跟那個要求很多的客戶達到共識。繼續再創佳績！", note: "" },
+      { id: 127, unit: "U6", part: "Part D", word: "due to the fact that", ttsWord: "due to the fact that", pos: "phr.", zh: "由於……；因為……", exampleEn: "The software didn't work due to the fact that the operating system was too old.", exampleZh: "該軟體無法運作的原因是作業系統過於老舊。", note: "用來引出某事發生的原因" },
+      { id: 128, unit: "U6", part: "Part D", word: "skyrocket", ttsWord: "skyrocket", pos: "v.", zh: "大幅上升；猛增", exampleEn: "Sales skyrocketed in the third quarter.", exampleZh: "第三季銷售額猛增。", note: "圖表趨勢字彙（限動詞）" },
+      { id: 129, unit: "U6", part: "Part D", word: "plummet", ttsWord: "plummet", pos: "v. / n.", zh: "大幅下降", exampleEn: "The company's share price has recently plummeted from $12 to $4.", exampleZh: "該公司股價近期從12美元暴跌至4美元。", note: "圖表趨勢字彙（動名皆可）" },
+      { id: 130, unit: "U6", part: "Part D", word: "rally", ttsWord: "rally", pos: "v. / n.", zh: "回升", exampleEn: "Sales rallied in the second half of the year.", exampleZh: "下半年銷售額回升了。", note: "圖表趨勢字彙（動名皆可）" },
+      { id: 131, unit: "U6", part: "Part D", word: "fluctuate", ttsWord: "fluctuate", pos: "v.", zh: "振盪；波動", exampleEn: "Prices began to fluctuate in October.", exampleZh: "價格在十月開始波動。", note: "圖表趨勢字彙（限動詞）" },
+      { id: 132, unit: "U6", part: "Part D", word: "level off", ttsWord: "level off", pos: "phr.", zh: "持平", exampleEn: "After rising for months, sales began to level off.", exampleZh: "連續上漲幾個月後，銷售開始持平。", note: "圖表趨勢字彙（限動詞）" },
+
+      // -------------------- UNIT 11: Part A --------------------
+      { id: 133, unit: "U11", part: "Part A", word: "gimmick", ttsWord: "gimmick", pos: "n.", zh: "花招；噱頭", exampleEn: "Free food and drinks are always good gimmicks to attract customers.", exampleZh: "免費的食物和飲料總是吸引顧客的好噱頭。", note: "" },
+      { id: 134, unit: "U11", part: "Part A", word: "prize wheel", ttsWord: "prize wheel", pos: "n.", zh: "獎品轉盤", exampleEn: "Set up the prize wheel at the front of the booth.", exampleZh: "在攤位前面設置獎品轉盤吧。", note: "" },
+      { id: 135, unit: "U11", part: "Part A", word: "giveaway", ttsWord: "giveaway", pos: "n.", zh: "贈品", exampleEn: "Customers always love a giveaway, so let's brainstorm some ideas.", exampleZh: "顧客總是喜歡贈品，所以來集思廣益想出一些點子吧。", note: "相關片語：give away" },
+      { id: 136, unit: "U11", part: "Part A", word: "give away", ttsWord: "give away", pos: "phr.", zh: "贈送；捐贈", exampleEn: "Margot gave away her old clothes to charity.", exampleZh: "瑪格把她的舊衣服捐給慈善機構。", note: "" },
+      { id: 137, unit: "U11", part: "Part A", word: "spin", ttsWord: "spin", pos: "n. / v.", zh: "旋轉", exampleEn: "The basketball player did a spin to trick an opposing player.", exampleZh: "該名籃球選手為了騙過對手，做了一個轉身運球的動作。", note: "動詞三態 spin-spun-spun；例：The dancer spun around many times on one foot." },
+      { id: 138, unit: "U11", part: "Part A", word: "import", ttsWord: "import", pos: "n. / v.", zh: "進口貨；進口", exampleEn: "He started an import business to bring in cheap electronics.", exampleZh: "他展開了進口事業，引進平價的電子產品。", note: "動詞例句：Will's company imports car parts from Vietnam." },
+      { id: 139, unit: "U11", part: "Part A", word: "awesome", ttsWord: "awesome", pos: "adj.", zh: "棒極的", exampleEn: "They had an awesome time on their vacation.", exampleZh: "他們度過了一個很棒的假期。", note: "" },
+      { id: 140, unit: "U11", part: "Part A", word: "What's the deal with", ttsWord: "What's the deal with", pos: "phr.", zh: "（某事物）是什麼情況？", exampleEn: "What's the deal with the concert? Will it be canceled because of the rain?", exampleZh: "演唱會現在是什麼情況？它會因為下雨而被取消嗎？", note: "" },
+      { id: 141, unit: "U11", part: "Part A", word: "I'm game.", ttsWord: "I'm game.", pos: "phr.", zh: "我來試試。", exampleEn: "If you want to try out the new Thai restaurant, I'm game.", exampleZh: "如果你想試試看新的泰式餐廳，我也想去試試。", note: "同義：I'm up for it/that." },
+      { id: 142, unit: "U11", part: "Part A", word: "I'm up for it.", ttsWord: "I'm up for it.", pos: "phr.", zh: "我要參加。／我躍躍欲試。", exampleEn: "A: Are you ready to take on new challenges? B: Sure. I'm up for it.", exampleZh: "A：你準備好迎接新挑戰了嗎？B：當然。我準備好要嘗試了。", note: "同義：I'm game." },
+
+      // -------------------- UNIT 11: Part B --------------------
+      { id: 143, unit: "U11", part: "Part B", word: "supplement", ttsWord: "supplement", pos: "n. / v.", zh: "補充；補給品；增加", exampleEn: "Pregnant women often take supplements to help their babies grow healthily.", exampleZh: "懷孕的女性通常會吃補品來幫助寶寶健康成長。", note: "動詞例句：William supplements his allowance with a part-time job." },
+      { id: 144, unit: "U11", part: "Part B", word: "protein", ttsWord: "protein", pos: "n.", zh: "蛋白質", exampleEn: "The body needs protein to help build muscle.", exampleZh: "身體需要蛋白質幫助肌肉生長。", note: "" },
+      { id: 145, unit: "U11", part: "Part B", word: "chemical", ttsWord: "chemical", pos: "n.", zh: "化學物質；化學製品", exampleEn: "Water's chemical makeup is two hydrogen atoms and one oxygen atom.", exampleZh: "水的化學組成是二個氫原子加上一個氧原子。", note: "" },
+      { id: 146, unit: "U11", part: "Part B", word: "pass muster", ttsWord: "pass muster", pos: "phr.", zh: "通過考驗而及格；成功達標", exampleEn: "Your bedroom is very messy. There is no way it will pass muster with Mom.", exampleZh: "你的房間真是一團亂。這樣是不可能通過媽媽的檢查的。", note: "另例：The necklaces Alexandria made were so impressive that they could pass muster in an upscale jewelry store." },
+      { id: 147, unit: "U11", part: "Part B", word: "extend one's reach", ttsWord: "extend one's reach", pos: "phr.", zh: "擴充、拓展某人的範圍", exampleEn: "The delivery company bought new airplanes to extend its reach around the country.", exampleZh: "貨運公司引進新飛機，為的是要將服務擴展至全國。", note: "" },
+
+      // -------------------- UNIT 11: Part C --------------------
+      { id: 148, unit: "U11", part: "Part C", word: "revolutionary", ttsWord: "revolutionary", pos: "adj.", zh: "革命性的", exampleEn: "This product is so revolutionary that it will change everything.", exampleZh: "這項產品實在太具革命性了，它將改變一切。", note: "名詞為 revolution" },
+      { id: 149, unit: "U11", part: "Part C", word: "revolution", ttsWord: "revolution", pos: "n.", zh: "革命；變革", exampleEn: "By switching to wind power, the company has joined the green revolution.", exampleZh: "這間公司改用風力發電，加入環保革命的行列。", note: "形容詞為 revolutionary" },
+      { id: 150, unit: "U11", part: "Part C", word: "mineral", ttsWord: "mineral", pos: "n.", zh: "礦物質", exampleEn: "Calcium is a very important mineral that helps keep bones strong.", exampleZh: "鈣是一種重要的礦物質，可以幫助骨骼強健。", note: "" },
+      { id: 151, unit: "U11", part: "Part C", word: "specifics", ttsWord: "specifics", pos: "n.", zh: "詳情；細節", exampleEn: "I had a meeting with the bank to go over the specifics of the loan.", exampleZh: "我和銀行有個會議，要討論有關貸款的細節。", note: "形容詞為 specific" },
+      { id: 152, unit: "U11", part: "Part C", word: "specific", ttsWord: "specific", pos: "adj.", zh: "特定的", exampleEn: "Cynthia wants the dress to be a specific color, and she will not wear any other color.", exampleZh: "辛希亞想要穿某個特定顏色的洋裝，她不會穿任何其他的顏色。", note: "名詞為 specifics" },
+      { id: 153, unit: "U11", part: "Part C", word: "limited-time", ttsWord: "limited-time", pos: "adj.", zh: "時間有限的；限時的", exampleEn: "It's a limited-time offer, so we must act soon.", exampleZh: "這是個限時的優惠，所以我們動作一定要快點。", note: "" },
+      { id: 154, unit: "U11", part: "Part C", word: "appropriately", ttsWord: "appropriately", pos: "adv.", zh: "適當地", exampleEn: "He appropriately arrived 10 minutes early.", exampleZh: "他恰當地早到了十分鐘。", note: "形容詞為 appropriate" },
+      { id: 155, unit: "U11", part: "Part C", word: "appropriate", ttsWord: "appropriate", pos: "adj.", zh: "恰當的；合宜的", exampleEn: "Nate made sure to wear appropriate clothes for his job interview.", exampleZh: "耐特確保自己穿了合宜的服裝去面試工作。", note: "副詞為 appropriately" },
+      { id: 156, unit: "U11", part: "Part C", word: "astonishing", ttsWord: "astonishing", pos: "adj.", zh: "驚人的；令人訝異的", exampleEn: "There are an astonishing 300 billion stars in our galaxy.", exampleZh: "銀河中有為數驚人的三千億顆星星。", note: "動詞為 astonish" },
+      { id: 157, unit: "U11", part: "Part C", word: "astonish", ttsWord: "astonish", pos: "v.", zh: "使驚訝；使訝異", exampleEn: "Watching the man walk on the wire between the two tall buildings astonished the people on the ground.", exampleZh: "看著那名男子在兩棟高樓之間走鋼索，讓地面上的人們嘖嘖稱奇。", note: "形容詞為 astonishing" },
+      { id: 158, unit: "U11", part: "Part C", word: "slip sb.'s mind", ttsWord: "slip someone's mind", pos: "phr.", zh: "忘記", exampleEn: "I forgot to take the trash out this morning. It must have slipped my mind.", exampleZh: "我今天早上忘記要把垃圾拿去丟。我肯定是忘了這件事。", note: "" },
+      { id: 159, unit: "U11", part: "Part C", word: "pay an arm and a leg", ttsWord: "pay an arm and a leg", pos: "phr.", zh: "付出極高的代價", exampleEn: "The mechanic wanted me to pay an arm and a leg to have my car fixed.", exampleZh: "技工想要我付高價修理我的車子。", note: "主詞為人；同義 pay a fortune" },
+      { id: 160, unit: "U11", part: "Part C", word: "pay a fortune", ttsWord: "pay a fortune", pos: "phr.", zh: "花大錢", exampleEn: "Walter pays a fortune to rent a small apartment in a fashionable part of New York City.", exampleZh: "華特花大錢在紐約市的高級地段租了一間小公寓。", note: "同義：pay an arm and a leg" },
+      { id: 161, unit: "U11", part: "Part C", word: "cost an arm and a leg", ttsWord: "cost an arm and a leg", pos: "phr.", zh: "（某物）非常昂貴", exampleEn: "The jewelry Rita bought cost an arm and a leg, and she only wears it on special occasions.", exampleZh: "瑞妲買的珠寶非常昂貴，她只有在特殊場合才會佩戴。", note: "主詞為物；同義 cost a fortune" }
     ];
 
     // =========================================================================
-    // 2. 系統狀態管理 (State)
+    // 2. STATE & PERSISTENCE (localStorage)
     // =========================================================================
-    let state = {
-      currentIndex: 0,           // 目前選中的字母索引 (0 = A)
-      caseMode: 'both',          // 'upper' | 'lower' | 'both'
-      scaffoldStage: 1,          // 1: 看筆順示範, 2: 虛線描紅, 3: 獨立書寫
-      animSpeed: 1.0,            // 筆順動畫速度倍率 (1.0 正常, 0.55 慢速)
-      peekHint: false,           // 階段三是否開啟「偷看筆順提示」
-      brushColor: '#FF597B',     // 蠟筆顏色
-      isEraser: false,           // 是否為橡皮擦
-      speechRate: 0.9,           // 語速 (0.9 正常, 0.6 慢速)
-      completedStars: new Set(), // 已獲得星星的字母集合
-      mainMode: 'learn',         // 'learn' | 'quiz'
-      quizType: 'audio',         // 'audio' | 'case'
-      quizScore: 0,
-      currentQuiz: null,
-      quizAnswered: false
-    };
-// ... existing code ... -->
-    // =========================================================================
-    // 3. 四線格與逐筆筆順 Canvas 核心引擎 (強化 GitHub Pages 穩定度與安全尺寸)
-    // =========================================================================
-    const canvas = document.getElementById('writingCanvas');
-    const canvasContainer = document.getElementById('canvasContainer');
-    const ctx = canvas.getContext('2d');
-    let isDrawing = false;
-    let userStrokes = []; // 儲存使用者手寫筆畫陣列
-    let currentStroke = null;
-    let strokeAnimId = null;
-    let lastAnimTimestamp = 0;
+    const STORAGE_FAV = "cute_vocab_favs_v1";
+    const STORAGE_MASTER = "cute_vocab_mastered_v1";
 
-    // 逐筆動畫控制變數
-    let activeGlyphStrokes = [];  // 目前畫面上要示範的所有筆畫列表 (含大寫+小寫合併或單一字)
-    let animStrokeIdx = 0;        // 目前正在畫第幾筆
-    let animStrokeT = 0;          // 目前這一筆的進度 (0.0 ~ 1.0)
-    let animPauseRemaining = 0;   // 筆畫之間的停頓時間 (毫秒)
-    let singleStepMode = false;   // 是否為「單筆拆解」只播一筆的模式
+    let favorites = new Set(JSON.parse(localStorage.getItem(STORAGE_FAV) || "[]"));
+    let mastered = new Set(JSON.parse(localStorage.getItem(STORAGE_MASTER) || "[]"));
 
-    // 取得安全的畫布邏輯尺寸 (避免 GitHub Pages 首次載入時寬高為 0)
-    function getSafeCanvasSize() {
-      const rect = canvas.getBoundingClientRect();
-      const parentRect = canvasContainer ? canvasContainer.getBoundingClientRect() : { width: 0, height: 0 };
-      const w = Math.max(320, Math.round(rect.width || parentRect.width || 640));
-      const h = Math.max(240, Math.round(rect.height || parentRect.height || 300));
-      return { w, h };
+    let currentFilter = "all"; // all | U5 | U6 | U11 | fav
+    let currentMode = "card";  // card | list
+    let speechRate = 1.0;      // 1.0 | 0.75
+    let deck = [...VOCAB_DATA];
+    let currentIndex = 0;
+    let isFlipped = false;
+
+    // DOM Elements
+    const flipCardEl = document.getElementById("flip-card");
+    const cardStageEl = document.getElementById("card-stage");
+    const cardControlsEl = document.getElementById("card-controls");
+    const emptyStateEl = document.getElementById("empty-state");
+    const flashcardViewEl = document.getElementById("flashcard-view");
+    const listViewEl = document.getElementById("list-view");
+    const wordListContainerEl = document.getElementById("word-list-container");
+    const searchInputEl = document.getElementById("search-input");
+
+    const frontUnitBadge = document.getElementById("front-unit-badge");
+    const frontPosBadge = document.getElementById("front-pos-badge");
+    const frontWord = document.getElementById("front-word");
+    const frontStatusPill = document.getElementById("front-status-pill");
+
+    const backWordMini = document.getElementById("back-word-mini");
+    const backPosMini = document.getElementById("back-pos-mini");
+    const backZh = document.getElementById("back-zh");
+    const backExampleEn = document.getElementById("back-example-en");
+    const backExampleZh = document.getElementById("back-example-zh");
+    const backNoteWrap = document.getElementById("back-note-wrap");
+    const backNote = document.getElementById("back-note");
+
+    const progressText = document.getElementById("progress-text");
+    const masteredText = document.getElementById("mastered-text");
+    const progressBar = document.getElementById("progress-bar");
+    const favCountEl = document.getElementById("fav-count");
+    const mascotMsgEl = document.getElementById("mascot-msg");
+
+    const favBtn = document.getElementById("fav-btn");
+    const favIcon = document.getElementById("fav-icon");
+    const masterBtn = document.getElementById("master-btn");
+    const masterIcon = document.getElementById("master-icon");
+    const speedBtn = document.getElementById("speed-btn");
+    const speedLabel = document.getElementById("speed-label");
+    const modeBtn = document.getElementById("mode-btn");
+    const toastEl = document.getElementById("toast");
+
+    // =========================================================================
+    // 3. HELPER FUNCTIONS (TTS, HIGHLIGHT, TOAST, BADGE STYLES)
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("hidden", "toast-enter");
+      void toastEl.offsetWidth; // trigger reflow
+      toastEl.classList.add("toast-enter");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add("hidden");
+      }, 1800);
     }
 
-    // 計算四線格 Y 座標 (對應正規化座標 y=0 天空線, y=1/3 中虛線, y=2/3 草地線, y=1.0 泥土線)
-    function getLineMetrics(h) {
-      const topY = h * 0.15;      // 1. 頂線 (天空線)
-      const midY = h * 0.42;      // 2. 中虛線 (雲朵線)
-      const baseY = h * 0.69;     // 3. 基線 (草地線)
-      const bottomY = h * 0.90;   // 4. 底線 (泥土線)
-      return { topY, midY, baseY, bottomY };
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("您的瀏覽器不支援語音朗讀功能 😿");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        // Clean text to ensure natural English pronunciation
+        const cleanText = text
+          .replace(/\bsb\.'s\b/gi, "someone's")
+          .replace(/\bsb\.\b/gi, "someone")
+          .replace(/\bsth\.\b/gi, "something");
+
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        utter.lang = "en-US";
+        utter.rate = speechRate;
+        utter.pitch = 1.02;
+
+        // Prefer a natural en-US voice if available
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find(v => v.lang === "en-US" && /Google|Samantha|Alex|Natural/i.test(v.name))
+                     || voices.find(v => v.lang === "en-US");
+        if (enVoice) utter.voice = enVoice;
+
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        showToast("發音播放失敗，請再試一次 🔊");
+      }
     }
 
-    // 依據目前的 caseMode 組裝出畫布上所有標準筆畫與真實像素座標
-    function buildActiveGlyphStrokes(w, h) {
-      const item = ALPHABET_DATA[state.currentIndex];
-      const { topY, midY, baseY, bottomY } = getLineMetrics(h);
-      const halfStepY = (baseY - topY) / 2; // 每一格高度 (天空到中線、中線到草地線皆相等)
+    // Highlight the target word/phrase inside the example sentence
+    function highlightExample(sentence, word) {
+      const escapedSentence = sentence
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
 
-      // 輔助函式：將正規化座標轉為畫布真實像素
-      const mapPoints = (rawStrokes, boxLeft, boxWidth, glyphLabel) => {
-        return rawStrokes.map((st, idx) => ({
-          glyph: glyphLabel,
-          strokeInGlyph: idx + 1,
-          totalInGlyph: rawStrokes.length,
-          desc: st.desc,
-          points: st.points.map(pt => {
-            let py;
-            if (pt.y <= 2.0) {
-              py = topY + pt.y * halfStepY;
-            } else {
-              // 超過基線的部分對應到泥土線 (2.833 -> bottomY)
-              const extraRatio = (pt.y - 2.0) / 0.833;
-              py = baseY + extraRatio * (bottomY - baseY);
-            }
-            return {
-              x: boxLeft + pt.x * boxWidth,
-              y: py
-            };
-          })
-        }));
+      // Build smart search terms from word/phrase
+      const baseClean = word
+        .replace(/\(s\)/gi, "")
+        .replace(/sth\.\/sb\./gi, "")
+        .replace(/sb\.'s/gi, "")
+        .replace(/one's/gi, "")
+        .replace(/[.?!]/g, "")
+        .trim();
+
+      if (!baseClean) return escapedSentence;
+
+      // Try exact or inflected match first
+      const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const firstToken = baseClean.split(/\s+/)[0];
+
+      // Full phrase match
+      let regex = new RegExp(`(${escapeRegex(baseClean)}\\w*)`, "i");
+      if (regex.test(escapedSentence)) {
+        return escapedSentence.replace(regex, '<span class="hl-word">$1</span>');
+      }
+
+      // Fallback: match stem of single word (e.g., afford -> afforded, compare -> comparing)
+      if (baseClean.indexOf(" ") === -1 && baseClean.length >= 4) {
+        const stem = baseClean.replace(/(e|y)$/i, "");
+        regex = new RegExp(`\\b(${escapeRegex(stem)}\\w*)\\b`, "i");
+        if (regex.test(escapedSentence)) {
+          return escapedSentence.replace(regex, '<span class="hl-word">$1</span>');
+        }
+      }
+
+      // Fallback for phrases with pronouns (e.g. pick your brain, slipped my mind)
+      if (firstToken && firstToken.length >= 3) {
+        const stem = firstToken.replace(/(e|y)$/i, "");
+        regex = new RegExp(`\\b(${escapeRegex(stem)}\\w*)\\b`, "i");
+        if (regex.test(escapedSentence)) {
+          return escapedSentence.replace(regex, '<span class="hl-word">$1</span>');
+        }
+      }
+
+      return escapedSentence;
+    }
+
+    function getUnitStyle(unit) {
+      if (unit === "U5") {
+        return {
+          label: "🍓 Unit 5",
+          classes: "bg-[#FFE4E8] text-[#D95972] border border-[#FFC2CD]"
+        };
+      }
+      if (unit === "U6") {
+        return {
+          label: "🍋 Unit 6",
+          classes: "bg-[#FFF3CD] text-[#8A6116] border border-[#FFE08A]"
+        };
+      }
+      return {
+        label: "🍃 Unit 11",
+        classes: "bg-[#E2F7EC] text-[#236B4A] border border-[#B8EBD0]"
       };
+    }
 
-      // 避開左側四線格標籤區 (左側留約 85px 空間)
-      const safeLeft = Math.max(82, w * 0.14);
-      const safeWidth = Math.max(200, w - safeLeft - 24);
+    function updateMascotMessage() {
+      const total = deck.length;
+      if (total === 0) {
+        mascotMsgEl.textContent = "快去收藏不熟的單字吧 🧸";
+        return;
+      }
+      const masteredInDeck = deck.filter(item => mastered.has(item.id)).length;
+      const ratio = masteredInDeck / total;
 
-      if (state.caseMode === 'upper') {
-        const boxW = Math.min(safeWidth * 0.62, 230);
-        const boxL = safeLeft + (safeWidth - boxW) / 2;
-        return mapPoints(LETTER_STROKES[item.letter], boxL, boxW, `大寫 ${item.letter}`);
-      } else if (state.caseMode === 'lower') {
-        const boxW = Math.min(safeWidth * 0.62, 230);
-        const boxL = safeLeft + (safeWidth - boxW) / 2;
-        return mapPoints(LETTER_STROKES[item.lower], boxL, boxW, `小寫 ${item.lower}`);
+      if (ratio === 1) {
+        mascotMsgEl.textContent = "太強了！這個範圍全部熟記完成 🎉🍓";
+      } else if (ratio >= 0.7) {
+        mascotMsgEl.textContent = "快背完這單元了，期末考一定高分加油 🍓";
+      } else if (ratio >= 0.3) {
+        mascotMsgEl.textContent = "進度超棒！喝口水繼續衝刺 ✨";
+      } else if (currentIndex > 0 && currentIndex % 10 === 0) {
+        mascotMsgEl.textContent = "已經看過好多張了，你超認真的 🌟";
       } else {
-        // 大小寫同時並排顯示 (左大寫、右小寫)
-        const boxW = Math.min(safeWidth * 0.42, 185);
-        const gap = Math.min(safeWidth * 0.08, 36);
-        const totalW = boxW * 2 + gap;
-        const startL = safeLeft + (safeWidth - totalW) / 2;
-
-        const upperList = mapPoints(LETTER_STROKES[item.letter], startL, boxW, `大寫 ${item.letter}`);
-        const lowerList = mapPoints(LETTER_STROKES[item.lower], startL + boxW + gap, boxW, `小寫 ${item.lower}`);
-        return [...upperList, ...lowerList];
+        mascotMsgEl.textContent = "今天也很棒喔，一起輕鬆背單字 ✨";
       }
     }
 
-    // 調整 Canvas 解析度與重新繪製
-    function resizeCanvas() {
-      const { w, h } = getSafeCanvasSize();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      activeGlyphStrokes = buildActiveGlyphStrokes(w, h);
-      renderCanvas();
-    }
-
-    // 繪製背景四線格 (天空-草地-泥土色帶與標準四條線)
-    function drawFourLines(w, h) {
-      const { topY, midY, baseY, bottomY } = getLineMetrics(h);
-
-      // 天空區
-      ctx.fillStyle = 'rgba(142, 202, 230, 0.10)';
-      ctx.fillRect(0, topY, w, midY - topY);
-
-      // 草地區
-      ctx.fillStyle = 'rgba(149, 213, 178, 0.16)';
-      ctx.fillRect(0, midY, w, baseY - midY);
-
-      // 泥土區
-      ctx.fillStyle = 'rgba(212, 163, 115, 0.12)';
-      ctx.fillRect(0, baseY, w, bottomY - baseY);
-
-      // 1. 頂線 (天空藍實線)
-      ctx.beginPath();
-      ctx.setLineDash([]);
-      ctx.strokeStyle = '#5FA8D3';
-      ctx.lineWidth = 2.5;
-      ctx.moveTo(16, topY);
-      ctx.lineTo(w - 16, topY);
-      ctx.stroke();
-
-      // 2. 中線 (暖陽橘虛線)
-      ctx.beginPath();
-      ctx.setLineDash([8, 6]);
-      ctx.strokeStyle = '#F4A261';
-      ctx.lineWidth = 2.5;
-      ctx.moveTo(16, midY);
-      ctx.lineTo(w - 16, midY);
-      ctx.stroke();
-
-      // 3. 基線 (草地綠粗實線)
-      ctx.beginPath();
-      ctx.setLineDash([]);
-      ctx.strokeStyle = '#40916C';
-      ctx.lineWidth = 3;
-      ctx.moveTo(16, baseY);
-      ctx.lineTo(w - 16, baseY);
-      ctx.stroke();
-
-      // 4. 底線 (泥土棕實線)
-      ctx.beginPath();
-      ctx.setLineDash([]);
-      ctx.strokeStyle = '#BC8A5F';
-      ctx.lineWidth = 2;
-      ctx.moveTo(16, bottomY);
-      ctx.lineTo(w - 16, bottomY);
-      ctx.stroke();
-    }
-
-    // 沿著折線路徑按比例進度 t (0~1) 繪製筆畫，並回傳目前筆尖位置與切線角度
-    function drawPartialPolyline(points, t, strokeStyle, lineWidth, isDashed = false) {
-      if (!points || points.length === 0) return null;
-      if (points.length === 1) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.fillStyle = strokeStyle;
-        ctx.arc(points[0].x, points[0].y, lineWidth * 0.65, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-        return { x: points[0].x, y: points[0].y, angle: 0 };
+    // =========================================================================
+    // 4. DECK FILTERING & RENDERING
+    // =========================================================================
+    function applyFilter(filterName) {
+      currentFilter = filterName;
+      if (filterName === "all") {
+        deck = [...VOCAB_DATA];
+      } else if (filterName === "fav") {
+        deck = VOCAB_DATA.filter(item => favorites.has(item.id));
+      } else {
+        deck = VOCAB_DATA.filter(item => item.unit === filterName);
       }
 
-      // 計算總長度與每段長度
-      let totalLen = 0;
-      const segLens = [];
-      for (let i = 0; i < points.length - 1; i++) {
-        const dx = points[i + 1].x - points[i].x;
-        const dy = points[i + 1].y - points[i].y;
-        const len = Math.hypot(dx, dy);
-        segLens.push(len);
-        totalLen += len;
+      currentIndex = 0;
+      isFlipped = false;
+      flipCardEl.classList.remove("is-flipped");
+
+      renderFilterPills();
+      renderCurrentCard();
+      if (currentMode === "list") {
+        renderWordList();
       }
+    }
 
-      const targetLen = totalLen * Math.max(0, Math.min(1, t));
-      let accumulated = 0;
-      let tipX = points[0].x;
-      let tipY = points[0].y;
-      let tipAngle = 0;
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.strokeStyle = strokeStyle;
-      ctx.lineWidth = lineWidth;
-      if (isDashed) ctx.setLineDash([7, 7]);
-
-      ctx.moveTo(points[0].x, points[0].y);
-
-      for (let i = 0; i < segLens.length; i++) {
-        const seg = segLens[i];
-        const p1 = points[i];
-        const p2 = points[i + 1];
-        tipAngle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
-
-        if (accumulated + seg <= targetLen) {
-          ctx.lineTo(p2.x, p2.y);
-          tipX = p2.x;
-          tipY = p2.y;
-          accumulated += seg;
+    function renderFilterPills() {
+      favCountEl.textContent = favorites.size;
+      document.querySelectorAll(".filter-pill").forEach(btn => {
+        const f = btn.dataset.filter;
+        const active = f === currentFilter;
+        btn.className = "filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 transition-all cursor-pointer";
+        if (active) {
+          if (f === "U5") btn.classList.add("bg-[#FF8FA3]", "text-white", "border-[#E06A80]", "shadow-sm");
+          else if (f === "U6") btn.classList.add("bg-[#FFD166]", "text-[#5C4742]", "border-[#E5B343]", "shadow-sm");
+          else if (f === "U11") btn.classList.add("bg-[#7BD3A8]", "text-white", "border-[#54B586]", "shadow-sm");
+          else if (f === "fav") btn.classList.add("bg-[#FFB703]", "text-white", "border-[#E09F00]", "shadow-sm");
+          else btn.classList.add("bg-[#5C4742]", "text-white", "border-[#4A3531]", "shadow-sm");
         } else {
-          const remain = targetLen - accumulated;
-          const ratio = seg > 0 ? remain / seg : 0;
-          tipX = p1.x + (p2.x - p1.x) * ratio;
-          tipY = p1.y + (p2.y - p1.y) * ratio;
-          ctx.lineTo(tipX, tipY);
-          break;
+          btn.classList.add("bg-white", "text-[#7A635C]", "border-[#FFE4E8]", "hover:border-[#FFB3C1]");
         }
-      }
-      ctx.stroke();
-      ctx.restore();
-
-      return { x: tipX, y: tipY, angle: tipAngle };
+      });
     }
 
-    // 繪製可愛的數字起筆圓點徽章 (1, 2, 3...)
-    function drawNumberBadge(x, y, num, isActive = true) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.fillStyle = isActive ? '#FF597B' : '#219EBC';
-      ctx.arc(x, y, isActive ? 13 : 11, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.stroke();
+    function renderCurrentCard() {
+      const total = deck.length;
+      const masteredInDeck = deck.filter(item => mastered.has(item.id)).length;
+      favCountEl.textContent = favorites.size;
 
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 13px "Nunito", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(String(num), x, y + 0.5);
-      ctx.restore();
-    }
-
-    // 繪製方向小箭頭 (用於描紅模式的筆畫方向提示)
-    function drawDirectionArrow(x, y, angle, color = '#219EBC') {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(angle);
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.moveTo(8, 0);
-      ctx.lineTo(-5, -5.5);
-      ctx.lineTo(-2.5, 0);
-      ctx.lineTo(-5, 5.5);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-    }
-
-    // 繪製跟隨筆畫移動的可愛魔法小鉛筆游標
-    function drawMagicPencilCursor(x, y) {
-      ctx.save();
-      // 筆尖發光小星星光暈
-      ctx.beginPath();
-      ctx.fillStyle = 'rgba(255, 209, 102, 0.55)';
-      ctx.arc(x, y, 16, 0, Math.PI * 2);
-      ctx.fill();
-
-      // 移動到筆尖位置並傾斜 35 度繪製可愛小鉛筆
-      ctx.translate(x, y);
-      ctx.rotate(-Math.PI / 5);
-
-      // 鉛筆尖端木頭
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(8, -14);
-      ctx.lineTo(-8, -14);
-      ctx.closePath();
-      ctx.fillStyle = '#FDE4CF';
-      ctx.fill();
-
-      // 鉛筆黑筆芯
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(3, -5.5);
-      ctx.lineTo(-3, -5.5);
-      ctx.closePath();
-      ctx.fillStyle = '#5C4742';
-      ctx.fill();
-
-      // 鉛筆黃色筆身
-      ctx.fillStyle = '#FFD166';
-      ctx.fillRect(-8, -42, 16, 28);
-      ctx.strokeStyle = '#5C4742';
-      ctx.lineWidth = 1.8;
-      ctx.strokeRect(-8, -42, 16, 28);
-
-      // 粉紅橡皮擦頭
-      ctx.fillStyle = '#FF8FA3';
-      ctx.beginPath();
-      ctx.roundRect(-8, -50, 16, 8, [4, 4, 0, 0]);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.restore();
-    }
-
-    // 繪製字模引導 (包含階段一：逐筆筆順動畫；階段二：帶數字與箭頭的虛線描紅)
-    function drawGuideLetter(w, h, mode) {
-      if (!activeGlyphStrokes || activeGlyphStrokes.length === 0) {
-        activeGlyphStrokes = buildActiveGlyphStrokes(w, h);
-      }
-
-      // 1. 先畫最底層淡灰色完整字形輪廓，讓小朋友知道整體形狀與位置
-      for (const st of activeGlyphStrokes) {
-        drawPartialPolyline(st.points, 1, 'rgba(92, 71, 66, 0.13)', 15, false);
-      }
-
-      if (mode === 'demo') {
-        // 階段一：逐筆筆順動畫
-        for (let i = 0; i < activeGlyphStrokes.length; i++) {
-          const st = activeGlyphStrokes[i];
-          if (i < animStrokeIdx) {
-            // 已經畫完的筆畫：保留為穩重的深可可墨色
-            drawPartialPolyline(st.points, 1, '#3E352F', 13, false);
-          } else if (i === animStrokeIdx) {
-            // 正在繪製的這一筆：亮珊瑚紅高亮 + 起筆數字圓點 + 魔法鉛筆跟隨
-            const tip = drawPartialPolyline(st.points, animStrokeT, '#FF6B6B', 14, false);
-            const startPt = st.points[0];
-            drawNumberBadge(startPt.x, startPt.y, st.strokeInGlyph, true);
-            if (tip && animStrokeT < 1) {
-              drawMagicPencilCursor(tip.x, tip.y);
-            }
-          } else {
-            // 尚未輪到的後續筆畫：淡灰虛線 + 起筆數字圓點 + 方向小箭頭預告
-            drawPartialPolyline(st.points, 1, '#CBD5E1', 3.5, true);
-            if (st.points.length >= 2) {
-              const midIdx = Math.min(Math.floor(st.points.length * 0.35), st.points.length - 2);
-              const pA = st.points[midIdx];
-              const pB = st.points[midIdx + 1];
-              const angle = Math.atan2(pB.y - pA.y, pB.x - pA.x);
-              drawDirectionArrow(pA.x, pA.y, angle, '#94A3B8');
-            }
-            const startPt = st.points[0];
-            drawNumberBadge(startPt.x, startPt.y, st.strokeInGlyph, false);
-          }
-        }
-      } else if (mode === 'trace') {
-        // 階段二：虛線描紅模式 + 每筆起筆數字圓點與方向箭頭提示
-        for (const st of activeGlyphStrokes) {
-          drawPartialPolyline(st.points, 1, 'rgba(33, 158, 188, 0.55)', 4, true);
-
-          // 在路徑約 35% 處畫方向小箭頭
-          if (st.points.length >= 2) {
-            const midIdx = Math.min(Math.floor(st.points.length * 0.35), st.points.length - 2);
-            const pA = st.points[midIdx];
-            const pB = st.points[midIdx + 1];
-            const angle = Math.atan2(pB.y - pA.y, pB.x - pA.x);
-            drawDirectionArrow(pA.x, pA.y, angle, '#219EBC');
-          }
-
-          // 起筆數字徽章
-          const startPt = st.points[0];
-          drawNumberBadge(startPt.x, startPt.y, st.strokeInGlyph, false);
-        }
-      }
-    }
-
-    // 繪製使用者的所有手寫蠟筆筆畫
-    function drawUserStrokes() {
-      ctx.save();
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-
-      for (const stroke of userStrokes) {
-        if (stroke.points.length < 1) continue;
-        ctx.beginPath();
-        ctx.strokeStyle = stroke.isEraser ? '#FFFDF9' : stroke.color;
-        ctx.lineWidth = stroke.isEraser ? 24 : 11;
-
-        ctx.moveTo(stroke.points[0].x, stroke.points[0].y);
-        for (let i = 1; i < stroke.points.length; i++) {
-          ctx.lineTo(stroke.points[i].x, stroke.points[i].y);
-        }
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    // 主繪製函式
-    function renderCanvas() {
-      const { w, h } = getSafeCanvasSize();
-
-      ctx.clearRect(0, 0, w, h);
-      drawFourLines(w, h);
-
-      if (state.scaffoldStage === 1) {
-        drawGuideLetter(w, h, 'demo');
-      } else if (state.scaffoldStage === 2) {
-        drawGuideLetter(w, h, 'trace');
-      } else if (state.scaffoldStage === 3 && state.peekHint) {
-        // 階段三「偷看筆順提示」開啟時，顯示淡淡的虛線與數字提示
-        drawGuideLetter(w, h, 'trace');
-      }
-
-      drawUserStrokes();
-    }
-
-    // 更新筆順步驟文字說明與單筆按鈕標籤
-    function updateStrokeDetailBanner() {
-      const detailEl = document.getElementById('strokeStepDetail');
-      const stepBtn = document.getElementById('stepStrokeBtn');
-      if (!activeGlyphStrokes.length) return;
-
-      const total = activeGlyphStrokes.length;
-      const currentIdx = Math.min(animStrokeIdx, total - 1);
-      const nextStepNum = (animStrokeT >= 1 ? (currentIdx + 1) % total : currentIdx) + 1;
-
-      if (stepBtn) {
-        stepBtn.textContent = `👣 一步一步看 (第 ${nextStepNum} / ${total} 筆)`;
-      }
-
-      if (!detailEl) return;
-
-      if (state.scaffoldStage === 3) {
-        detailEl.textContent = state.peekHint
-          ? `💡 偷看提示中：跟著 ① → ② 虛線方向寫（共 ${total} 筆）`
-          : `🌟 自由書寫區：自己回憶剛才的筆順，一筆一畫寫出來！（共 ${total} 筆）`;
+      if (total === 0) {
+        cardStageEl.classList.add("hidden");
+        cardControlsEl.classList.add("hidden");
+        emptyStateEl.classList.remove("hidden");
+        progressText.textContent = "第 0 / 0 張";
+        masteredText.textContent = "✅ 已熟記 0 / 0";
+        progressBar.style.width = "0%";
+        updateMascotMessage();
         return;
       }
 
-      const currentSt = activeGlyphStrokes[currentIdx];
-      if (state.scaffoldStage === 2) {
-        detailEl.textContent = `🖍️ 跟著藍色數字 ① → ② 虛線方向描紅喔！（共 ${total} 筆）`;
+      cardStageEl.classList.remove("hidden");
+      cardControlsEl.classList.remove("hidden");
+      emptyStateEl.classList.add("hidden");
+
+      const item = deck[currentIndex];
+      const uStyle = getUnitStyle(item.unit);
+
+      // Front Face (Unit & POS strictly separated from pure word)
+      frontUnitBadge.textContent = `${uStyle.label} · ${item.part}`;
+      frontUnitBadge.className = `inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold ${uStyle.classes}`;
+      frontPosBadge.textContent = item.pos;
+      frontWord.textContent = item.word;
+
+      // Dynamic font sizing for long phrases
+      if (item.word.length > 20) {
+        frontWord.className = "font-en text-2xl sm:text-4xl font-bold text-[#4A3531] tracking-wide leading-tight break-words max-w-full";
+      } else {
+        frontWord.className = "font-en text-3xl sm:text-5xl font-bold text-[#4A3531] tracking-wide leading-tight break-words max-w-full";
+      }
+
+      // Back Face
+      backWordMini.textContent = item.word;
+      backPosMini.textContent = item.pos;
+      backZh.textContent = item.zh;
+      backExampleEn.innerHTML = highlightExample(item.exampleEn, item.word);
+      backExampleZh.textContent = item.exampleZh;
+
+      if (item.note && item.note.trim() !== "") {
+        backNoteWrap.classList.remove("hidden");
+        backNote.textContent = item.note;
+      } else {
+        backNoteWrap.classList.add("hidden");
+      }
+
+      // Favorite & Mastered states
+      const isFav = favorites.has(item.id);
+      favIcon.textContent = isFav ? "⭐" : "☆";
+      favBtn.classList.toggle("bg-[#FFF3CD]", isFav);
+      favBtn.classList.toggle("bg-white", !isFav);
+
+      const isMaster = mastered.has(item.id);
+      masterIcon.textContent = isMaster ? "✅" : "⬜";
+      masterBtn.classList.toggle("bg-[#E2F7EC]", isMaster);
+      masterBtn.classList.toggle("bg-white", !isMaster);
+      frontStatusPill.style.opacity = isMaster ? "1" : "0";
+
+      // Progress bar
+      progressText.textContent = `第 ${currentIndex + 1} / ${total} 張`;
+      masteredText.textContent = `✅ 已熟記 ${masteredInDeck} / ${total}`;
+      const pct = Math.round(((currentIndex + 1) / total) * 100);
+      progressBar.style.width = `${pct}%`;
+
+      updateMascotMessage();
+    }
+
+    function renderWordList() {
+      const q = searchInputEl.value.trim().toLowerCase();
+      const filtered = deck.filter(item => {
+        if (!q) return true;
+        return (
+          item.word.toLowerCase().includes(q) ||
+          item.zh.toLowerCase().includes(q) ||
+          item.exampleEn.toLowerCase().includes(q) ||
+          item.exampleZh.toLowerCase().includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        wordListContainerEl.innerHTML = `
+          <div class="bg-white rounded-3xl p-8 text-center gummy-card text-sm text-[#8C736C]">
+            找不到符合「${q.replace(/</g, "&lt;")}」的單字喔 😿
+          </div>`;
         return;
       }
 
-      detailEl.textContent = `正在示範：【${currentSt.glyph}】第 ${currentSt.strokeInGlyph} 筆（${currentSt.desc}）｜共 ${total} 筆`;
-    }
-
-    // 逐筆筆順示範動畫循環 (採用安全 delta-time 時間差計算，確保 GitHub Pages 穩定順暢)
-    function startStrokeAnimation(startIdx = 0, onlyOneStroke = false) {
-      if (strokeAnimId) {
-        cancelAnimationFrame(strokeAnimId);
-        strokeAnimId = null;
-      }
-
-      const { w, h } = getSafeCanvasSize();
-      // 確保 Canvas 緩衝區尺寸已正確初始化
-      if (canvas.width === 0 || canvas.height === 0) {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      activeGlyphStrokes = buildActiveGlyphStrokes(w, h);
-      animStrokeIdx = startIdx;
-      animStrokeT = 0;
-      animPauseRemaining = 0;
-      singleStepMode = onlyOneStroke;
-      lastAnimTimestamp = 0;
-
-      updateStrokeDetailBanner();
-      renderCanvas();
-
-      function step(timestamp) {
-        if (state.scaffoldStage !== 1) return;
-
-        if (!lastAnimTimestamp) lastAnimTimestamp = timestamp;
-        // 限制每幀 dt 在 16ms ~ 50ms 之間，避免首幀 dt=0 停滯或切換分頁後跳躍
-        const rawDt = timestamp - lastAnimTimestamp;
-        const dt = rawDt > 0 ? Math.min(rawDt, 50) : 16.67;
-        lastAnimTimestamp = timestamp;
-
-        if (animPauseRemaining > 0) {
-          animPauseRemaining -= dt;
-          renderCanvas();
-          strokeAnimId = requestAnimationFrame(step);
-          return;
-        }
-
-        // 每筆標準繪製時間約 780 毫秒，乘上速度倍率 (1.0 正常 / 0.55 慢速)
-        const strokeDurationMs = 780 / state.animSpeed;
-        animStrokeT += dt / strokeDurationMs;
-
-        if (animStrokeT >= 1) {
-          animStrokeT = 1;
-          renderCanvas();
-          updateStrokeDetailBanner();
-
-          if (singleStepMode) {
-            strokeAnimId = null;
-            return;
-          }
-
-          if (animStrokeIdx < activeGlyphStrokes.length - 1) {
-            // 筆畫之間停頓 360 毫秒，讓小朋友看清楚換筆起點
-            animPauseRemaining = 360;
-            animStrokeIdx++;
-            animStrokeT = 0;
-            updateStrokeDetailBanner();
-            strokeAnimId = requestAnimationFrame(step);
-            return;
-          } else {
-            strokeAnimId = null;
-            const detailEl = document.getElementById('strokeStepDetail');
-            if (detailEl) {
-              detailEl.textContent = `✨ 筆順示範完成（共 ${activeGlyphStrokes.length} 筆）！點「一步一步看」可單筆拆解，或切換「2.虛線描紅」動手寫！`;
-            }
-            return;
-          }
-        }
-
-        renderCanvas();
-        strokeAnimId = requestAnimationFrame(step);
-      }
-
-      strokeAnimId = requestAnimationFrame(step);
-    }
-
-    // 切換筆順動畫示範速度 (正常 / 慢速)
-    function toggleAnimSpeed() {
-      const btn = document.getElementById('animSpeedBtn');
-      if (state.animSpeed === 1.0) {
-        state.animSpeed = 0.55;
-        if (btn) {
-          btn.textContent = '🐇 正常速度';
-          btn.classList.add('bg-sunshine', 'border-[#E09F3E]');
-        }
-        updateTeacherMsg('已切換成「慢速筆順示範」，小鉛筆會慢慢畫給你看喔！');
-      } else {
-        state.animSpeed = 1.0;
-        if (btn) {
-          btn.textContent = '🐢 慢速示範';
-          btn.classList.remove('bg-sunshine', 'border-[#E09F3E]');
-        }
-        updateTeacherMsg('已切換回「正常筆順速度」！');
-      }
-      if (state.scaffoldStage === 1) {
-        startStrokeAnimation(0, false);
-      }
-    }
-
-    // 階段三「偷看筆順提示」開關
-    function togglePeekHint() {
-      state.peekHint = !state.peekHint;
-      const btn = document.getElementById('peekHintBtn');
-      if (btn) {
-        btn.textContent = state.peekHint ? '🙈 隱藏筆順提示' : '💡 偷看筆順提示';
-      }
-      updateStrokeDetailBanner();
-      renderCanvas();
-    }
-
-    function handleMoveDraw(e) {
-      if (!isDrawing || !currentStroke) return;
-      if (e.cancelable) e.preventDefault();
-      const pos = getPointerPos(e);
-      currentStroke.points.push(pos);
-      renderCanvas();
-    }
-
-    function handleEndDraw() {
-      isDrawing = false;
-      currentStroke = null;
-    }
-
-    canvas.addEventListener('mousedown', handleStartDraw);
-    canvas.addEventListener('mousemove', handleMoveDraw);
-    window.addEventListener('mouseup', handleEndDraw);
-
-    canvas.addEventListener('touchstart', handleStartDraw, { passive: false });
-    canvas.addEventListener('touchmove', handleMoveDraw, { passive: false });
-    window.addEventListener('touchend', handleEndDraw);
-
-    // =========================================================================
-    // 4. Web Speech API 英語自然發音引擎
-    // =========================================================================
-    function speakEnglish(text) {
-      if (!('speechSynthesis' in window)) {
-        updateTeacherMsg('你的瀏覽器不支援語音朗讀，但我們還是可以開心練習寫字喔！');
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'en-US';
-      utterance.rate = state.speechRate;
-      utterance.pitch = 1.12; // 稍微活潑親切的音調
-
-      // 優先挑選自然清晰的美式英語女聲
-      const voices = window.speechSynthesis.getVoices();
-      const preferredVoice = voices.find(v => v.lang.includes('en-US') && (v.name.includes('Samantha') || v.name.includes('Google US') || v.name.includes('Jenny')))
-        || voices.find(v => v.lang.includes('en'));
-      if (preferredVoice) utterance.voice = preferredVoice;
-
-      window.speechSynthesis.speak(utterance);
-    }
-
-    function speakLetterName() {
-      const item = ALPHABET_DATA[state.currentIndex];
-      speakEnglish(item.letter);
-      updateTeacherMsg(`這是字母 ${item.letter}（小寫 ${item.lower}），跟著老師一起唸：${item.letter}！`);
-    }
-
-    function speakPhonicsSound() {
-      const item = ALPHABET_DATA[state.currentIndex];
-      speakEnglish(item.speakPhonics);
-      updateTeacherMsg(`自然發音口訣：${item.phonics}！`);
-    }
-
-    function speakWordAndSentence() {
-      const item = ALPHABET_DATA[state.currentIndex];
-      speakEnglish(`${item.letter} is for ${item.word}. ${item.word}!`);
-      updateTeacherMsg(`${item.sentence}`);
-    }
-
-    function speakTeacherEncouragement() {
-      const item = ALPHABET_DATA[state.currentIndex];
-      speakEnglish(`${item.letter}! ${item.word}!`);
-    }
-
-    function toggleSpeechRate() {
-      if (state.speechRate === 0.9) {
-        state.speechRate = 0.58;
-        document.getElementById('rateIcon').textContent = '🐢';
-        document.getElementById('rateLabel').textContent = '慢速聽清楚';
-        updateTeacherMsg('已切換成「小烏龜慢速發音」，每個音都聽得清清楚楚！');
-      } else {
-        state.speechRate = 0.9;
-        document.getElementById('rateIcon').textContent = '🐇';
-        document.getElementById('rateLabel').textContent = '正常語速';
-        updateTeacherMsg('已切換回「小兔子正常語速」！');
-      }
-    }
-
-    // =========================================================================
-    // 5. 可愛 SVG 繪本插畫生成器
-    // =========================================================================
-    function generateStorybookSVG(item) {
-      // 針對最常見的入門字母提供專屬多層次手繪感 SVG，其餘搭配童話徽章與高清圖示
-      if (item.letter === 'A') {
+      wordListContainerEl.innerHTML = filtered.map(item => {
+        const uStyle = getUnitStyle(item.unit);
+        const isFav = favorites.has(item.id);
+        const isMaster = mastered.has(item.id);
         return `
-          <svg viewBox="0 0 120 120" class="w-full h-full animate-float">
-            <circle cx="60" cy="64" r="46" fill="#FFE5EC"/>
-            <!-- 蘋果葉子與蒂頭 -->
-            <path d="M60 32 Q60 18 68 15" stroke="#6F4E37" stroke-width="5" stroke-linecap="round" fill="none"/>
-            <path d="M62 25 Q78 14 84 26 Q72 34 62 25" fill="#52B788"/>
-            <!-- 紅蘋果身體 -->
-            <path d="M60 35 C42 28, 24 42, 26 68 C28 92, 46 102, 60 96 C74 102, 92 92, 94 68 C96 42, 78 28, 60 35 Z" fill="#FF597B"/>
-            <!-- 高光與可愛笑臉 -->
-            <ellipse cx="41" cy="52" rx="5" ry="10" transform="rotate(-20 41 52)" fill="#FFFFFF" opacity="0.55"/>
-            <circle cx="49" cy="66" r="3.5" fill="#5C4742"/>
-            <circle cx="71" cy="66" r="3.5" fill="#5C4742"/>
-            <circle cx="42" cy="72" r="4" fill="#FFB3C1"/>
-            <circle cx="78" cy="72" r="4" fill="#FFB3C1"/>
-            <path d="M55 73 Q60 79 65 73" stroke="#5C4742" stroke-width="3" stroke-linecap="round" fill="none"/>
-          </svg>`;
-      }
-      if (item.letter === 'B') {
-        return `
-          <svg viewBox="0 0 120 120" class="w-full h-full animate-float">
-            <circle cx="60" cy="60" r="48" fill="#FDE4CF"/>
-            <circle cx="33" cy="34" r="14" fill="#B07D62"/>
-            <circle cx="87" cy="34" r="14" fill="#B07D62"/>
-            <circle cx="33" cy="34" r="7" fill="#E6B8A2"/>
-            <circle cx="87" cy="34" r="7" fill="#E6B8A2"/>
-            <circle cx="60" cy="64" r="35" fill="#C68B59"/>
-            <ellipse cx="60" cy="74" rx="16" ry="12" fill="#FFF3E0"/>
-            <circle cx="47" cy="58" r="4" fill="#5C4742"/>
-            <circle cx="73" cy="58" r="4" fill="#5C4742"/>
-            <circle cx="38" cy="67" r="5" fill="#FF8FA3" opacity="0.65"/>
-            <circle cx="82" cy="67" r="5" fill="#FF8FA3" opacity="0.65"/>
-            <ellipse cx="60" cy="69" rx="5.5" ry="4" fill="#5C4742"/>
-            <path d="M53 77 Q60 84 67 77" stroke="#5C4742" stroke-width="3" stroke-linecap="round" fill="none"/>
-          </svg>`;
-      }
-      if (item.letter === 'C') {
-        return `
-          <svg viewBox="0 0 120 120" class="w-full h-full animate-float">
-            <circle cx="60" cy="62" r="48" fill="#FFF1E6"/>
-            <polygon points="30,48 36,20 55,38" fill="#F4A261"/>
-            <polygon points="90,48 84,20 65,38" fill="#F4A261"/>
-            <ellipse cx="60" cy="66" rx="34" ry="29" fill="#F8AD6B"/>
-            <circle cx="47" cy="62" r="4" fill="#5C4742"/>
-            <circle cx="73" cy="62" r="4" fill="#5C4742"/>
-            <polygon points="56,70 64,70 60,75" fill="#FF8FA3"/>
-            <path d="M52 78 Q60 84 68 78" stroke="#5C4742" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-            <line x1="22" y1="66" x2="36" y2="68" stroke="#5C4742" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="22" y1="74" x2="36" y2="73" stroke="#5C4742" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="84" y1="68" x2="98" y2="66" stroke="#5C4742" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="84" y1="73" x2="98" y2="74" stroke="#5C4742" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>`;
-      }
-      if (item.letter === 'S') {
-        return `
-          <svg viewBox="0 0 120 120" class="w-full h-full animate-float">
-            <circle cx="60" cy="60" r="48" fill="#FFF8D6"/>
-            <g stroke="#FFB703" stroke-width="5" stroke-linecap="round">
-              <line x1="60" y1="12" x2="60" y2="23"/>
-              <line x1="60" y1="97" x2="60" y2="108"/>
-              <line x1="12" y1="60" x2="23" y2="60"/>
-              <line x1="97" y1="60" x2="108" y2="60"/>
-              <line x1="26" y1="26" x2="34" y2="34"/>
-              <line x1="86" y1="86" x2="94" y2="94"/>
-              <line x1="94" y1="26" x2="86" y2="34"/>
-              <line x1="34" y1="86" x2="26" y2="94"/>
-            </g>
-            <circle cx="60" cy="60" r="28" fill="#FFD166" stroke="#F59E0B" stroke-width="3"/>
-            <circle cx="51" cy="56" r="3.5" fill="#5C4742"/>
-            <circle cx="69" cy="56" r="3.5" fill="#5C4742"/>
-            <circle cx="44" cy="63" r="4" fill="#FF8FA3" opacity="0.7"/>
-            <circle cx="76" cy="63" r="4" fill="#FF8FA3" opacity="0.7"/>
-            <path d="M52 66 Q60 74 68 66" stroke="#5C4742" stroke-width="3" fill="none" stroke-linecap="round"/>
-          </svg>`;
-      }
-
-      // 其他字母以精緻繪本圓形舞台 + 可愛角標 + 清晰大圖示呈現
-      return `
-        <svg viewBox="0 0 120 120" class="w-full h-full animate-float">
-          <circle cx="60" cy="60" r="48" fill="${item.bg}" />
-          <circle cx="60" cy="60" r="42" fill="none" stroke="${item.color}" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.6"/>
-          <circle cx="28" cy="30" r="5" fill="#FFD166"/>
-          <circle cx="94" cy="88" r="4" fill="#95D5B2"/>
-          <text x="60" y="74" font-size="56" text-anchor="middle">${item.emoji}</text>
-        </svg>`;
-    }
-
-    // =========================================================================
-    // 6. UI 更新與互動控制
-    // =========================================================================
-    function renderAlphabetGrid() {
-      const grid = document.getElementById('alphabetGrid');
-      grid.innerHTML = '';
-
-      ALPHABET_DATA.forEach((item, idx) => {
-        const isSelected = idx === state.currentIndex;
-        const hasStar = state.completedStars.has(item.letter);
-
-        let label = item.letter;
-        if (state.caseMode === 'lower') label = item.lower;
-        if (state.caseMode === 'both') label = `${item.letter}${item.lower}`;
-
-        const btn = document.createElement('button');
-        btn.onclick = () => selectLetter(item.letter);
-        btn.className = `story-btn relative py-2 px-1 rounded-2xl font-school font-bold text-base sm:text-lg border-2 transition flex flex-col items-center justify-center ${
-          isSelected
-            ? 'bg-sunshine border-[#E09F3E] text-cocoa scale-105 ring-2 ring-coral/50'
-            : hasStar
-              ? 'bg-meadow/30 border-meadow text-cocoa hover:bg-meadow/50'
-              : 'bg-cream border-amber-200/80 text-cocoa hover:bg-skysoft/25'
-        }`;
-
-        btn.innerHTML = `
-          <span>${label}</span>
-          ${hasStar ? '<span class="absolute -top-1.5 -right-1.5 text-xs drop-shadow">⭐</span>' : ''}
-        `;
-        grid.appendChild(btn);
-      });
-    }
-
-    function selectLetter(letterChar) {
-      const idx = ALPHABET_DATA.findIndex(d => d.letter === letterChar.toUpperCase());
-      if (idx === -1) return;
-
-      state.currentIndex = idx;
-      userStrokes = [];
-      state.isEraser = false;
-      updateEraserUI();
-
-      const item = ALPHABET_DATA[idx];
-
-      // 更新四線格標題徽章
-      document.getElementById('currentWritingBadge').textContent = `${item.letter} ${item.lower}`;
-
-      // 更新右側自然發音與單字卡
-      document.getElementById('phonicsBadge').textContent = `Phonics: ${item.phonics.split(' ')[0]}`;
-      document.getElementById('cardBigLetter').textContent = item.letter;
-      document.getElementById('cardSmallLetter').textContent = item.lower;
-      document.getElementById('cardWordZh').textContent = item.zh;
-      document.getElementById('wordIllustrationBox').innerHTML = generateStorybookSVG(item);
-
-      // 首字母高亮顯示
-      const restWord = item.word.slice(1);
-      document.getElementById('cardWordEn').innerHTML = `<span class="text-coral">${item.word[0]}</span>${restWord}`;
-      document.getElementById('cardSentence').textContent = `"${item.sentence}"`;
-
-      document.getElementById('btnSubLetterName').textContent = `Letter ${item.letter}`;
-      document.getElementById('btnSubPhonics').textContent = item.phonics.split(' ')[0];
-      document.getElementById('btnSubWord').textContent = item.word;
-      document.getElementById('letterIndexIndicator').textContent = `第 ${idx + 1} / 26 個字母`;
-
-      renderAlphabetGrid();
-
-      if (state.scaffoldStage === 1) {
-        startStrokeAnimation();
-      } else {
-        renderCanvas();
-      }
-
-      // 自動朗讀字母與單字，建立聲音連結
-      speakEnglish(`${item.letter}. ${item.word}!`);
-      updateTeacherMsg(`我們來認識 ${item.letter}（${item.word} ${item.zh}）！先看看四線格筆順，再動手描寫吧！`);
-    }
-
-    function navigateLetter(step) {
-      const nextIdx = (state.currentIndex + step + 26) % 26;
-      selectLetter(ALPHABET_DATA[nextIdx].letter);
-    }
-
-    function setCaseMode(mode) {
-      state.caseMode = mode;
-      ['upper', 'lower', 'both'].forEach(m => {
-        const btn = document.getElementById(`case${m.charAt(0).toUpperCase() + m.slice(1)}Btn`);
-        if (m === mode) {
-          btn.className = 'px-3 py-1 rounded-xl text-xs sm:text-sm font-black bg-skysoft text-cocoa shadow-sm transition';
-        } else {
-          btn.className = 'px-3 py-1 rounded-xl text-xs sm:text-sm font-black text-cocoa/70 hover:bg-white/60 transition';
-        }
-      });
-      renderAlphabetGrid();
-      if (state.scaffoldStage === 1) {
-        startStrokeAnimation();
-      } else {
-        renderCanvas();
-      }
-    }
-
-    function setScaffoldStage(stage, shouldClear = true) {
-      state.scaffoldStage = stage;
-      state.peekHint = false;
-      if (shouldClear) {
-        userStrokes = [];
-      }
-
-      [1, 2, 3].forEach(s => {
-        const btn = document.getElementById(`stage${s}Btn`);
-        if (s === stage) {
-          btn.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1 bg-meadow text-cocoa shadow-sm';
-        } else {
-          btn.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1 text-cocoa/75 hover:bg-white';
-        }
-      });
-
-      const peekBtn = document.getElementById('peekHintBtn');
-      if (peekBtn) {
-        peekBtn.classList.toggle('hidden', stage !== 3);
-        peekBtn.textContent = '💡 偷看筆順提示';
-      }
-
-      const hintText = document.getElementById('stageHintText');
-      if (stage === 1) {
-        hintText.textContent = '👀 第一階段（看筆順示範）：觀察紅色起筆圓點與小鉛筆怎麼一筆一畫寫出來！';
-        startStrokeAnimation(0, false);
-      } else if (stage === 2) {
-        hintText.textContent = '🖍️ 第二階段（虛線描紅）：跟著數字 ①、② 圓點與箭頭方向慢慢描寫！';
-        cancelAnimationFrame(strokeAnimId);
-        updateStrokeDetailBanner();
-        renderCanvas();
-      } else {
-        hintText.textContent = '🌟 第三階段（獨立挑戰）：虛線躲起來囉！憑記憶在四線格中自己寫出來吧！';
-        cancelAnimationFrame(strokeAnimId);
-        updateStrokeDetailBanner();
-        renderCanvas();
-      }
-    }
-
-    function setBrushColor(hex) {
-      state.brushColor = hex;
-      state.isEraser = false;
-      updateEraserUI();
-
-      document.querySelectorAll('.crayon-btn').forEach(btn => {
-        btn.classList.remove('ring-2', 'ring-offset-2', 'ring-cocoa');
-        if (btn.style.backgroundColor && rgbToHex(btn.style.backgroundColor).toLowerCase() === hex.toLowerCase()) {
-          btn.classList.add('ring-2', 'ring-offset-2', 'ring-cocoa');
-        }
-      });
-    }
-
-    function rgbToHex(rgb) {
-      const res = rgb.match(/\d+/g);
-      if (!res) return rgb;
-      return '#' + res.slice(0, 3).map(x => parseInt(x).toString(16).padStart(2, '0')).join('');
-    }
-
-    function toggleEraser() {
-      state.isEraser = !state.isEraser;
-      updateEraserUI();
-    }
-
-    function updateEraserUI() {
-      const btn = document.getElementById('eraserBtn');
-      if (state.isEraser) {
-        btn.classList.add('ring-2', 'ring-cocoa', 'bg-amber-300');
-      } else {
-        btn.classList.remove('ring-2', 'ring-cocoa', 'bg-amber-300');
-      }
-    }
-
-    function clearUserDrawing() {
-      userStrokes = [];
-      renderCanvas();
-      updateTeacherMsg('畫布擦乾淨囉！再試著慢慢寫一次吧！');
-    }
-
-    function completeLetterPractice() {
-      if (userStrokes.length === 0) {
-        updateTeacherMsg('你還沒在四線格上動筆寫字喔！先拿蠟筆寫寫看，再來領星星吧！');
-        return;
-      }
-
-      const item = ALPHABET_DATA[state.currentIndex];
-      awardStar(item.letter);
-      triggerCelebration();
-      speakEnglish(`Great job! You wrote ${item.letter}!`);
-      updateTeacherMsg(`太棒了！你成功寫出漂亮的 ${item.letter} ${item.lower}，獲得一顆閃亮亮的星星！`);
-    }
-
-    // =========================================================================
-    // 7. 星星收集系統與慶祝特效
-    // =========================================================================
-    function awardStar(letter) {
-      state.completedStars.add(letter);
-      try {
-        localStorage.setItem('abc_forest_stars', JSON.stringify([...state.completedStars]));
-      } catch (e) {}
-      updateStarProgressUI();
-      renderAlphabetGrid();
-    }
-
-    function updateStarProgressUI() {
-      const count = state.completedStars.size;
-      document.getElementById('starCountText').textContent = count;
-      document.getElementById('starProgressBar').style.width = `${(count / 26) * 100}%`;
-    }
-
-    function triggerCelebration() {
-      if (typeof confetti === 'function') {
-        confetti({
-          particleCount: 65,
-          spread: 70,
-          origin: { y: 0.65 },
-          colors: ['#FFD166', '#FF8FA3', '#8ECAE6', '#95D5B2']
-        });
-      }
-    }
-
-    function openStarModal() {
-      const grid = document.getElementById('starAlbumGrid');
-      grid.innerHTML = '';
-
-      ALPHABET_DATA.forEach(item => {
-        const unlocked = state.completedStars.has(item.letter);
-        const card = document.createElement('div');
-        card.className = `p-2.5 rounded-2xl border-2 text-center transition ${
-          unlocked
-            ? 'bg-sunshine/30 border-sunshine shadow-sm'
-            : 'bg-gray-100/80 border-gray-200 opacity-55'
-        }`;
-        card.innerHTML = `
-          <div class="text-2xl mb-1">${unlocked ? '⭐' : '🔒'}</div>
-          <div class="font-school font-black text-base text-cocoa">${item.letter}${item.lower}</div>
-          <div class="text-[11px] font-bold text-cocoa/70 truncate">${item.zh}</div>
-        `;
-        grid.appendChild(card);
-      });
-
-      document.getElementById('starModal').classList.remove('hidden');
-    }
-
-    function closeStarModal() {
-      document.getElementById('starModal').classList.add('hidden');
-    }
-
-    function resetAllStars() {
-      state.completedStars.clear();
-      try {
-        localStorage.removeItem('abc_forest_stars');
-      } catch (e) {}
-      updateStarProgressUI();
-      renderAlphabetGrid();
-      openStarModal();
-    }
-
-    function updateTeacherMsg(msg) {
-      const el = document.getElementById('teacherMessage');
-      el.textContent = msg;
-    }
-
-    // =========================================================================
-    // 8. 森林大挑戰 (聽音辨字 & 大小寫配對小遊戲)
-    // =========================================================================
-    function switchMainMode(mode) {
-      state.mainMode = mode;
-      const learnView = document.getElementById('learnView');
-      const quizView = document.getElementById('quizView');
-      const tabLearn = document.getElementById('tabLearnBtn');
-      const tabQuiz = document.getElementById('tabQuizBtn');
-
-      if (mode === 'learn') {
-        learnView.classList.remove('hidden');
-        quizView.classList.add('hidden');
-        tabLearn.className = 'px-3 sm:px-4 py-1.5 rounded-xl font-bold text-sm bg-sunshine text-cocoa shadow-sm transition';
-        tabQuiz.className = 'px-3 sm:px-4 py-1.5 rounded-xl font-bold text-sm text-cocoa/75 hover:bg-white/60 transition';
-        resizeCanvas();
-      } else {
-        learnView.classList.add('hidden');
-        quizView.classList.remove('hidden');
-        tabQuiz.className = 'px-3 sm:px-4 py-1.5 rounded-xl font-bold text-sm bg-sunshine text-cocoa shadow-sm transition';
-        tabLearn.className = 'px-3 sm:px-4 py-1.5 rounded-xl font-bold text-sm text-cocoa/75 hover:bg-white/60 transition';
-        generateQuizQuestion();
-      }
-    }
-
-    function setQuizType(type) {
-      state.quizType = type;
-      const audioBtn = document.getElementById('quizTypeAudioBtn');
-      const caseBtn = document.getElementById('quizTypeCaseBtn');
-
-      if (type === 'audio') {
-        audioBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black bg-coral text-white shadow-sm transition';
-        caseBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black text-cocoa/75 hover:bg-white transition';
-      } else {
-        caseBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black bg-coral text-white shadow-sm transition';
-        audioBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black text-cocoa/75 hover:bg-white transition';
-      }
-      generateQuizQuestion();
-    }
-
-    function generateQuizQuestion() {
-      state.quizAnswered = false;
-      const feedbackBox = document.getElementById('quizFeedbackBox');
-      feedbackBox.classList.add('hidden');
-
-      // 隨機挑選 3 個不重複字母
-      const shuffled = [...ALPHABET_DATA].sort(() => Math.random() - 0.5);
-      const target = shuffled[0];
-      const options = [shuffled[0], shuffled[1], shuffled[2]].sort(() => Math.random() - 0.5);
-
-      state.currentQuiz = { target, options };
-
-      const qBox = document.getElementById('quizQuestionBox');
-      const optGrid = document.getElementById('quizOptionsGrid');
-      optGrid.innerHTML = '';
-
-      if (state.quizType === 'audio') {
-        // 題型 A：聽音辨字大挑戰
-        qBox.innerHTML = `
-          <p class="text-sm sm:text-base font-bold text-cocoa/80 mb-3">點擊下面的大喇叭聽聲音，找出正確的單字寶貝！</p>
-          <button onclick="playCurrentQuizAudio()" class="story-btn mx-auto px-6 py-4 rounded-3xl bg-skysoft hover:bg-[#72bce0] border-4 border-white shadow-lg flex items-center gap-3 text-cocoa">
-            <span class="text-3xl animate-bounce">🔊</span>
-            <div class="text-left">
-              <div class="text-base sm:text-lg font-black">點我聽題目發音</div>
-              <div class="text-xs font-bold opacity-80">再聽一次音檔</div>
+          <div class="bg-white rounded-2xl p-4 border-2 border-[#FFE4E8] shadow-sm flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${uStyle.classes}">${uStyle.label} · ${item.part}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#F3EEFF] text-[#6B4E9B]">${item.pos}</span>
+                ${isMaster ? '<span class="text-[11px] font-bold text-[#2A7B56]">✅ 已熟記</span>' : ''}
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="toggleFavById(${item.id})"
+                  class="gummy-btn px-2 py-1 rounded-xl text-xs font-bold border ${isFav ? 'bg-[#FFF3CD] border-[#FFE08A]' : 'bg-white border-[#F3DCE0]'}">
+                  ${isFav ? '⭐' : '☆'}
+                </button>
+                <button type="button" onclick="speakById(${item.id})"
+                  class="gummy-btn px-2.5 py-1 rounded-xl bg-[#FFE4E8] text-[#D95972] text-xs font-bold">
+                  🔊
+                </button>
+              </div>
             </div>
-          </button>
-        `;
-
-        options.forEach(opt => {
-          const card = document.createElement('button');
-          card.onclick = () => checkQuizAnswer(opt.letter, card);
-          card.className = 'story-btn p-4 rounded-3xl bg-cream hover:bg-sunshine/30 border-3 border-amber-200 flex flex-col items-center text-center transition';
-          card.innerHTML = `
-            <div class="w-24 h-24 mb-2">${generateStorybookSVG(opt)}</div>
-            <div class="font-school text-2xl font-black text-cocoa">${opt.letter}${opt.lower}</div>
-            <div class="font-school text-lg font-bold text-coral">${opt.word}</div>
-            <div class="text-xs font-bold text-cocoa/65">${opt.zh}</div>
-          `;
-          optGrid.appendChild(card);
-        });
-
-        setTimeout(() => playCurrentQuizAudio(), 250);
-      } else {
-        // 題型 B：大小寫配對樂
-        const askUpper = Math.random() > 0.5;
-        const shownChar = askUpper ? target.letter : target.lower;
-        const hintDesc = askUpper ? '大寫哥哥' : '小寫弟弟';
-        const findDesc = askUpper ? '小寫弟弟' : '大寫哥哥';
-
-        qBox.innerHTML = `
-          <p class="text-sm sm:text-base font-bold text-cocoa/80 mb-2">請幫${hintDesc}找出他的「${findDesc}」好朋友！</p>
-          <div onclick="speakEnglish('${target.letter}')" class="cursor-pointer inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-sunshine/45 border-4 border-sunshine font-school text-6xl font-black text-cocoa shadow-md hover:scale-105 transition">
-            ${shownChar}
+            <div class="flex items-baseline justify-between gap-2 flex-wrap">
+              <span class="font-en text-lg font-bold text-[#4A3531]">${item.word}</span>
+              <span class="text-sm font-bold text-[#D95972]">${item.zh}</span>
+            </div>
+            <div class="text-xs text-[#6B5751] bg-[#FFF9F5] rounded-xl p-2.5 border border-[#FCE4EC]">
+              <div class="font-en leading-relaxed">${highlightExample(item.exampleEn, item.word)}</div>
+              <div class="text-[#8C736C] mt-0.5">${item.exampleZh}</div>
+            </div>
           </div>
         `;
-
-        options.forEach(opt => {
-          const displayOptionChar = askUpper ? opt.lower : opt.letter;
-          const card = document.createElement('button');
-          card.onclick = () => checkQuizAnswer(opt.letter, card);
-          card.className = 'story-btn p-6 rounded-3xl bg-cream hover:bg-skysoft/30 border-3 border-skysoft/70 flex flex-col items-center justify-center transition';
-          card.innerHTML = `
-            <div class="font-school text-6xl font-black text-cocoa mb-2">${displayOptionChar}</div>
-            <div class="text-xs font-bold text-cocoa/60">點我配對</div>
-          `;
-          optGrid.appendChild(card);
-        });
-
-        speakEnglish(target.letter);
-      }
+      }).join("");
     }
 
-    function playCurrentQuizAudio() {
-      if (!state.currentQuiz) return;
-      const t = state.currentQuiz.target;
-      speakEnglish(`${t.letter}. ${t.word}.`);
-    }
+    // Global handlers for list buttons
+    window.speakById = function(id) {
+      const item = VOCAB_DATA.find(v => v.id === id);
+      if (item) speakText(item.ttsWord || item.word);
+    };
 
-    function checkQuizAnswer(selectedLetter, cardEl) {
-      if (state.quizAnswered) return;
-      const target = state.currentQuiz.target;
-      const feedbackBox = document.getElementById('quizFeedbackBox');
-      feedbackBox.classList.remove('hidden');
-
-      if (selectedLetter === target.letter) {
-        state.quizAnswered = true;
-        state.quizScore += 1;
-        document.getElementById('quizScoreText').textContent = state.quizScore;
-
-        cardEl.classList.remove('bg-cream', 'border-amber-200');
-        cardEl.classList.add('bg-meadow/60', 'border-emerald-600', 'ring-4', 'ring-meadow');
-
-        feedbackBox.className = 'mt-6 rounded-2xl p-4 text-center font-bold text-base bg-meadow/40 border-2 border-meadow text-cocoa animate-pop';
-        feedbackBox.innerHTML = `
-          🎉 答對了！就是 <span class="font-school text-xl text-emerald-800">${target.letter}${target.lower} (${target.word} ${target.zh})</span>！
-          <button onclick="generateQuizQuestion()" class="ml-3 px-4 py-1.5 rounded-xl bg-sunshine text-cocoa font-black text-sm shadow-sm hover:brightness-105">下一題 ➡️</button>
-        `;
-
-        awardStar(target.letter);
-        triggerCelebration();
-        speakEnglish(`Awesome! ${target.letter} is for ${target.word}!`);
-        updateTeacherMsg(`太厲害了！你答對了 ${target.letter} - ${target.word}，星星又多一顆囉！`);
+    window.toggleFavById = function(id) {
+      if (favorites.has(id)) {
+        favorites.delete(id);
+        showToast("已取消收藏");
       } else {
-        cardEl.classList.add('bg-coral/25', 'border-coral');
-        feedbackBox.className = 'mt-6 rounded-2xl p-4 text-center font-bold text-sm sm:text-base bg-coral/20 border-2 border-coral text-cocoa animate-pop';
-        feedbackBox.innerHTML = `🐻 差一點點喔！再仔細聽一次發音「${target.phonics}」，再選選看吧！`;
-        speakEnglish(`Try again! ${target.word}`);
+        favorites.add(id);
+        showToast("已加入不熟收藏 ⭐");
       }
-    }
+      localStorage.setItem(STORAGE_FAV, JSON.stringify([...favorites]));
+      favCountEl.textContent = favorites.size;
+      if (currentFilter === "fav") {
+        applyFilter("fav");
+      } else {
+        renderWordList();
+        renderCurrentCard();
+      }
+    };
 
     // =========================================================================
-    // 9. 初始化應用程式
+    // 5. CARD INTERACTIONS (FLIP, NAVIGATE, SHUFFLE, SWIPE, KEYBOARD)
     // =========================================================================
-    window.addEventListener('resize', resizeCanvas);
-
-    if (typeof ResizeObserver !== 'undefined' && canvasContainer) {
-      const ro = new ResizeObserver(() => {
-        resizeCanvas();
-      });
-      ro.observe(canvasContainer);
+    function flipCard() {
+      if (deck.length === 0) return;
+      isFlipped = !isFlipped;
+      flipCardEl.classList.toggle("is-flipped", isFlipped);
     }
 
-    function initClassroomApp() {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.getVoices();
+    function goNext() {
+      if (deck.length === 0) return;
+      isFlipped = false;
+      flipCardEl.classList.remove("is-flipped");
+      currentIndex = (currentIndex + 1) % deck.length;
+      renderCurrentCard();
+    }
+
+    function goPrev() {
+      if (deck.length === 0) return;
+      isFlipped = false;
+      flipCardEl.classList.remove("is-flipped");
+      currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+      renderCurrentCard();
+    }
+
+    // Click to flip
+    flipCardEl.addEventListener("click", flipCard);
+
+    // Speech buttons (stopPropagation so card doesn't flip!)
+    document.getElementById("speak-word-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (deck[currentIndex]) speakText(deck[currentIndex].ttsWord || deck[currentIndex].word);
+    });
+
+    document.getElementById("speak-word-back-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (deck[currentIndex]) speakText(deck[currentIndex].ttsWord || deck[currentIndex].word);
+    });
+
+    document.getElementById("speak-example-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (deck[currentIndex]) speakText(deck[currentIndex].exampleEn);
+    });
+
+    // Prev / Next
+    document.getElementById("prev-btn").addEventListener("click", goPrev);
+    document.getElementById("next-btn").addEventListener("click", goNext);
+
+    // Favorite toggle
+    favBtn.addEventListener("click", () => {
+      if (deck.length === 0) return;
+      const item = deck[currentIndex];
+      if (favorites.has(item.id)) {
+        favorites.delete(item.id);
+        showToast("已從收藏移除");
+        if (currentFilter === "fav") {
+          deck = VOCAB_DATA.filter(v => favorites.has(v.id));
+          if (currentIndex >= deck.length) currentIndex = Math.max(0, deck.length - 1);
+          isFlipped = false;
+          flipCardEl.classList.remove("is-flipped");
+        }
+      } else {
+        favorites.add(item.id);
+        showToast("已加入不熟收藏 ⭐");
       }
-      updateStarProgressUI();
-      renderAlphabetGrid();
-      resizeCanvas();
-      selectLetter('A');
+      localStorage.setItem(STORAGE_FAV, JSON.stringify([...favorites]));
+      renderCurrentCard();
+    });
+
+    // Mastered toggle
+    masterBtn.addEventListener("click", () => {
+      if (deck.length === 0) return;
+      const item = deck[currentIndex];
+      if (mastered.has(item.id)) {
+        mastered.delete(item.id);
+        showToast("已取消熟記標記");
+      } else {
+        mastered.add(item.id);
+        showToast("太棒了！標記為已熟記 ✅");
+      }
+      localStorage.setItem(STORAGE_MASTER, JSON.stringify([...mastered]));
+      renderCurrentCard();
+    });
+
+    // Shuffle
+    document.getElementById("shuffle-btn").addEventListener("click", () => {
+      if (deck.length <= 1) return;
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      currentIndex = 0;
+      isFlipped = false;
+      flipCardEl.classList.remove("is-flipped");
+      renderCurrentCard();
+      showToast("已隨機洗牌 🔀");
+    });
+
+    // Speed toggle
+    speedBtn.addEventListener("click", () => {
+      speechRate = speechRate === 1.0 ? 0.75 : 1.0;
+      speedLabel.textContent = `${speechRate}x`;
+      showToast(speechRate === 0.75 ? "已切換為慢速發音 (0.75x) 🐢" : "已切換為正常語速 (1.0x) 🐇");
+    });
+
+    // Mode toggle (Card vs List)
+    modeBtn.addEventListener("click", () => {
+      if (currentMode === "card") {
+        currentMode = "list";
+        modeBtn.textContent = "🃏 單字卡";
+        flashcardViewEl.classList.add("hidden");
+        listViewEl.classList.remove("hidden");
+        renderWordList();
+      } else {
+        currentMode = "card";
+        modeBtn.textContent = "📋 列表";
+        listViewEl.classList.add("hidden");
+        flashcardViewEl.classList.remove("hidden");
+        renderCurrentCard();
+      }
+    });
+
+    // Filter pills
+    document.querySelectorAll(".filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
+    });
+
+    document.getElementById("back-to-all-btn").addEventListener("click", () => applyFilter("all"));
+
+    // Search in list mode
+    searchInputEl.addEventListener("input", renderWordList);
+
+    // Keyboard Shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (currentMode !== "card" || document.activeElement === searchInputEl) return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        flipCard();
+      } else if (e.code === "ArrowRight") {
+        goNext();
+      } else if (e.code === "ArrowLeft") {
+        goPrev();
+      } else if (e.key.toLowerCase() === "s") {
+        if (deck[currentIndex]) {
+          speakText(isFlipped ? deck[currentIndex].exampleEn : (deck[currentIndex].ttsWord || deck[currentIndex].word));
+        }
+      }
+    });
+
+    // Mobile Touch Swipe on Card
+    let touchStartX = 0;
+    let touchStartY = 0;
+    cardStageEl.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    cardStageEl.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        if (dx < 0) goNext();
+        else goPrev();
+      }
+    }, { passive: true });
+
+    // Preload voices
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
     }
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initClassroomApp);
-    } else {
-      initClassroomApp();
-    }
+    // Initial Render
+    applyFilter("all");
   </script>
 </body>
 </html>
+```
